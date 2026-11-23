@@ -72,17 +72,17 @@ DRM-3A,Dras Opholitic Melange,,Ladakh,serpentinite,Ultramafic,2.61,,,,,87.2406,1
 DRM-6B,Dras Opholitic Melange,,Ladakh,serpentinite,Ultramafic,2.6,,,,,88.5392,10.9864,88.5392,predicted,Advanced,"Ramana et al., 1986"
 DRM-24A,Dras Opholitic Melange,,Ladakh,serpentinite,Ultramafic,2.6,,,,,88.5392,10.9864,88.5392,predicted,Advanced,"Ramana et al., 1986"
 DRM-35,Dras Opholitic Melange,,Ladakh,serpentinite,Ultramafic,2.63,,,,,84.6434,10.9845,84.6434,predicted,Advanced,"Ramana et al., 1986"
-AN-68,Andaman Ophiolite,South Andaman,Andaman and Nicobar Islands,Serpentinized dunite (Badmash Pahar),Ultramafic,,,6.87,,52.8462,,,52.8462,LOI-derived,Transitional,Saha et al. 2018
-AN-67,Andaman Ophiolite,South Andaman,Andaman and Nicobar Islands,Serpentinized dunite (Badmash Pahar),Ultramafic,,,5.31,,40.8462,,,40.8462,LOI-derived,Partial,Saha et al. 2018
-AN-64,Andaman Ophiolite,South Andaman,Andaman and Nicobar Islands,Serpentinized dunite (Badmash Pahar),Ultramafic,,,8.61,,66.2308,,,66.2308,LOI-derived,Transitional,Saha et al. 2018
-AN-56,Andaman Ophiolite,South Andaman,Andaman and Nicobar Islands,Serpentinized dunite (Badmash Pahar),Ultramafic,,,9.07,,69.7692,,,69.7692,LOI-derived,Transitional,Saha et al. 2018
-AN-65,Andaman Ophiolite,South Andaman,Andaman and Nicobar Islands,Serpentinized dunite (Badmash Pahar),Ultramafic,,,6.59,,50.6923,,,50.6923,LOI-derived,Transitional,Saha et al. 2018
-AN-54,Andaman Ophiolite,South Andaman,Andaman and Nicobar Islands,Serpentinized dunite (Badmash Pahar),Ultramafic,,,4.24,,32.6154,,,32.6154,LOI-derived,Partial,Saha et al. 2018
-AN-53,Andaman Ophiolite,South Andaman,Andaman and Nicobar Islands,Serpentinized dunite (Badmash Pahar),Ultramafic,,,7.21,,55.4615,,,55.4615,LOI-derived,Transitional,Saha et al. 2018
-AN-52,Andaman Ophiolite,South Andaman,Andaman and Nicobar Islands,Serpentinized dunite (Badmash Pahar),Ultramafic,,,9.34,,71.8462,,,71.8462,LOI-derived,Advanced,Saha et al. 2018
-AN-51,Andaman Ophiolite,South Andaman,Andaman and Nicobar Islands,Serpentinized dunite (Badmash Pahar),Ultramafic,,,7.36,,56.6154,,,56.6154,LOI-derived,Transitional,Saha et al. 2018
-AN-89,Andaman Ophiolite,South Andaman,Andaman and Nicobar Islands,Serpentinized dunite (Badmash Pahar),Ultramafic,,,5.79,,44.5385,,,44.5385,LOI-derived,Partial,Saha et al. 2018
-AN-91,Andaman Ophiolite,South Andaman,Andaman and Nicobar Islands,Serpentinized dunite (Badmash Pahar),Ultramafic,,,7.46,,57.3846,,,57.3846,LOI-derived,Transitional,Saha et al. 2018
-AN-92,Andaman Ophiolite,South Andaman,Andaman and Nicobar Islands,Serpentinized dunite (Badmash Pahar),Ultramafic,,,9.84,,75.6923,,,75.6923,LOI-derived,Advanced,Saha et al. 2018
-AN-93,Andaman Ophiolite,South Andaman,Andaman and Nicobar Islands,Serpentinized dunite (Badmash Pahar),Ultramafic,,,6.98,,53.6923,,,53.6923,LOI-derived,Transitional,Saha et al. 2018
-AN-94,Andaman Ophiolite,South Andaman,Andaman and Nicobar Islands,Serpentinized dunite (Badmash Pahar),Ultramafic,,,5.89,,45.3077,,,45.3077,LOI-derived,Partial,Saha et al. 2018
+AN-68,Andaman Ophiolite,South Andaman,Andaman and Nicobar Islands,Serpentinized dunite (Badmash Pahar),Ultramafic,,,6.87,,53.6719,,,53.6719,LOI-derived,Transitional,Saha et al. 2018
+AN-67,Andaman Ophiolite,South Andaman,Andaman and Nicobar Islands,Serpentinized dunite (Badmash Pahar),Ultramafic,,,5.31,,41.4844,,,41.4844,LOI-derived,Partial,Saha et al. 2018
+AN-64,Andaman Ophiolite,South Andaman,Andaman and Nicobar Islands,Serpentinized dunite (Badmash Pahar),Ultramafic,,,8.61,,67.2656,,,67.2656,LOI-derived,Transitional,Saha et al. 2018
+AN-56,Andaman Ophiolite,South Andaman,Andaman and Nicobar Islands,Serpentinized dunite (Badmash Pahar),Ultramafic,,,9.07,,70.8594,,,70.8594,LOI-derived,Advanced,Saha et al. 2018
+AN-65,Andaman Ophiolite,South Andaman,Andaman and Nicobar Islands,Serpentinized dunite (Badmash Pahar),Ultramafic,,,6.59,,51.4844,,,51.4844,LOI-derived,Transitional,Saha et al. 2018
+AN-54,Andaman Ophiolite,South Andaman,Andaman and Nicobar Islands,Serpentinized dunite (Badmash Pahar),Ultramafic,,,4.24,,33.125,,,33.125,LOI-derived,Partial,Saha et al. 2018
+AN-53,Andaman Ophiolite,South Andaman,Andaman and Nicobar Islands,Serpentinized dunite (Badmash Pahar),Ultramafic,,,7.21,,56.3281,,,56.3281,LOI-derived,Transitional,Saha et al. 2018
+AN-52,Andaman Ophiolite,South Andaman,Andaman and Nicobar Islands,Serpentinized dunite (Badmash Pahar),Ultramafic,,,9.34,,72.9688,,,72.9688,LOI-derived,Advanced,Saha et al. 2018
+AN-51,Andaman Ophiolite,South Andaman,Andaman and Nicobar Islands,Serpentinized dunite (Badmash Pahar),Ultramafic,,,7.36,,57.5,,,57.5,LOI-derived,Transitional,Saha et al. 2018
+AN-89,Andaman Ophiolite,South Andaman,Andaman and Nicobar Islands,Serpentinized dunite (Badmash Pahar),Ultramafic,,,5.79,,45.2344,,,45.2344,LOI-derived,Partial,Saha et al. 2018
+AN-91,Andaman Ophiolite,South Andaman,Andaman and Nicobar Islands,Serpentinized dunite (Badmash Pahar),Ultramafic,,,7.46,,58.2812,,,58.2812,LOI-derived,Transitional,Saha et al. 2018
+AN-92,Andaman Ophiolite,South Andaman,Andaman and Nicobar Islands,Serpentinized dunite (Badmash Pahar),Ultramafic,,,9.84,,76.875,,,76.875,LOI-derived,Advanced,Saha et al. 2018
+AN-93,Andaman Ophiolite,South Andaman,Andaman and Nicobar Islands,Serpentinized dunite (Badmash Pahar),Ultramafic,,,6.98,,54.5312,,,54.5312,LOI-derived,Transitional,Saha et al. 2018
+AN-94,Andaman Ophiolite,South Andaman,Andaman and Nicobar Islands,Serpentinized dunite (Badmash Pahar),Ultramafic,,,5.89,,46.0156,,,46.0156,LOI-derived,Partial,Saha et al. 2018
