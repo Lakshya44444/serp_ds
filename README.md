@@ -38,7 +38,10 @@ python india_analysis.py   # India compilation, prediction, test, H2 overlay, ma
      50 % = Mathur & Mukerji (2025) Vp/Vs–AI split ("might have low potential to generate
      hydrogen" above it); 70 % = Maffione et al. (2014) magnetite onset at 60–70 %.
      Stages describe relative residual potential, not H2 quantity; thresholds tested ±10 %
-     (`stage_threshold_sensitivity.csv`).
+     (`stage_threshold_sensitivity.csv`);
+   - Monte Carlo (5000 draws, bootstrap over samples + per-sample 1σ: predicted = model σ,
+     LOI-derived = 10 %, measured = 5 % — the last two are stated assumptions) → per-locality
+     P10/P50/P90 of the median and P(median ≥ 50 %), P(median ≥ 70 %); not computed for n < 3.
 
 ## Results
 | global LOSO | n | studies | best model | RMSE | R² |
@@ -63,6 +66,9 @@ India (median s, stage):
 | Kimberlites (Anantapur, Behradih) | 15 | measured | 78–84 % | Advanced |
 
 - Density model on Indian kimberlites: RMSE 27.7 % (n = 6) → not valid outside peridotite protoliths.
+- Monte Carlo P(median ≥ 50 %) / P(≥ 70 %): Manipur 1.00/1.00, Central India 1.00/0.99,
+  E. Dharwar 0.94/0.86, Dras 0.85/0.47, Andaman 0.84/0.00, Nidar 0.77/0.09, Nagaland 0.43/0.01,
+  Tidding–Tsangpo 0.40/0.35 (bimodal), Leh 0.00/0.00, Mayurbhanj n = 1 (not computed).
 - Threshold sensitivity (low 40–60 %, high 60–80 %): Manipur, Central India (always Advanced),
   Leh and Mayurbhanj (always Partial) are stable; the other localities sit near a boundary, so the
   robust result is the ranking of medians, not the class label.
@@ -70,6 +76,12 @@ India (median s, stage):
   Bakreshwar 52 ppm; Bholeghata nil) — not ultramafic hosts. Detected without a value in South
   Andaman "serpentinized pillow basalt" (GSI, DGH Annual Report 2024-25) and Tattapani. No Indian
   H2 measurement exists on an ultramafic host, so the stage scheme cannot yet be tested in India.
+
+## Considered and not used
+- GEOROC (V13) Indian extract, MgO ≥ 25 wt %: 627 samples, but 486 volcanic (komatiite, kimberlite);
+  73 plutonic ultramafics with LOI, almost all Archaean greenstone-belt rocks, none with CO2 →
+  carbonate/talc/chlorite contributions to LOI cannot be corrected, so not merged.
+- H2 generated / remaining (mol/kg) needs per-sample FeO, which the compilation does not have.
 
 ## Open items
 - Ramana et al. 1986 (Dras) not located under that citation; candidate source Ramana & Rao 1974,

@@ -21,7 +21,12 @@ Logic (one step = one reason):
      Templeton et al. (2024, Oman): net H2 from partially serpentinized rock at depth; fully
      serpentinized near-surface rock mostly consumes H2. Classes are relative residual
      potential, NOT H2 quantity.
-  5. Locality summary, published H2 occurrences overlay, map.
+  5. Monte Carlo (bootstrap over samples + per-sample uncertainty) -> for each locality
+     P10/P50/P90 of the median and P(median >= 50 %), P(median >= 70 %); this replaces
+     reliance on hard class boundaries (USGS-style probabilistic reporting).
+     Per-sample 1-sigma: predicted = model sigma; LOI-derived = 10 %; measured = 5 %
+     (the last two are stated assumptions, see SIGMA_* below).
+  6. Locality summary, published H2 occurrences overlay, map.
 
 Run:  python india_analysis.py
 Out:  results_india/
@@ -53,6 +58,10 @@ KIMBERLITE_WORDS = ["kimberlite", "orangeite"]
 H2O_SERPENTINE = 13.0   # wt% H2O in pure lizardite
 LOW, HIGH = 50, 70      # stage thresholds (literature-anchored; tested +-10 %)
 STAGE_NAMES = ["Partial", "Transitional", "Advanced"]
+SIGMA_MEASURED = 5.0    # assumed 1-sigma of petrographic / modal estimates (%)
+SIGMA_LOI = 10.0        # assumed 1-sigma of LOI -> s conversion (brucite, carbonate, H2O_srp)
+N_MC = 5000
+MIN_N_MC = 3            # no probabilities for localities with fewer samples
 SOURCE_STYLE = {"measured": ("o", "k"), "LOI-derived": ("^", "royalblue"),
                 "predicted": ("o", "red")}
 
@@ -154,6 +163,32 @@ def locality_summary(d):
     return s
 
 
+def monte_carlo(d, s):
+    """Bootstrap samples + Gaussian per-sample error -> distribution of the locality median."""
+    rng = np.random.default_rng(42)
+    sig = np.select([d["s_source"] == "measured", d["s_source"] == "LOI-derived"],
+                    [SIGMA_MEASURED, SIGMA_LOI], default=np.nan)
+    sig = np.where(np.isnan(sig), d["s_pred_sigma"], sig)
+    rows = []
+    for prov in s["Province"]:
+        m = (d["Province"] == prov).values
+        val, sg = d.loc[m, "s_final"].to_numpy(), sig[m]
+        idx = rng.integers(0, len(val), (N_MC, len(val)))
+        draws = np.clip(val[idx] + rng.normal(0, 1, idx.shape) * sg[idx], 0, 100)
+        med = np.median(draws, axis=1)
+        if len(val) < MIN_N_MC:      # too few samples: bootstrap cannot represent spread
+            med = np.full(N_MC, np.nan)
+        rows.append({"Province": prov, "median_P10": np.percentile(med, 10),
+                     "median_P50": np.percentile(med, 50), "median_P90": np.percentile(med, 90),
+                     "P_ge_50": np.nan if np.isnan(med).all() else (med >= LOW).mean(),
+                     "P_ge_70": np.nan if np.isnan(med).all() else (med >= HIGH).mean()})
+    mc = pd.DataFrame(rows)
+    s = s.merge(mc, on="Province")
+    s.round(3).to_csv(f"{OUT}/india_locality_summary.csv", index=False)
+    print(mc.round(2).to_string(index=False))
+    return s
+
+
 def threshold_sensitivity(s):
     """Does a province's stage change if the 50/70 % thresholds move by +-10 %?"""
     rows = []
@@ -215,7 +250,7 @@ def plot_map(d, s):
     ax.set_xlabel("Longitude (°E)"); ax.set_ylabel("Latitude (°N)")
     ax.set_title("(a) Serpentinization of Indian ultramafic rocks and H$_2$ reports", fontsize=10)
 
-    ax2 = fig.add_axes([0.66, 0.08, 0.32, 0.80])
+    ax2 = fig.add_axes([0.63, 0.08, 0.29, 0.80])
     order = s.sort_values("s_median")["Province"].tolist()
     for lo_, hi_, c in [(0, LOW, "#4c72b0"), (LOW, HIGH, "#dd8452"), (HIGH, 100, "#55a868")]:
         ax2.axvspan(lo_, hi_, color=c, alpha=0.13)
@@ -233,6 +268,14 @@ def plot_map(d, s):
                 ax2.errorbar(g["s_final"].values[m], y[m], xerr=g["s_pred_sigma"].values[m],
                              fmt="none", ecolor="red", alpha=0.35, lw=0.8)
         ax2.plot(np.median(g["s_final"]), i, "|", c="k", ms=16, mew=2)
+    pr = s.set_index("Province")
+    for i, prov in enumerate(order):
+        txt = ("n < 3" if np.isnan(pr.loc[prov, "P_ge_50"]) else
+               f"{pr.loc[prov, 'P_ge_50']:.2f} / {pr.loc[prov, 'P_ge_70']:.2f}")
+        ax2.text(1.02, i, txt,
+                 transform=ax2.get_yaxis_transform(), va="center", fontsize=7.5)
+    ax2.text(1.02, len(order) - 0.45, "P(≥50%) / P(≥70%)", transform=ax2.get_yaxis_transform(),
+             va="bottom", fontsize=7.5, fontweight="bold")
     ax2.set_yticks(range(len(order)))
     ax2.set_yticklabels([f"{p} (n={(d.Province == p).sum()})" for p in order], fontsize=8)
     ax2.set_xlim(-2, 102); ax2.set_ylim(-0.6, len(order) - 0.4)
@@ -260,6 +303,7 @@ def main():
     print(s[["Province", "n", "n_measured", "n_LOI", "n_predicted", "s_median",
              "stage_of_median"]].round(1).to_string(index=False))
     threshold_sensitivity(s)
+    s = monte_carlo(d, s)
     plot_map(d, s)
     print(f"Saved tables + Fig_India_map.png to ./{OUT}")
 
