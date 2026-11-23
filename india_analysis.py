@@ -1,0 +1,259 @@
+"""
+Step 3 - India: serpentinization compilation, prediction, test, H2 overlay, and map.
+
+Logic (one step = one reason):
+  1. Keep only rocks that can serpentinize and have data:
+       ultramafic (peridotite, dunite, harzburgite, lherzolite, serpentinite)
+       kimberlite (separate class; the density model is NOT calibrated for it)
+     Removed: eclogite / garnet xenocrysts, crustal receiver-function Vp/Vs rows
+     (whole-crust averages, not rock samples), metasediments, metabasics, gabbro, dykes.
+  2. Serpentinization value per sample, in order of reliability:
+       a. measured (petrography / modal / XRD)            -> used as is
+       b. LOI-derived  s = LOI / 13 wt% x 100              -> Andaman (Saha et al. 2018)
+          (13 wt% = H2O in pure lizardite; ignores carbonate/brucite -> upper bound)
+       c. predicted from density (global LOSO-validated model, +-1 sigma)
+  3. Independent test: Indian samples with BOTH density and measured s.
+  4. H2 stage per sample + threshold sensitivity test.
+  5. Locality summary, published H2 occurrences overlay, map.
+
+Run:  python india_analysis.py
+Out:  results_india/
+"""
+import json
+import os
+
+import joblib
+import matplotlib
+matplotlib.use("Agg")
+import matplotlib.pyplot as plt
+import numpy as np
+import pandas as pd
+
+from models import ClippedModel  # noqa: F401  (needed to load the saved model)
+
+INDIA_FILE = "data/India_Extended_Dataset_final.xlsx"
+ANDAMAN_FILE = "data/andaman_saha2018_loi.csv"
+H2_FILE = "data/india_h2_occurrences.csv"
+SOURCE_FILE = "data/source_status.csv"
+LOC_FILE = "data/india_localities.csv"
+BOUNDARY = "data/india-soi.geojson"
+MODEL = "results/model_density_only.joblib"
+OUT = "results_india"
+
+ULTRAMAFIC_WORDS = ["dunite", "harzburgite", "lherzolite", "peridotite", "serpentinite",
+                    "ultramafic"]
+KIMBERLITE_WORDS = ["kimberlite", "orangeite"]
+H2O_SERPENTINE = 13.0   # wt% H2O in pure lizardite
+LOW, HIGH = 20, 60      # stage thresholds (tested in sensitivity analysis)
+STAGE_NAMES = ["Weak", "Partial (active window)", "Olivine-depleted"]
+SOURCE_STYLE = {"measured": ("o", "k"), "LOI-derived": ("^", "royalblue"),
+                "predicted": ("o", "red")}
+
+
+def rock_class(rock):
+    r = str(rock).lower()
+    if any(w in r for w in KIMBERLITE_WORDS):
+        return "Kimberlite"
+    if any(w in r for w in ULTRAMAFIC_WORDS):
+        return "Ultramafic"
+    return "Excluded"
+
+
+def stage(s, low=LOW, high=HIGH):
+    return pd.cut(s, [-0.1, low, high, 100.1], labels=STAGE_NAMES)
+
+
+# ---------------------------------------------------------------- data
+def load_india():
+    d = pd.read_excel(INDIA_FILE)
+    d = d.rename(columns={"Bulk_Density_gcc": "rho", "Serp_pct": "s_measured",
+                          "Mag_Sus (10^-6 C.G.S)": "K_cgs_1e-6"})
+    d["rock_class"] = d["Rock_Type"].map(rock_class)
+    keep = (d["rock_class"] != "Excluded") & (d["rho"].notna() | d["s_measured"].notna())
+    print(f"India rows: {len(d)} | kept: {keep.sum()} | removed: {(~keep).sum()}")
+    d.loc[~keep].groupby("Rock_Type").size().sort_values(ascending=False) \
+        .to_csv(f"{OUT}/removed_rows_by_rocktype.csv", header=["n"])
+    d = d.loc[keep].reset_index(drop=True)
+    d["K_SI"] = d["K_cgs_1e-6"] * 4 * np.pi * 1e-6   # 1e-6 cgs -> SI
+    return d
+
+
+def load_andaman():
+    a = pd.read_csv(ANDAMAN_FILE)
+    a["s_loi"] = np.clip(a["LOI_wt_pct"] / H2O_SERPENTINE * 100, 0, 100)
+    a["Province"] = "Andaman Ophiolite"
+    a["District"], a["State"] = "South Andaman", "Andaman and Nicobar Islands"
+    a["Rock_Type"] = "Serpentinized dunite (Badmash Pahar)"
+    a["rock_class"] = "Ultramafic"
+    a["Reference"] = "Saha et al. 2018"
+    print(f"Andaman LOI samples added: {len(a)} (s_LOI {a.s_loi.min():.0f}-{a.s_loi.max():.0f}%)")
+    return a
+
+
+def predict_density(d):
+    b = joblib.load(MODEL)
+    ok = d["rho"].notna()
+    preds = np.array([m.predict(d.loc[ok, ["rho"]].to_numpy(float)) for m in b["ensemble"]])
+    d["s_pred"], d["s_pred_sigma"] = np.nan, np.nan
+    d.loc[ok, "s_pred"] = preds.mean(0)
+    d.loc[ok, "s_pred_sigma"] = np.sqrt(preds.std(0) ** 2 + b["loso_rmse"] ** 2)
+    return d
+
+
+def independent_test(d):
+    t = d[d["rho"].notna() & d["s_measured"].notna()].copy()
+    t["error"] = t["s_pred"] - t["s_measured"]
+    t[["Sample_ID", "Province", "Rock_Type", "rho", "s_measured", "s_pred", "error",
+       "Reference"]].round(2).to_csv(f"{OUT}/india_independent_test.csv", index=False)
+    for cls, g in t.groupby("rock_class"):
+        print(f"Independent test [{cls}] n={len(g)}  RMSE={np.sqrt(np.mean(g.error**2)):.1f}%"
+              f"  bias={g.error.mean():+.1f}%")
+
+
+def final_value(d):
+    d["s_final"], d["s_source"] = np.nan, ""
+    for col, name in [("s_pred", "predicted"), ("s_loi", "LOI-derived"),
+                      ("s_measured", "measured")]:          # later = higher priority
+        use = d[col].notna()
+        if name == "predicted":
+            use &= d["rock_class"] == "Ultramafic"
+        d.loc[use, "s_final"], d.loc[use, "s_source"] = d.loc[use, col], name
+    d = d[d["s_final"].notna()].copy()
+    d["stage"] = stage(d["s_final"])
+    return d
+
+
+# ---------------------------------------------------------------- summaries
+def locality_summary(d):
+    g = d.groupby("Province")
+    s = pd.DataFrame({
+        "rock_class": g["rock_class"].agg(lambda x: x.mode()[0]),
+        "n": g.size(),
+        "n_measured": g["s_source"].agg(lambda x: (x == "measured").sum()),
+        "n_LOI": g["s_source"].agg(lambda x: (x == "LOI-derived").sum()),
+        "n_predicted": g["s_source"].agg(lambda x: (x == "predicted").sum()),
+        "s_median": g["s_final"].median(),
+        "s_q25": g["s_final"].quantile(0.25),
+        "s_q75": g["s_final"].quantile(0.75),
+        "frac_partial": g["stage"].agg(lambda x: (x == STAGE_NAMES[1]).mean()),
+        "references": g["Reference"].agg(lambda x: "; ".join(sorted(set(x)))),
+    }).reset_index()
+    s["stage_of_median"] = stage(s["s_median"])
+    status = pd.read_csv(SOURCE_FILE).set_index("Reference")["status"]
+    s["source_check"] = s["references"].map(
+        lambda refs: " | ".join(f"{r}: {status.get(r, 'not listed')}" for r in refs.split("; ")))
+    s = s.merge(pd.read_csv(LOC_FILE), on="Province", how="left")
+    s.round(2).to_csv(f"{OUT}/india_locality_summary.csv", index=False)
+    return s
+
+
+def threshold_sensitivity(s):
+    """Does a province's stage change if the 20/60 % thresholds move by +-10 %?"""
+    rows = []
+    for low in (10, 20, 30):
+        for high in (50, 60, 70):
+            st = stage(s["s_median"], low, high)
+            rows.append({"low": low, "high": high,
+                         **dict(zip(s["Province"], st.astype(str)))})
+    t = pd.DataFrame(rows)
+    t.to_csv(f"{OUT}/stage_threshold_sensitivity.csv", index=False)
+    changed = [p for p in s["Province"] if t[p].nunique() > 1]
+    print(f"Threshold sensitivity (low 10-30, high 50-70): stage changes for {changed or 'none'}")
+
+
+# ---------------------------------------------------------------- figure
+def plot_boundary(ax):
+    for f in json.load(open(BOUNDARY))["features"]:
+        geom = f["geometry"]
+        polys = geom["coordinates"] if geom["type"] == "MultiPolygon" else [geom["coordinates"]]
+        for poly in polys:
+            ring = np.array(poly[0])
+            ax.fill(ring[:, 0], ring[:, 1], color="#f2f2f2", ec="#555555", lw=0.5, zorder=0)
+
+
+def plot_map(d, s):
+    fig = plt.figure(figsize=(14, 7.4))
+    ax = fig.add_axes([0.05, 0.08, 0.36, 0.84])
+    plot_boundary(ax)
+    cmap, norm = plt.cm.viridis, plt.Normalize(0, 100)
+    for _, r in s.iterrows():
+        marker = "s" if r["rock_class"] == "Kimberlite" else "o"
+        edge = ("red" if r["n_predicted"] == r["n"] else
+                "royalblue" if r["n_LOI"] == r["n"] else "black")
+        ax.scatter(r["lon"], r["lat"], s=60 + 12 * r["n"], c=[cmap(norm(r["s_median"]))],
+                   marker=marker, edgecolor=edge, lw=1.4, zorder=3)
+        ax.annotate(r["Locality"].split(" (")[0], (r["lon"], r["lat"]), xytext=(6, 4),
+                    textcoords="offset points", fontsize=7)
+    h2 = pd.read_csv(H2_FILE)
+    meas = h2["status"] == "measured"
+    ax.scatter(h2.loc[meas, "lon"], h2.loc[meas, "lat"], marker="*", s=140, c="orange",
+               edgecolor="k", lw=0.6, zorder=4)
+    ax.scatter(h2.loc[~meas, "lon"], h2.loc[~meas, "lat"], marker="*", s=140, c="white",
+               edgecolor="darkorange", lw=1.2, zorder=4)
+    cax = fig.add_axes([0.42, 0.30, 0.010, 0.40])
+    fig.colorbar(plt.cm.ScalarMappable(norm=norm, cmap=cmap), cax=cax,
+                 label="Median serpentinization (%)")
+    legend = [("o", "grey", "k", "Ultramafic, measured s"),
+              ("o", "grey", "royalblue", "Ultramafic, LOI-derived s"),
+              ("o", "white", "red", "Ultramafic, predicted from density"),
+              ("s", "grey", "k", "Kimberlite"),
+              ("*", "orange", "k", "H$_2$ measured (hot spring)"),
+              ("*", "white", "darkorange", "H$_2$ detected, no value")]
+    for m, c, e, lab in legend:
+        ax.scatter([], [], marker=m, c=c, edgecolor=e, lw=1.2, s=50, label=lab)
+    ax.legend(loc="lower left", fontsize=6.5, frameon=True)
+    ax.set_xlim(67, 101); ax.set_ylim(6, 37.5); ax.set_aspect("equal")
+    ax.set_xlabel("Longitude (°E)"); ax.set_ylabel("Latitude (°N)")
+    ax.set_title("(a) Serpentinization of Indian ultramafic rocks and H$_2$ reports", fontsize=10)
+
+    ax2 = fig.add_axes([0.66, 0.08, 0.32, 0.80])
+    order = s.sort_values("s_median")["Province"].tolist()
+    for lo_, hi_, c in [(0, LOW, "#4c72b0"), (LOW, HIGH, "#dd8452"), (HIGH, 100, "#55a868")]:
+        ax2.axvspan(lo_, hi_, color=c, alpha=0.13)
+    for i, prov in enumerate(order):
+        g = d[d["Province"] == prov]
+        y = i + np.random.default_rng(i).uniform(-0.15, 0.15, len(g))
+        for src, (mk, col) in SOURCE_STYLE.items():
+            m = (g["s_source"] == src).values
+            if not m.any():
+                continue
+            filled = src == "measured"
+            ax2.scatter(g["s_final"].values[m], y[m], marker=mk, s=20, zorder=3,
+                        facecolor=col if filled else "none", edgecolor=col)
+            if src == "predicted":
+                ax2.errorbar(g["s_final"].values[m], y[m], xerr=g["s_pred_sigma"].values[m],
+                             fmt="none", ecolor="red", alpha=0.35, lw=0.8)
+        ax2.plot(np.median(g["s_final"]), i, "|", c="k", ms=16, mew=2)
+    ax2.set_yticks(range(len(order)))
+    ax2.set_yticklabels([f"{p} (n={(d.Province == p).sum()})" for p in order], fontsize=8)
+    ax2.set_xlim(-2, 102); ax2.set_ylim(-0.6, len(order) - 0.4)
+    ax2.set_xlabel("Serpentinization (%)")
+    for x, t in [(LOW / 2, "Weak"), ((LOW + HIGH) / 2, "Partial (active)"),
+                 ((HIGH + 100) / 2, "Olivine-depleted")]:
+        ax2.text(x, 1.01, t, ha="center", va="bottom", fontsize=8,
+                 transform=ax2.get_xaxis_transform())
+    ax2.set_title("(b) ● measured  △ LOI-derived  ○ predicted ±1σ  | median",
+                  fontsize=10, pad=18)
+    fig.savefig(f"{OUT}/Fig_India_map.png", dpi=300)
+    plt.close(fig)
+
+
+def main():
+    os.makedirs(OUT, exist_ok=True)
+    d = predict_density(load_india())
+    independent_test(d)
+    d = final_value(pd.concat([d, load_andaman()], ignore_index=True))
+    d[["Sample_ID", "Province", "District", "State", "Rock_Type", "rock_class", "rho",
+       "K_SI", "LOI_wt_pct", "s_measured", "s_loi", "s_pred", "s_pred_sigma", "s_final",
+       "s_source", "stage", "Reference"]].round(4).to_csv(f"{OUT}/india_samples_final.csv",
+                                                           index=False)
+    s = locality_summary(d)
+    print(s[["Province", "n", "n_measured", "n_LOI", "n_predicted", "s_median",
+             "stage_of_median"]].round(1).to_string(index=False))
+    threshold_sensitivity(s)
+    plot_map(d, s)
+    print(f"Saved tables + Fig_India_map.png to ./{OUT}")
+
+
+if __name__ == "__main__":
+    main()

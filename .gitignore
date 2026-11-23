@@ -1,0 +1,4 @@
+__pycache__/
+*.pyc
+*.joblib
+data/Final_Table_RP_Props_Github.xlsx
