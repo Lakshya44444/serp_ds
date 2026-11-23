@@ -1,88 +1,88 @@
 Sample_ID,Province,District,State,Rock_Type,rock_class,rho,K_SI,LOI_wt_pct,s_measured,s_loi,s_pred,s_pred_sigma,s_final,s_source,stage,Reference
-P-1,Eastern Dharwar Craton,Anantapur,Andhra Pradesh,Kimberlite,Kimberlite,2.6768,0.0002,,93.0,,78.5659,10.9822,93.0,measured,Olivine-depleted,Mukherjee et al. 2025
-CC-1,Eastern Dharwar Craton,Anantapur,Andhra Pradesh,Kimberlite,Kimberlite,2.8568,0.0027,,84.0,,55.191,10.9793,84.0,measured,Olivine-depleted,Mukherjee et al. 2025
-P-3,Eastern Dharwar Craton,Anantapur,Andhra Pradesh,Kimberlite,Kimberlite,2.807,0.0057,,71.0,,61.6581,10.9791,71.0,measured,Olivine-depleted,Mukherjee et al. 2025
-P2-X,Eastern Dharwar Craton,Anantapur,Andhra Pradesh,Kimberlite,Kimberlite,2.8305,0.009,,93.0,,58.6063,10.9791,93.0,measured,Olivine-depleted,Mukherjee et al. 2025
-SK-2,Eastern Dharwar Craton,Anantapur,Andhra Pradesh,Kimberlite,Kimberlite,2.931,0.0055,,6.0,,45.5553,10.9808,6.0,measured,Weak,Mukherjee et al. 2025
-P-16,Eastern Dharwar Craton,Anantapur,Andhra Pradesh,Kimberlite,Kimberlite,2.9355,0.0002,,72.0,,44.971,10.9809,72.0,measured,Olivine-depleted,Mukherjee et al. 2025
-ND- 1.4,Nidar Ophiolite Complex,Nyoma,Ladakh UT,Ultramafics,Ultramafic,2.87,0.0007,,,,53.4768,10.9794,53.4768,predicted,Partial (active window),Kapawar et al. 2026
-ND- 2.1,Nidar Ophiolite Complex,Nyoma,Ladakh UT,Ultramafics,Ultramafic,2.61,0.0011,,,,87.2406,10.9857,87.2406,predicted,Olivine-depleted,Kapawar et al. 2026
-ND- 3.4,Nidar Ophiolite Complex,Nyoma,Ladakh UT,Ultramafics,Ultramafic,2.98,0.0005,,,,39.1922,10.9826,39.1922,predicted,Partial (active window),Kapawar et al. 2026
-ND- 4.3,Nidar Ophiolite Complex,Nyoma,Ladakh UT,Ultramafics,Ultramafic,2.96,0.0005,,,,41.7894,10.9818,41.7894,predicted,Partial (active window),Kapawar et al. 2026
-ND- 4.5,Nidar Ophiolite Complex,Nyoma,Ladakh UT,Ultramafics,Ultramafic,2.77,0.0008,,,,66.4629,10.9795,66.4629,predicted,Olivine-depleted,Kapawar et al. 2026
-ND- 6.5,Nidar Ophiolite Complex,Nyoma,Ladakh UT,Ultramafics,Ultramafic,2.81,0.0008,,,,61.2685,10.9791,61.2685,predicted,Olivine-depleted,Kapawar et al. 2026
-S-1,Manipur Ophiolite Complex,Chandel/Ukhrul,Manipur,Peridotites,Ultramafic,,,,90.0,,,,90.0,measured,Olivine-depleted,Khuman et al. 2022
-S-2(2),Manipur Ophiolite Complex,Chandel/Ukhrul,Manipur,Peridotites,Ultramafic,,,,89.0,,,,89.0,measured,Olivine-depleted,Khuman et al. 2022
-S-4(1),Manipur Ophiolite Complex,Chandel/Ukhrul,Manipur,Peridotites,Ultramafic,,,,88.0,,,,88.0,measured,Olivine-depleted,Khuman et al. 2022
-S-3(2),Manipur Ophiolite Complex,Chandel/Ukhrul,Manipur,Peridotites,Ultramafic,,,,86.0,,,,86.0,measured,Olivine-depleted,Khuman et al. 2022
-S-4(B),Manipur Ophiolite Complex,Chandel/Ukhrul,Manipur,Peridotites,Ultramafic,,,,89.0,,,,89.0,measured,Olivine-depleted,Khuman et al. 2022
-S-5(A),Manipur Ophiolite Complex,Chandel/Ukhrul,Manipur,Peridotites,Ultramafic,,,,89.0,,,,89.0,measured,Olivine-depleted,Khuman et al. 2022
-S-6,Manipur Ophiolite Complex,Chandel/Ukhrul,Manipur,Peridotites,Ultramafic,,,,90.0,,,,90.0,measured,Olivine-depleted,Khuman et al. 2022
-S-7(2),Manipur Ophiolite Complex,Chandel/Ukhrul,Manipur,Peridotites,Ultramafic,,,,91.0,,,,91.0,measured,Olivine-depleted,Khuman et al. 2022
-S-8(1),Manipur Ophiolite Complex,Chandel/Ukhrul,Manipur,Peridotites,Ultramafic,,,,78.0,,,,78.0,measured,Olivine-depleted,Khuman et al. 2022
-S-9(1),Manipur Ophiolite Complex,Chandel/Ukhrul,Manipur,Peridotites,Ultramafic,,,,72.0,,,,72.0,measured,Olivine-depleted,Khuman et al. 2022
-S-10(A),Manipur Ophiolite Complex,Chandel/Ukhrul,Manipur,Peridotites,Ultramafic,,,,84.0,,,,84.0,measured,Olivine-depleted,Khuman et al. 2022
-S-11(2),Manipur Ophiolite Complex,Chandel/Ukhrul,Manipur,Peridotites,Ultramafic,,,,77.0,,,,77.0,measured,Olivine-depleted,Khuman et al. 2022
-S-12,Manipur Ophiolite Complex,Chandel/Ukhrul,Manipur,Peridotites,Ultramafic,,,,84.0,,,,84.0,measured,Olivine-depleted,Khuman et al. 2022
-S-13(A),Manipur Ophiolite Complex,Chandel/Ukhrul,Manipur,Peridotites,Ultramafic,,,,87.0,,,,87.0,measured,Olivine-depleted,Khuman et al. 2022
-S-14(1),Manipur Ophiolite Complex,Chandel/Ukhrul,Manipur,Peridotites,Ultramafic,,,,85.0,,,,85.0,measured,Olivine-depleted,Khuman et al. 2022
-S-17,Manipur Ophiolite Complex,Chandel/Ukhrul,Manipur,Peridotites,Ultramafic,,,,73.0,,,,73.0,measured,Olivine-depleted,Khuman et al. 2022
-S-18(2),Manipur Ophiolite Complex,Chandel/Ukhrul,Manipur,Peridotites,Ultramafic,,,,93.0,,,,93.0,measured,Olivine-depleted,Khuman et al. 2022
-Su-35(A),Manipur Ophiolite Complex,Chandel/Ukhrul,Manipur,Peridotites,Ultramafic,,,,93.0,,,,93.0,measured,Olivine-depleted,Khuman et al. 2022
-S-11(kw),Manipur Ophiolite Complex,Chandel/Ukhrul,Manipur,Peridotites,Ultramafic,,,,92.0,,,,92.0,measured,Olivine-depleted,Khuman et al. 2022
-Su-79,Manipur Ophiolite Complex,Chandel/Ukhrul,Manipur,Peridotites,Ultramafic,,,,60.0,,,,60.0,measured,Partial (active window),Khuman et al. 2022
-Su-75,Manipur Ophiolite Complex,Chandel/Ukhrul,Manipur,Peridotites,Ultramafic,,,,60.0,,,,60.0,measured,Partial (active window),Khuman et al. 2022
-IND_NOC_DAS_001,Himalayan Ophiolite Belt,Leh,Ladakh UT,"Lherzolite (xenolith in dunite channel, serpentinized)",Ultramafic,,,,19.0,,,,19.0,measured,Weak,Das et al. 2015
-IND_NOC_DAS_002,Himalayan Ophiolite Belt,Leh,Ladakh UT,"Lherzolite (xenolith in dunite channel, weakly serpentinized)",Ultramafic,,,,5.0,,,,5.0,measured,Weak,Das et al. 2015
-IND_NOC_DAS_003,Himalayan Ophiolite Belt,Leh,Ladakh UT,"Dunite (channelized, moderately serpentinized, mesh texture)",Ultramafic,,,,12.5,,,,12.5,measured,Weak,Das et al. 2015
-IND_SINGHBHUM_011,Eastern India,Mayurbhanj,Odisha,Lherzolite,Ultramafic,,,,9.84,,,,9.84,measured,Weak,Dwivedi et al. 2022
-IND_BST_001,Central India,Kanker,Chhattisgarh,Orangeite (Group II Kimberlite),Kimberlite,,,,73.12,,,,73.12,measured,Olivine-depleted,Chalapathi Rao et al. 2011
-IND_BST_002,Central India,Kanker,Chhattisgarh,Orangeite (Group II Kimberlite),Kimberlite,,,,100.0,,,,100.0,measured,Olivine-depleted,Chalapathi Rao et al. 2011
-IND_BST_003,Central India,Kanker,Chhattisgarh,Orangeite (Group II Kimberlite),Kimberlite,,,,84.0,,,,84.0,measured,Olivine-depleted,Chalapathi Rao et al. 2011
-IND_BST_004,Central India,Kanker,Chhattisgarh,Orangeite (Group II Kimberlite),Kimberlite,,,,83.36,,,,83.36,measured,Olivine-depleted,Chalapathi Rao et al. 2011
-IND_BST_005,Central India,Kanker,Chhattisgarh,Orangeite (Group II Kimberlite),Kimberlite,,,,58.88,,,,58.88,measured,Partial (active window),Chalapathi Rao et al. 2011
-IND_BST_006,Central India,Kanker,Chhattisgarh,Orangeite (Group II Kimberlite),Kimberlite,,,,77.36,,,,77.36,measured,Olivine-depleted,Chalapathi Rao et al. 2011
-IND_BST_007,Central India,Kanker,Chhattisgarh,Orangeite (Group II Kimberlite),Kimberlite,,,,100.0,,,,100.0,measured,Olivine-depleted,Chalapathi Rao et al. 2011
-IND_BST_008,Central India,Kanker,Chhattisgarh,Orangeite (Group II Kimberlite),Kimberlite,,,,100.0,,,,100.0,measured,Olivine-depleted,Chalapathi Rao et al. 2011
-IND_BST_009,Central India,Kanker,Chhattisgarh,Orangeite (Group II Kimberlite),Kimberlite,,,,100.0,,,,100.0,measured,Olivine-depleted,Chalapathi Rao et al. 2011
-IND_TTZ_013,Tidding-Tsangpo Suture Zone,Anjaw,Arunachal Pradesh,Serpentinized Harzburgite,Ultramafic,,,,97.8,,,,97.8,measured,Olivine-depleted,Dutt et al. 2021
-IND_TTZ_014,Tidding-Tsangpo Suture Zone,Anjaw,Arunachal Pradesh,Serpentinized Harzburgite,Ultramafic,,,,34.1,,,,34.1,measured,Partial (active window),Dutt et al. 2021
-IND_TTZ_015,Tidding-Tsangpo Suture Zone,Anjaw,Arunachal Pradesh,Harzburgite (serpentinized),Ultramafic,,,,42.8,,,,42.8,measured,Partial (active window),Dutt et al. 2021
-IND_TTZ_016,Tidding-Tsangpo Suture Zone,Anjaw,Arunachal Pradesh,Serpentinized Peridotite,Ultramafic,,,,89.7,,,,89.7,measured,Olivine-depleted,Dutt et al. 2021
-IND_TTZ_017,Tidding-Tsangpo Suture Zone,Dibang Valley,Arunachal Pradesh,Serpentinized Peridotite,Ultramafic,,,,89.7,,,,89.7,measured,Olivine-depleted,Dutt et al. 2021
-IND_TTZ_018,Tidding-Tsangpo Suture Zone,Dibang Valley,Arunachal Pradesh,Serpentinized Peridotite,Ultramafic,,,,32.2,,,,32.2,measured,Partial (active window),Dutt et al. 2021
-IND_TTZ_019,Tidding-Tsangpo Suture Zone,Dibang Valley,Arunachal Pradesh,"Dunite (cumulate, comparatively fresh)",Ultramafic,,,,1.4,,,,1.4,measured,Weak,Dutt et al. 2021
-IND_TTZ_020,Tidding-Tsangpo Suture Zone,Dibang Valley,Arunachal Pradesh,Serpentinized Harzburgite,Ultramafic,,,,28.0,,,,28.0,measured,Partial (active window),Dutt et al. 2021
-IND_TTZ_021,Tidding-Tsangpo Suture Zone,Dibang Valley,Arunachal Pradesh,Serpentinite (completely serpentinized harzburgite),Ultramafic,,,,100.0,,,,100.0,measured,Olivine-depleted,Dutt et al. 2021
-IND_TTZ_022,Tidding-Tsangpo Suture Zone,Dibang Valley,Arunachal Pradesh,Serpentinized Peridotite,Ultramafic,,,,75.3,,,,75.3,measured,Olivine-depleted,Dutt et al. 2021
-IND_TTZ_023,Tidding-Tsangpo Suture Zone,Dibang Valley,Arunachal Pradesh,Serpentinized Peridotite,Ultramafic,,,,28.6,,,,28.6,measured,Partial (active window),Dutt et al. 2021
-N027,Nagaland Ophiolite Complex,,,Spllherzolite,Ultramafic,,,,72.0,,,,72.0,measured,Olivine-depleted,"Ao et al., 2021"
-N07A,Nagaland Ophiolite Complex,,,Dunite,Ultramafic,,,,22.0,,,,22.0,measured,Partial (active window),"Ao et al., 2021"
-N021,Nagaland Ophiolite Complex,,,Dunite,Ultramafic,,,,55.0,,,,55.0,measured,Partial (active window),"Ao et al., 2021"
-N044,Nagaland Ophiolite Complex,,,Harzburgite,Ultramafic,,,,42.0,,,,42.0,measured,Partial (active window),"Ao et al., 2021"
-N045,Nagaland Ophiolite Complex,,,Harzburgite,Ultramafic,,,,64.0,,,,64.0,measured,Olivine-depleted,"Ao et al., 2021"
-N048,Nagaland Ophiolite Complex,,,Harzburgite,Ultramafic,,,,32.0,,,,32.0,measured,Partial (active window),"Ao et al., 2021"
-DR-26,Dras Opholitic Melange,,Ladakh,Dunite,Ultramafic,,,,35.2,,,,35.2,measured,Partial (active window),"Ramana et al., 1986"
-DR-22,Dras Opholitic Melange,,Ladakh,Peridotite,Ultramafic,,,,24.0,,,,24.0,measured,Partial (active window),"Ramana et al., 1986"
-DRM-34,Dras Opholitic Melange,,Ladakh,Peridotite,Ultramafic,,,,30.0,,,,30.0,measured,Partial (active window),"Ramana et al., 1986"
-DRM-3,Dras Opholitic Melange,,Ladakh,serpentinite,Ultramafic,,,,90.0,,,,90.0,measured,Olivine-depleted,"Ramana et al., 1986"
-DRM-29B,Dras Opholitic Melange,,Ladakh,Peridotite,Ultramafic,2.81,,,,,61.2685,10.9791,61.2685,predicted,Olivine-depleted,"Ramana et al., 1986"
-DRM-34A,Dras Opholitic Melange,,Ladakh,Peridotite,Ultramafic,2.87,,,,,53.4768,10.9794,53.4768,predicted,Partial (active window),"Ramana et al., 1986"
-DRM-3A,Dras Opholitic Melange,,Ladakh,serpentinite,Ultramafic,2.61,,,,,87.2406,10.9857,87.2406,predicted,Olivine-depleted,"Ramana et al., 1986"
-DRM-6B,Dras Opholitic Melange,,Ladakh,serpentinite,Ultramafic,2.6,,,,,88.5392,10.9864,88.5392,predicted,Olivine-depleted,"Ramana et al., 1986"
-DRM-24A,Dras Opholitic Melange,,Ladakh,serpentinite,Ultramafic,2.6,,,,,88.5392,10.9864,88.5392,predicted,Olivine-depleted,"Ramana et al., 1986"
-DRM-35,Dras Opholitic Melange,,Ladakh,serpentinite,Ultramafic,2.63,,,,,84.6434,10.9845,84.6434,predicted,Olivine-depleted,"Ramana et al., 1986"
-AN-68,Andaman Ophiolite,South Andaman,Andaman and Nicobar Islands,Serpentinized dunite (Badmash Pahar),Ultramafic,,,6.87,,52.8462,,,52.8462,LOI-derived,Partial (active window),Saha et al. 2018
-AN-67,Andaman Ophiolite,South Andaman,Andaman and Nicobar Islands,Serpentinized dunite (Badmash Pahar),Ultramafic,,,5.31,,40.8462,,,40.8462,LOI-derived,Partial (active window),Saha et al. 2018
-AN-64,Andaman Ophiolite,South Andaman,Andaman and Nicobar Islands,Serpentinized dunite (Badmash Pahar),Ultramafic,,,8.61,,66.2308,,,66.2308,LOI-derived,Olivine-depleted,Saha et al. 2018
-AN-56,Andaman Ophiolite,South Andaman,Andaman and Nicobar Islands,Serpentinized dunite (Badmash Pahar),Ultramafic,,,9.07,,69.7692,,,69.7692,LOI-derived,Olivine-depleted,Saha et al. 2018
-AN-65,Andaman Ophiolite,South Andaman,Andaman and Nicobar Islands,Serpentinized dunite (Badmash Pahar),Ultramafic,,,6.59,,50.6923,,,50.6923,LOI-derived,Partial (active window),Saha et al. 2018
-AN-54,Andaman Ophiolite,South Andaman,Andaman and Nicobar Islands,Serpentinized dunite (Badmash Pahar),Ultramafic,,,4.24,,32.6154,,,32.6154,LOI-derived,Partial (active window),Saha et al. 2018
-AN-53,Andaman Ophiolite,South Andaman,Andaman and Nicobar Islands,Serpentinized dunite (Badmash Pahar),Ultramafic,,,7.21,,55.4615,,,55.4615,LOI-derived,Partial (active window),Saha et al. 2018
-AN-52,Andaman Ophiolite,South Andaman,Andaman and Nicobar Islands,Serpentinized dunite (Badmash Pahar),Ultramafic,,,9.34,,71.8462,,,71.8462,LOI-derived,Olivine-depleted,Saha et al. 2018
-AN-51,Andaman Ophiolite,South Andaman,Andaman and Nicobar Islands,Serpentinized dunite (Badmash Pahar),Ultramafic,,,7.36,,56.6154,,,56.6154,LOI-derived,Partial (active window),Saha et al. 2018
-AN-89,Andaman Ophiolite,South Andaman,Andaman and Nicobar Islands,Serpentinized dunite (Badmash Pahar),Ultramafic,,,5.79,,44.5385,,,44.5385,LOI-derived,Partial (active window),Saha et al. 2018
-AN-91,Andaman Ophiolite,South Andaman,Andaman and Nicobar Islands,Serpentinized dunite (Badmash Pahar),Ultramafic,,,7.46,,57.3846,,,57.3846,LOI-derived,Partial (active window),Saha et al. 2018
-AN-92,Andaman Ophiolite,South Andaman,Andaman and Nicobar Islands,Serpentinized dunite (Badmash Pahar),Ultramafic,,,9.84,,75.6923,,,75.6923,LOI-derived,Olivine-depleted,Saha et al. 2018
-AN-93,Andaman Ophiolite,South Andaman,Andaman and Nicobar Islands,Serpentinized dunite (Badmash Pahar),Ultramafic,,,6.98,,53.6923,,,53.6923,LOI-derived,Partial (active window),Saha et al. 2018
-AN-94,Andaman Ophiolite,South Andaman,Andaman and Nicobar Islands,Serpentinized dunite (Badmash Pahar),Ultramafic,,,5.89,,45.3077,,,45.3077,LOI-derived,Partial (active window),Saha et al. 2018
+P-1,Eastern Dharwar Craton,Anantapur,Andhra Pradesh,Kimberlite,Kimberlite,2.6768,0.0002,,93.0,,78.5659,10.9822,93.0,measured,Advanced,Mukherjee et al. 2025
+CC-1,Eastern Dharwar Craton,Anantapur,Andhra Pradesh,Kimberlite,Kimberlite,2.8568,0.0027,,84.0,,55.191,10.9793,84.0,measured,Advanced,Mukherjee et al. 2025
+P-3,Eastern Dharwar Craton,Anantapur,Andhra Pradesh,Kimberlite,Kimberlite,2.807,0.0057,,71.0,,61.6581,10.9791,71.0,measured,Advanced,Mukherjee et al. 2025
+P2-X,Eastern Dharwar Craton,Anantapur,Andhra Pradesh,Kimberlite,Kimberlite,2.8305,0.009,,93.0,,58.6063,10.9791,93.0,measured,Advanced,Mukherjee et al. 2025
+SK-2,Eastern Dharwar Craton,Anantapur,Andhra Pradesh,Kimberlite,Kimberlite,2.931,0.0055,,6.0,,45.5553,10.9808,6.0,measured,Partial,Mukherjee et al. 2025
+P-16,Eastern Dharwar Craton,Anantapur,Andhra Pradesh,Kimberlite,Kimberlite,2.9355,0.0002,,72.0,,44.971,10.9809,72.0,measured,Advanced,Mukherjee et al. 2025
+ND- 1.4,Nidar Ophiolite Complex,Nyoma,Ladakh UT,Ultramafics,Ultramafic,2.87,0.0007,,,,53.4768,10.9794,53.4768,predicted,Transitional,Kapawar et al. 2026
+ND- 2.1,Nidar Ophiolite Complex,Nyoma,Ladakh UT,Ultramafics,Ultramafic,2.61,0.0011,,,,87.2406,10.9857,87.2406,predicted,Advanced,Kapawar et al. 2026
+ND- 3.4,Nidar Ophiolite Complex,Nyoma,Ladakh UT,Ultramafics,Ultramafic,2.98,0.0005,,,,39.1922,10.9826,39.1922,predicted,Partial,Kapawar et al. 2026
+ND- 4.3,Nidar Ophiolite Complex,Nyoma,Ladakh UT,Ultramafics,Ultramafic,2.96,0.0005,,,,41.7894,10.9818,41.7894,predicted,Partial,Kapawar et al. 2026
+ND- 4.5,Nidar Ophiolite Complex,Nyoma,Ladakh UT,Ultramafics,Ultramafic,2.77,0.0008,,,,66.4629,10.9795,66.4629,predicted,Transitional,Kapawar et al. 2026
+ND- 6.5,Nidar Ophiolite Complex,Nyoma,Ladakh UT,Ultramafics,Ultramafic,2.81,0.0008,,,,61.2685,10.9791,61.2685,predicted,Transitional,Kapawar et al. 2026
+S-1,Manipur Ophiolite Complex,Chandel/Ukhrul,Manipur,Peridotites,Ultramafic,,,,90.0,,,,90.0,measured,Advanced,Khuman et al. 2022
+S-2(2),Manipur Ophiolite Complex,Chandel/Ukhrul,Manipur,Peridotites,Ultramafic,,,,89.0,,,,89.0,measured,Advanced,Khuman et al. 2022
+S-4(1),Manipur Ophiolite Complex,Chandel/Ukhrul,Manipur,Peridotites,Ultramafic,,,,88.0,,,,88.0,measured,Advanced,Khuman et al. 2022
+S-3(2),Manipur Ophiolite Complex,Chandel/Ukhrul,Manipur,Peridotites,Ultramafic,,,,86.0,,,,86.0,measured,Advanced,Khuman et al. 2022
+S-4(B),Manipur Ophiolite Complex,Chandel/Ukhrul,Manipur,Peridotites,Ultramafic,,,,89.0,,,,89.0,measured,Advanced,Khuman et al. 2022
+S-5(A),Manipur Ophiolite Complex,Chandel/Ukhrul,Manipur,Peridotites,Ultramafic,,,,89.0,,,,89.0,measured,Advanced,Khuman et al. 2022
+S-6,Manipur Ophiolite Complex,Chandel/Ukhrul,Manipur,Peridotites,Ultramafic,,,,90.0,,,,90.0,measured,Advanced,Khuman et al. 2022
+S-7(2),Manipur Ophiolite Complex,Chandel/Ukhrul,Manipur,Peridotites,Ultramafic,,,,91.0,,,,91.0,measured,Advanced,Khuman et al. 2022
+S-8(1),Manipur Ophiolite Complex,Chandel/Ukhrul,Manipur,Peridotites,Ultramafic,,,,78.0,,,,78.0,measured,Advanced,Khuman et al. 2022
+S-9(1),Manipur Ophiolite Complex,Chandel/Ukhrul,Manipur,Peridotites,Ultramafic,,,,72.0,,,,72.0,measured,Advanced,Khuman et al. 2022
+S-10(A),Manipur Ophiolite Complex,Chandel/Ukhrul,Manipur,Peridotites,Ultramafic,,,,84.0,,,,84.0,measured,Advanced,Khuman et al. 2022
+S-11(2),Manipur Ophiolite Complex,Chandel/Ukhrul,Manipur,Peridotites,Ultramafic,,,,77.0,,,,77.0,measured,Advanced,Khuman et al. 2022
+S-12,Manipur Ophiolite Complex,Chandel/Ukhrul,Manipur,Peridotites,Ultramafic,,,,84.0,,,,84.0,measured,Advanced,Khuman et al. 2022
+S-13(A),Manipur Ophiolite Complex,Chandel/Ukhrul,Manipur,Peridotites,Ultramafic,,,,87.0,,,,87.0,measured,Advanced,Khuman et al. 2022
+S-14(1),Manipur Ophiolite Complex,Chandel/Ukhrul,Manipur,Peridotites,Ultramafic,,,,85.0,,,,85.0,measured,Advanced,Khuman et al. 2022
+S-17,Manipur Ophiolite Complex,Chandel/Ukhrul,Manipur,Peridotites,Ultramafic,,,,73.0,,,,73.0,measured,Advanced,Khuman et al. 2022
+S-18(2),Manipur Ophiolite Complex,Chandel/Ukhrul,Manipur,Peridotites,Ultramafic,,,,93.0,,,,93.0,measured,Advanced,Khuman et al. 2022
+Su-35(A),Manipur Ophiolite Complex,Chandel/Ukhrul,Manipur,Peridotites,Ultramafic,,,,93.0,,,,93.0,measured,Advanced,Khuman et al. 2022
+S-11(kw),Manipur Ophiolite Complex,Chandel/Ukhrul,Manipur,Peridotites,Ultramafic,,,,92.0,,,,92.0,measured,Advanced,Khuman et al. 2022
+Su-79,Manipur Ophiolite Complex,Chandel/Ukhrul,Manipur,Peridotites,Ultramafic,,,,60.0,,,,60.0,measured,Transitional,Khuman et al. 2022
+Su-75,Manipur Ophiolite Complex,Chandel/Ukhrul,Manipur,Peridotites,Ultramafic,,,,60.0,,,,60.0,measured,Transitional,Khuman et al. 2022
+IND_NOC_DAS_001,Himalayan Ophiolite Belt,Leh,Ladakh UT,"Lherzolite (xenolith in dunite channel, serpentinized)",Ultramafic,,,,19.0,,,,19.0,measured,Partial,Das et al. 2015
+IND_NOC_DAS_002,Himalayan Ophiolite Belt,Leh,Ladakh UT,"Lherzolite (xenolith in dunite channel, weakly serpentinized)",Ultramafic,,,,5.0,,,,5.0,measured,Partial,Das et al. 2015
+IND_NOC_DAS_003,Himalayan Ophiolite Belt,Leh,Ladakh UT,"Dunite (channelized, moderately serpentinized, mesh texture)",Ultramafic,,,,12.5,,,,12.5,measured,Partial,Das et al. 2015
+IND_SINGHBHUM_011,Eastern India,Mayurbhanj,Odisha,Lherzolite,Ultramafic,,,,9.84,,,,9.84,measured,Partial,Dwivedi et al. 2022
+IND_BST_001,Central India,Kanker,Chhattisgarh,Orangeite (Group II Kimberlite),Kimberlite,,,,73.12,,,,73.12,measured,Advanced,Chalapathi Rao et al. 2011
+IND_BST_002,Central India,Kanker,Chhattisgarh,Orangeite (Group II Kimberlite),Kimberlite,,,,100.0,,,,100.0,measured,Advanced,Chalapathi Rao et al. 2011
+IND_BST_003,Central India,Kanker,Chhattisgarh,Orangeite (Group II Kimberlite),Kimberlite,,,,84.0,,,,84.0,measured,Advanced,Chalapathi Rao et al. 2011
+IND_BST_004,Central India,Kanker,Chhattisgarh,Orangeite (Group II Kimberlite),Kimberlite,,,,83.36,,,,83.36,measured,Advanced,Chalapathi Rao et al. 2011
+IND_BST_005,Central India,Kanker,Chhattisgarh,Orangeite (Group II Kimberlite),Kimberlite,,,,58.88,,,,58.88,measured,Transitional,Chalapathi Rao et al. 2011
+IND_BST_006,Central India,Kanker,Chhattisgarh,Orangeite (Group II Kimberlite),Kimberlite,,,,77.36,,,,77.36,measured,Advanced,Chalapathi Rao et al. 2011
+IND_BST_007,Central India,Kanker,Chhattisgarh,Orangeite (Group II Kimberlite),Kimberlite,,,,100.0,,,,100.0,measured,Advanced,Chalapathi Rao et al. 2011
+IND_BST_008,Central India,Kanker,Chhattisgarh,Orangeite (Group II Kimberlite),Kimberlite,,,,100.0,,,,100.0,measured,Advanced,Chalapathi Rao et al. 2011
+IND_BST_009,Central India,Kanker,Chhattisgarh,Orangeite (Group II Kimberlite),Kimberlite,,,,100.0,,,,100.0,measured,Advanced,Chalapathi Rao et al. 2011
+IND_TTZ_013,Tidding-Tsangpo Suture Zone,Anjaw,Arunachal Pradesh,Serpentinized Harzburgite,Ultramafic,,,,97.8,,,,97.8,measured,Advanced,Dutt et al. 2021
+IND_TTZ_014,Tidding-Tsangpo Suture Zone,Anjaw,Arunachal Pradesh,Serpentinized Harzburgite,Ultramafic,,,,34.1,,,,34.1,measured,Partial,Dutt et al. 2021
+IND_TTZ_015,Tidding-Tsangpo Suture Zone,Anjaw,Arunachal Pradesh,Harzburgite (serpentinized),Ultramafic,,,,42.8,,,,42.8,measured,Partial,Dutt et al. 2021
+IND_TTZ_016,Tidding-Tsangpo Suture Zone,Anjaw,Arunachal Pradesh,Serpentinized Peridotite,Ultramafic,,,,89.7,,,,89.7,measured,Advanced,Dutt et al. 2021
+IND_TTZ_017,Tidding-Tsangpo Suture Zone,Dibang Valley,Arunachal Pradesh,Serpentinized Peridotite,Ultramafic,,,,89.7,,,,89.7,measured,Advanced,Dutt et al. 2021
+IND_TTZ_018,Tidding-Tsangpo Suture Zone,Dibang Valley,Arunachal Pradesh,Serpentinized Peridotite,Ultramafic,,,,32.2,,,,32.2,measured,Partial,Dutt et al. 2021
+IND_TTZ_019,Tidding-Tsangpo Suture Zone,Dibang Valley,Arunachal Pradesh,"Dunite (cumulate, comparatively fresh)",Ultramafic,,,,1.4,,,,1.4,measured,Partial,Dutt et al. 2021
+IND_TTZ_020,Tidding-Tsangpo Suture Zone,Dibang Valley,Arunachal Pradesh,Serpentinized Harzburgite,Ultramafic,,,,28.0,,,,28.0,measured,Partial,Dutt et al. 2021
+IND_TTZ_021,Tidding-Tsangpo Suture Zone,Dibang Valley,Arunachal Pradesh,Serpentinite (completely serpentinized harzburgite),Ultramafic,,,,100.0,,,,100.0,measured,Advanced,Dutt et al. 2021
+IND_TTZ_022,Tidding-Tsangpo Suture Zone,Dibang Valley,Arunachal Pradesh,Serpentinized Peridotite,Ultramafic,,,,75.3,,,,75.3,measured,Advanced,Dutt et al. 2021
+IND_TTZ_023,Tidding-Tsangpo Suture Zone,Dibang Valley,Arunachal Pradesh,Serpentinized Peridotite,Ultramafic,,,,28.6,,,,28.6,measured,Partial,Dutt et al. 2021
+N027,Nagaland Ophiolite Complex,,,Spllherzolite,Ultramafic,,,,72.0,,,,72.0,measured,Advanced,"Ao et al., 2021"
+N07A,Nagaland Ophiolite Complex,,,Dunite,Ultramafic,,,,22.0,,,,22.0,measured,Partial,"Ao et al., 2021"
+N021,Nagaland Ophiolite Complex,,,Dunite,Ultramafic,,,,55.0,,,,55.0,measured,Transitional,"Ao et al., 2021"
+N044,Nagaland Ophiolite Complex,,,Harzburgite,Ultramafic,,,,42.0,,,,42.0,measured,Partial,"Ao et al., 2021"
+N045,Nagaland Ophiolite Complex,,,Harzburgite,Ultramafic,,,,64.0,,,,64.0,measured,Transitional,"Ao et al., 2021"
+N048,Nagaland Ophiolite Complex,,,Harzburgite,Ultramafic,,,,32.0,,,,32.0,measured,Partial,"Ao et al., 2021"
+DR-26,Dras Opholitic Melange,,Ladakh,Dunite,Ultramafic,,,,35.2,,,,35.2,measured,Partial,"Ramana et al., 1986"
+DR-22,Dras Opholitic Melange,,Ladakh,Peridotite,Ultramafic,,,,24.0,,,,24.0,measured,Partial,"Ramana et al., 1986"
+DRM-34,Dras Opholitic Melange,,Ladakh,Peridotite,Ultramafic,,,,30.0,,,,30.0,measured,Partial,"Ramana et al., 1986"
+DRM-3,Dras Opholitic Melange,,Ladakh,serpentinite,Ultramafic,,,,90.0,,,,90.0,measured,Advanced,"Ramana et al., 1986"
+DRM-29B,Dras Opholitic Melange,,Ladakh,Peridotite,Ultramafic,2.81,,,,,61.2685,10.9791,61.2685,predicted,Transitional,"Ramana et al., 1986"
+DRM-34A,Dras Opholitic Melange,,Ladakh,Peridotite,Ultramafic,2.87,,,,,53.4768,10.9794,53.4768,predicted,Transitional,"Ramana et al., 1986"
+DRM-3A,Dras Opholitic Melange,,Ladakh,serpentinite,Ultramafic,2.61,,,,,87.2406,10.9857,87.2406,predicted,Advanced,"Ramana et al., 1986"
+DRM-6B,Dras Opholitic Melange,,Ladakh,serpentinite,Ultramafic,2.6,,,,,88.5392,10.9864,88.5392,predicted,Advanced,"Ramana et al., 1986"
+DRM-24A,Dras Opholitic Melange,,Ladakh,serpentinite,Ultramafic,2.6,,,,,88.5392,10.9864,88.5392,predicted,Advanced,"Ramana et al., 1986"
+DRM-35,Dras Opholitic Melange,,Ladakh,serpentinite,Ultramafic,2.63,,,,,84.6434,10.9845,84.6434,predicted,Advanced,"Ramana et al., 1986"
+AN-68,Andaman Ophiolite,South Andaman,Andaman and Nicobar Islands,Serpentinized dunite (Badmash Pahar),Ultramafic,,,6.87,,52.8462,,,52.8462,LOI-derived,Transitional,Saha et al. 2018
+AN-67,Andaman Ophiolite,South Andaman,Andaman and Nicobar Islands,Serpentinized dunite (Badmash Pahar),Ultramafic,,,5.31,,40.8462,,,40.8462,LOI-derived,Partial,Saha et al. 2018
+AN-64,Andaman Ophiolite,South Andaman,Andaman and Nicobar Islands,Serpentinized dunite (Badmash Pahar),Ultramafic,,,8.61,,66.2308,,,66.2308,LOI-derived,Transitional,Saha et al. 2018
+AN-56,Andaman Ophiolite,South Andaman,Andaman and Nicobar Islands,Serpentinized dunite (Badmash Pahar),Ultramafic,,,9.07,,69.7692,,,69.7692,LOI-derived,Transitional,Saha et al. 2018
+AN-65,Andaman Ophiolite,South Andaman,Andaman and Nicobar Islands,Serpentinized dunite (Badmash Pahar),Ultramafic,,,6.59,,50.6923,,,50.6923,LOI-derived,Transitional,Saha et al. 2018
+AN-54,Andaman Ophiolite,South Andaman,Andaman and Nicobar Islands,Serpentinized dunite (Badmash Pahar),Ultramafic,,,4.24,,32.6154,,,32.6154,LOI-derived,Partial,Saha et al. 2018
+AN-53,Andaman Ophiolite,South Andaman,Andaman and Nicobar Islands,Serpentinized dunite (Badmash Pahar),Ultramafic,,,7.21,,55.4615,,,55.4615,LOI-derived,Transitional,Saha et al. 2018
+AN-52,Andaman Ophiolite,South Andaman,Andaman and Nicobar Islands,Serpentinized dunite (Badmash Pahar),Ultramafic,,,9.34,,71.8462,,,71.8462,LOI-derived,Advanced,Saha et al. 2018
+AN-51,Andaman Ophiolite,South Andaman,Andaman and Nicobar Islands,Serpentinized dunite (Badmash Pahar),Ultramafic,,,7.36,,56.6154,,,56.6154,LOI-derived,Transitional,Saha et al. 2018
+AN-89,Andaman Ophiolite,South Andaman,Andaman and Nicobar Islands,Serpentinized dunite (Badmash Pahar),Ultramafic,,,5.79,,44.5385,,,44.5385,LOI-derived,Partial,Saha et al. 2018
+AN-91,Andaman Ophiolite,South Andaman,Andaman and Nicobar Islands,Serpentinized dunite (Badmash Pahar),Ultramafic,,,7.46,,57.3846,,,57.3846,LOI-derived,Transitional,Saha et al. 2018
+AN-92,Andaman Ophiolite,South Andaman,Andaman and Nicobar Islands,Serpentinized dunite (Badmash Pahar),Ultramafic,,,9.84,,75.6923,,,75.6923,LOI-derived,Advanced,Saha et al. 2018
+AN-93,Andaman Ophiolite,South Andaman,Andaman and Nicobar Islands,Serpentinized dunite (Badmash Pahar),Ultramafic,,,6.98,,53.6923,,,53.6923,LOI-derived,Transitional,Saha et al. 2018
+AN-94,Andaman Ophiolite,South Andaman,Andaman and Nicobar Islands,Serpentinized dunite (Badmash Pahar),Ultramafic,,,5.89,,45.3077,,,45.3077,LOI-derived,Partial,Saha et al. 2018

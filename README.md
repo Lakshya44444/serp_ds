@@ -34,8 +34,11 @@ python india_analysis.py   # India compilation, prediction, test, H2 overlay, ma
    - serpentinization per sample: measured → LOI-derived (s = LOI/13 × 100, upper bound) →
      predicted from density (±1σ = bootstrap ⊕ LOSO RMSE);
    - independent test on Indian samples with both density and measured s;
-   - H2 stage: < 20 % Weak, 20–60 % Partial (active window), > 60 % Olivine-depleted;
-     thresholds tested ±10 % (`stage_threshold_sensitivity.csv`).
+   - serpentinization stage: < 50 % Partial, 50–70 % Transitional, > 70 % Advanced.
+     50 % = Mathur & Mukerji (2025) Vp/Vs–AI split ("might have low potential to generate
+     hydrogen" above it); 70 % = Maffione et al. (2014) magnetite onset at 60–70 %.
+     Stages describe relative residual potential, not H2 quantity; thresholds tested ±10 %
+     (`stage_threshold_sensitivity.csv`).
 
 ## Results
 | global LOSO | n | studies | best model | RMSE | R² |
@@ -50,24 +53,29 @@ tree and GP models for density data.
 India (median s, stage):
 | locality | n | source | median | stage |
 |---|---|---|---|---|
+| Leh (Das 2015) | 3 | measured | 13 % | Partial |
 | Tidding–Tsangpo | 11 | measured | 43 % | Partial |
 | Nagaland | 6 | measured | 49 % | Partial |
-| Andaman (Badmash Pahar) | 14 | LOI-derived | 55 % | Partial |
-| Nidar | 6 | predicted | 57 % | Partial |
-| Dras | 10 | measured + predicted | 73 % | Olivine-depleted |
-| Manipur | 21 | measured | 87 % | Olivine-depleted |
-| Leh (Das 2015) | 3 | measured | 13 % | Weak |
-| Kimberlites (Anantapur, Behradih) | 15 | measured | 78–84 % | Olivine-depleted |
+| Andaman (Badmash Pahar) | 14 | LOI-derived | 55 % | Transitional |
+| Nidar | 6 | predicted | 57 % | Transitional |
+| Dras | 10 | measured + predicted | 73 % | Advanced |
+| Manipur | 21 | measured | 87 % | Advanced |
+| Kimberlites (Anantapur, Behradih) | 15 | measured | 78–84 % | Advanced |
 
 - Density model on Indian kimberlites: RMSE 27.7 % (n = 6) → not valid outside peridotite protoliths.
-- Stage is robust to ±10 % threshold shifts except Andaman, Nidar and Leh (medians near a boundary).
-- Published H2 in India: measured only in SONATA hot springs on granite-gneiss (not ultramafic);
-  detected without a value in South Andaman serpentinized rocks (GSI 2025) and Tattapani.
-  The only serpentinite-hosted report (Andaman) falls in the Partial class — consistent with,
-  but not a test of, the stage hypothesis.
+- Threshold sensitivity (low 40–60 %, high 60–80 %): Manipur, Central India (always Advanced),
+  Leh and Mayurbhanj (always Partial) are stable; the other localities sit near a boundary, so the
+  robust result is the ranking of medians, not the class label.
+- Published H2 in India: measured only in SONATA hot springs on granite-gneiss (0.21–0.70 vol.%;
+  Bakreshwar 52 ppm; Bholeghata nil) — not ultramafic hosts. Detected without a value in South
+  Andaman "serpentinized pillow basalt" (GSI, DGH Annual Report 2024-25) and Tattapani. No Indian
+  H2 measurement exists on an ultramafic host, so the stage scheme cannot yet be tested in India.
 
 ## Open items
-- Ramana et al. 1986 (Dras) not located; DRM-x / DRM-xA pairing unknown.
+- Ramana et al. 1986 (Dras) not located under that citation; candidate source Ramana & Rao 1974,
+  Geophys. J. Int. 37:207–212 (density, porosity, Vp of Indian ultramafics). DRM-x / DRM-xA pairing unknown.
+- Manipur: Ningthoujam et al. 2012 (JAES 50:128–140) gives serpentinization only as 50–60 % and 80–90 % classes.
+- Related work to cite: Mahata & Ghosh (Nov 2026 preprint, Research Square) on Manipur H2 prospectivity.
 - Replace approximate locality coordinates with sample coordinates from each paper.
 - Rutland per-sample LOI (Bhattacharya et al. 2013, Ofioliti, Table 6) to add.
 - Verify H2 units in Chaudhuri et al. 2015 (WGC) and hot-spring coordinates.

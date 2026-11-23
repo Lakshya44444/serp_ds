@@ -13,7 +13,14 @@ Logic (one step = one reason):
           (13 wt% = H2O in pure lizardite; ignores carbonate/brucite -> upper bound)
        c. predicted from density (global LOSO-validated model, +-1 sigma)
   3. Independent test: Indian samples with BOTH density and measured s.
-  4. H2 stage per sample + threshold sensitivity test.
+  4. Serpentinization stage per sample + threshold sensitivity test. Boundaries are
+     literature-anchored, not tuned:
+       50 %  Mathur & Mukerji (2025): >~50 % serpentinized samples (Vp/Vs 2-2.3) "might have
+             low potential to generate hydrogen"
+       70 %  Maffione et al. (2014): magnetite production rises sharply after 60-70 %
+     Templeton et al. (2024, Oman): net H2 from partially serpentinized rock at depth; fully
+     serpentinized near-surface rock mostly consumes H2. Classes are relative residual
+     potential, NOT H2 quantity.
   5. Locality summary, published H2 occurrences overlay, map.
 
 Run:  python india_analysis.py
@@ -44,8 +51,8 @@ ULTRAMAFIC_WORDS = ["dunite", "harzburgite", "lherzolite", "peridotite", "serpen
                     "ultramafic"]
 KIMBERLITE_WORDS = ["kimberlite", "orangeite"]
 H2O_SERPENTINE = 13.0   # wt% H2O in pure lizardite
-LOW, HIGH = 20, 60      # stage thresholds (tested in sensitivity analysis)
-STAGE_NAMES = ["Weak", "Partial (active window)", "Olivine-depleted"]
+LOW, HIGH = 50, 70      # stage thresholds (literature-anchored; tested +-10 %)
+STAGE_NAMES = ["Partial", "Transitional", "Advanced"]
 SOURCE_STYLE = {"measured": ("o", "k"), "LOI-derived": ("^", "royalblue"),
                 "predicted": ("o", "red")}
 
@@ -148,17 +155,19 @@ def locality_summary(d):
 
 
 def threshold_sensitivity(s):
-    """Does a province's stage change if the 20/60 % thresholds move by +-10 %?"""
+    """Does a province's stage change if the 50/70 % thresholds move by +-10 %?"""
     rows = []
-    for low in (10, 20, 30):
-        for high in (50, 60, 70):
+    for low in (40, 50, 60):
+        for high in (60, 70, 80):
+            if low >= high:
+                continue
             st = stage(s["s_median"], low, high)
             rows.append({"low": low, "high": high,
                          **dict(zip(s["Province"], st.astype(str)))})
     t = pd.DataFrame(rows)
     t.to_csv(f"{OUT}/stage_threshold_sensitivity.csv", index=False)
     changed = [p for p in s["Province"] if t[p].nunique() > 1]
-    print(f"Threshold sensitivity (low 10-30, high 50-70): stage changes for {changed or 'none'}")
+    print(f"Threshold sensitivity (low 40-60, high 60-80): stage changes for {changed or 'none'}")
 
 
 # ---------------------------------------------------------------- figure
@@ -184,8 +193,8 @@ def plot_map(d, s):
                    marker=marker, edgecolor=edge, lw=1.4, zorder=3)
         ax.annotate(r["Locality"].split(" (")[0], (r["lon"], r["lat"]), xytext=(6, 4),
                     textcoords="offset points", fontsize=7)
-    h2 = pd.read_csv(H2_FILE)
-    meas = h2["status"] == "measured"
+    h2 = pd.read_csv(H2_FILE).dropna(subset=["lat", "lon"])
+    meas = h2["status"].str.startswith("measured")
     ax.scatter(h2.loc[meas, "lon"], h2.loc[meas, "lat"], marker="*", s=140, c="orange",
                edgecolor="k", lw=0.6, zorder=4)
     ax.scatter(h2.loc[~meas, "lon"], h2.loc[~meas, "lat"], marker="*", s=140, c="white",
@@ -197,7 +206,7 @@ def plot_map(d, s):
               ("o", "grey", "royalblue", "Ultramafic, LOI-derived s"),
               ("o", "white", "red", "Ultramafic, predicted from density"),
               ("s", "grey", "k", "Kimberlite"),
-              ("*", "orange", "k", "H$_2$ measured (hot spring)"),
+              ("*", "orange", "k", "H$_2$ measured (granite hot spring)"),
               ("*", "white", "darkorange", "H$_2$ detected, no value")]
     for m, c, e, lab in legend:
         ax.scatter([], [], marker=m, c=c, edgecolor=e, lw=1.2, s=50, label=lab)
@@ -228,8 +237,8 @@ def plot_map(d, s):
     ax2.set_yticklabels([f"{p} (n={(d.Province == p).sum()})" for p in order], fontsize=8)
     ax2.set_xlim(-2, 102); ax2.set_ylim(-0.6, len(order) - 0.4)
     ax2.set_xlabel("Serpentinization (%)")
-    for x, t in [(LOW / 2, "Weak"), ((LOW + HIGH) / 2, "Partial (active)"),
-                 ((HIGH + 100) / 2, "Olivine-depleted")]:
+    for x, t in [(LOW / 2, "Partial"), ((LOW + HIGH) / 2, "Transitional"),
+                 ((HIGH + 100) / 2, "Advanced")]:
         ax2.text(x, 1.01, t, ha="center", va="bottom", fontsize=8,
                  transform=ax2.get_xaxis_transform())
     ax2.set_title("(b) ● measured  △ LOI-derived  ○ predicted ±1σ  | median",

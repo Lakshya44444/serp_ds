@@ -1,10 +1,9 @@
 low,high,Andaman Ophiolite,Central India,Dras Opholitic Melange,Eastern Dharwar Craton,Eastern India,Himalayan Ophiolite Belt,Manipur Ophiolite Complex,Nagaland Ophiolite Complex,Nidar Ophiolite Complex,Tidding-Tsangpo Suture Zone
-10,50,Olivine-depleted,Olivine-depleted,Olivine-depleted,Olivine-depleted,Weak,Partial (active window),Olivine-depleted,Partial (active window),Olivine-depleted,Partial (active window)
-10,60,Partial (active window),Olivine-depleted,Olivine-depleted,Olivine-depleted,Weak,Partial (active window),Olivine-depleted,Partial (active window),Partial (active window),Partial (active window)
-10,70,Partial (active window),Olivine-depleted,Olivine-depleted,Olivine-depleted,Weak,Partial (active window),Olivine-depleted,Partial (active window),Partial (active window),Partial (active window)
-20,50,Olivine-depleted,Olivine-depleted,Olivine-depleted,Olivine-depleted,Weak,Weak,Olivine-depleted,Partial (active window),Olivine-depleted,Partial (active window)
-20,60,Partial (active window),Olivine-depleted,Olivine-depleted,Olivine-depleted,Weak,Weak,Olivine-depleted,Partial (active window),Partial (active window),Partial (active window)
-20,70,Partial (active window),Olivine-depleted,Olivine-depleted,Olivine-depleted,Weak,Weak,Olivine-depleted,Partial (active window),Partial (active window),Partial (active window)
-30,50,Olivine-depleted,Olivine-depleted,Olivine-depleted,Olivine-depleted,Weak,Weak,Olivine-depleted,Partial (active window),Olivine-depleted,Partial (active window)
-30,60,Partial (active window),Olivine-depleted,Olivine-depleted,Olivine-depleted,Weak,Weak,Olivine-depleted,Partial (active window),Partial (active window),Partial (active window)
-30,70,Partial (active window),Olivine-depleted,Olivine-depleted,Olivine-depleted,Weak,Weak,Olivine-depleted,Partial (active window),Partial (active window),Partial (active window)
+40,60,Transitional,Advanced,Advanced,Advanced,Partial,Partial,Advanced,Transitional,Transitional,Transitional
+40,70,Transitional,Advanced,Advanced,Advanced,Partial,Partial,Advanced,Transitional,Transitional,Transitional
+40,80,Transitional,Advanced,Transitional,Transitional,Partial,Partial,Advanced,Transitional,Transitional,Transitional
+50,60,Transitional,Advanced,Advanced,Advanced,Partial,Partial,Advanced,Partial,Transitional,Partial
+50,70,Transitional,Advanced,Advanced,Advanced,Partial,Partial,Advanced,Partial,Transitional,Partial
+50,80,Transitional,Advanced,Transitional,Transitional,Partial,Partial,Advanced,Partial,Transitional,Partial
+60,70,Partial,Advanced,Advanced,Advanced,Partial,Partial,Advanced,Partial,Partial,Partial
+60,80,Partial,Advanced,Transitional,Transitional,Partial,Partial,Advanced,Partial,Partial,Partial
