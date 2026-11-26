@@ -28,7 +28,7 @@ RENAME = {
 }
 
 
-def load_clean(path=RAW_FILE, verbose=True):
+def load_clean(path=RAW_FILE, verbose=True, keep_derived=False):
     df = pd.read_excel(path)
     df.columns = [c.strip() for c in df.columns]
     df = df.rename(columns=RENAME)
@@ -42,8 +42,10 @@ def load_clean(path=RAW_FILE, verbose=True):
 
     # 1) remove density-derived targets (leakage)
     derived = df["s_method"].astype(str).str.contains("Miller and Christensen", case=False)
-    log.append(f"s derived from density formula (removed from s-target): {derived.sum()}")
-    df.loc[derived, "s"] = np.nan
+    df["s_derived"] = derived
+    if not keep_derived:
+        log.append(f"s derived from density formula (removed from s-target): {derived.sum()}")
+        df.loc[derived, "s"] = np.nan
 
     # 2) valid target range
     bad = df["s"].notna() & ((df["s"] < 0) | (df["s"] > 100))

@@ -1,0 +1,27 @@
+feature_set,model,held_out_study,n,RMSE,bias
+density_only,Linear,"Bonnemains et al., 16",44,1.84,-1.66
+density_only,Linear,Christensen 1966,11,3.75,0.37
+density_only,Linear,Christensen 1972,3,4.52,3.88
+density_only,Linear,Christensen 1978,14,15.5,7.8
+density_only,Linear,"Cutts et al., 21",155,15.18,0.24
+density_only,Linear,Hatakeyama & Katayama 2020,4,8.63,0.41
+density_only,Linear,"Horen et al., 1996",6,3.63,-0.75
+density_only,Linear,Kern & Tubia 93,6,5.81,-3.58
+density_only,Linear,Kroenke et al.,9,7.19,-4.11
+density_only,Linear,"Li et al., 20",21,4.0,-3.54
+density_only,Linear,Miller & Christensen 1997,32,4.0,3.25
+density_only,Linear,"Toft et al., 1990",36,1.68,-1.62
+density_only,Linear,"Watanabe et al., 2007",16,9.68,-7.14
+density_magnetic,Linear,"Bonnemains et al., 16",44,8.69,-6.11
+density_magnetic,Linear,"Cutts et al., 21",154,14.61,2.3
+density_magnetic,Linear,"Li et al., 20",21,4.8,-4.14
+density_magnetic,Linear,"Toft et al., 1990",36,3.9,-2.73
+seismic,GaussProc,Christensen 1966,10,10.25,5.33
+seismic,GaussProc,Christensen 1972,3,3.61,1.34
+seismic,GaussProc,Christensen 1978,12,9.89,1.48
+seismic,GaussProc,Hatakeyama & Katayama 2020,4,13.25,-8.32
+seismic,GaussProc,"Horen et al., 1996",6,4.46,0.8
+seismic,GaussProc,Kern & Tubia 93,6,5.12,-3.25
+seismic,GaussProc,Kroenke et al.,9,7.51,-3.59
+seismic,GaussProc,Miller & Christensen 1997,32,3.94,1.23
+seismic,GaussProc,"Watanabe et al., 2007",16,7.36,-1.98

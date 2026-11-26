@@ -111,9 +111,37 @@ def plot_surface(ens, df, path):
     fig.tight_layout(); fig.savefig(path, dpi=200); plt.close(fig)
 
 
+def circularity_test(raw_path):
+    """Linear density model, LOSO: with vs without density-derived targets.
+    If derived targets inflate the score, the published-style evaluation is circular."""
+    rows = []
+    for keep in (True, False):
+        df = subset(load_clean(raw_path, verbose=False, keep_derived=keep), ["rho"])
+        X, y, g = df[["rho"]].to_numpy(float), df["s"].to_numpy(float), df["ref"].to_numpy()
+        p = cross_val_predict_custom(make_pipeline(StandardScaler(), LinearRegression()),
+                                     X, y, LeaveOneGroupOut(), g)
+        for name, m in [("all targets", np.ones(len(y), bool)),
+                        ("density-derived only", df["s_derived"].to_numpy()),
+                        ("measured only", ~df["s_derived"].to_numpy())]:
+            if m.any():
+                rows.append(dict(training_set="with derived" if keep else "measured only",
+                                 evaluated_on=name, n=int(m.sum()), **scores(y[m], p[m])))
+    out = pd.DataFrame(rows).round(3)
+    out.to_csv(f"{OUT}/circularity_test.csv", index=False)
+    print("\n=== circularity test (linear density model, LOSO)\n" + out.to_string(index=False))
+
+
+def per_study_errors(y, p, g, fs_name, model_name):
+    """Fold-wise LOSO error: one row per held-out study."""
+    rows = [dict(feature_set=fs_name, model=model_name, held_out_study=s, n=int((g == s).sum()),
+                 RMSE=np.sqrt(mean_squared_error(y[g == s], p[g == s])),
+                 bias=float(np.mean(p[g == s] - y[g == s]))) for s in np.unique(g)]
+    return rows
+
+
 def main(raw_path):
     df_all = load_clean(raw_path)
-    rows = []
+    rows, fold_rows = [], []
     for fs_name, feats in FEATURE_SETS.items():
         df = subset(df_all, feats)
         X, y, g = df[feats].to_numpy(float), df["s"].to_numpy(float), df["ref"].to_numpy()
@@ -138,6 +166,7 @@ def main(raw_path):
         trainable = {k: v for k, v in models.items() if k != "PaperEq(Table3)"}
         best = min(trainable, key=lambda k: np.sqrt(mean_squared_error(y, loso_preds[k])))
         print(f"  -> best: {best}")
+        fold_rows += per_study_errors(y, loso_preds[best], g, fs_name, best)
         ens = bootstrap_ensemble(trainable[best], X, y)
         loso_rmse = float(np.sqrt(mean_squared_error(y, loso_preds[best])))
         joblib.dump(dict(features=feats, model_name=best, ensemble=ens, loso_rmse=loso_rmse,
@@ -149,6 +178,8 @@ def main(raw_path):
             plot_surface(ens, df, f"{OUT}/fig_rho_logK_surface.png")
 
     pd.DataFrame(rows).round(3).to_csv(f"{OUT}/metrics.csv", index=False)
+    pd.DataFrame(fold_rows).round(2).to_csv(f"{OUT}/loso_per_study.csv", index=False)
+    circularity_test(raw_path)
     print(f"\nSaved metrics and models to ./{OUT}")
 
 

@@ -52,6 +52,11 @@ python india_analysis.py   # India compilation, prediction, test, H2 overlay, ma
 | density + log K | 255 | 4 | Linear | 12.1 % | 0.83 |
 | density + Vp + Vs | 98 | 9 | Gaussian Process | 7.2 % | 0.95 |
 
+Circularity test (linear density model, LOSO; `results/circularity_test.csv`): trained with the 165
+density-derived targets, the model scores RMSE 9.2 % / R² 0.885 overall, but 2.1 % on the derived
+targets themselves vs 10.9 % on measured ones — the derived targets inflate apparent skill.
+Per-study LOSO errors: `results/loso_per_study.csv` (largest: Cutts et al. n = 155, RMSE 15 %).
+
 Tested and dropped (no LOSO gain): magnetic susceptibility, porosity / grain-density correction,
 tree and GP models for density data.
 
