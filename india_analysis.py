@@ -16,7 +16,8 @@ Logic (one step = one reason):
   2. Serpentinization value per sample, in order of reliability:
        a. measured (petrography / modal / XRD)            -> used as is
        b. LOI-derived  s = LOI / 12.8 wt% x 100            -> Andaman (Saha et al. 2018),
-                                                              Tidding-Mayodia (Singh et al. 2022)
+                                                              Tidding-Mayodia (Dutt et al. 2021;
+                                                              Singh et al. 2022)
           (12.8 wt% = H2O in lizardite; carbonate/brucite not corrected -> "degree of
           hydration", an upper bound)
        c. predicted from density (global LOSO-validated model, +-1 sigma)
@@ -55,6 +56,9 @@ from models import ClippedModel  # noqa: F401  (needed to load the saved model)
 INDIA_FILE = "data/India_Extended_Dataset_final.xlsx"
 ANDAMAN_FILE = "data/andaman_saha2018_loi.csv"
 TIDDING_LOI_FILE = "data/tidding_mayodia_singh2022_loi.csv"
+DUTT_LOI_FILE = "data/tidding_dutt2021_loi.csv"
+REPLACED_BY_LOI = ["Dutt et al. 2021"]   # dataset rows re-derived from the paper's LOI table
+WRONG_K = ["Kapawar et al. 2026"]        # dataset Mag_Sus column holds S %, not susceptibility
 COORD_FILE = "data/sample_coordinates.csv"
 H2_FILE = "data/india_h2_occurrences.csv"
 SOURCE_FILE = "data/source_status.csv"
@@ -105,6 +109,10 @@ def load_india():
     print(f"Excluded (source not found): {lost.sum()} rows "
           f"({', '.join(sorted(d.loc[lost, 'Reference'].unique()))})")
     d = d.loc[~lost].reset_index(drop=True)
+    rep = d["Reference"].isin(REPLACED_BY_LOI)
+    print(f"Replaced by verified LOI tables: {rep.sum()} rows ({', '.join(REPLACED_BY_LOI)})")
+    d = d.loc[~rep].reset_index(drop=True)
+    d.loc[d["Reference"].isin(WRONG_K), "K_cgs_1e-6"] = np.nan
     das = d["Reference"] == "Das et al. 2015"
     d.loc[das, "Province"] = NIDAR_DAS
     keep = (d["rock_class"] != "Excluded") & (d["rho"].notna() | d["s_measured"].notna())
@@ -120,7 +128,10 @@ LOI_SETS = [   # file, Province, District, State, Rock_Type, Reference, citation
     (ANDAMAN_FILE, "Andaman Ophiolite", "South Andaman", "Andaman and Nicobar Islands",
      "Serpentinized dunite (Badmash Pahar)", "Saha et al. 2018",
      "Saha et al. (2018) Geosci. Front. 9:1755-1775"),
-    (TIDDING_LOI_FILE, "Tidding-Mayodia (LOI)", "Anjaw / Dibang Valley",
+    (DUTT_LOI_FILE, "Tidding-Mayodia ophiolites", "Anjaw / Dibang Valley",
+     "Arunachal Pradesh", "Serpentinized harzburgite / dunite", "Dutt et al. 2021",
+     "Dutt, Singh, Srivastava & Oinam (2021) Geol. J."),
+    (TIDDING_LOI_FILE, "Tidding-Mayodia ophiolites", "Anjaw / Dibang Valley",
      "Arunachal Pradesh", "Serpentinized harzburgite / dunite", "Singh et al. 2022",
      "Singh, Dutt, Nayak et al. (2022) Geol. J. 57(2):514-536"),
 ]
@@ -284,7 +295,7 @@ def plot_map(d, s):
                 "royalblue" if r["n_LOI"] == r["n"] else "black")
         ax.scatter(r["lon"], r["lat"], s=60 + 12 * r["n"], c=[cmap(norm(r["s_median"]))],
                    marker=marker, edgecolor=edge, lw=1.4, zorder=3)
-        off = (6, -11) if r["Province"] in (NIDAR_DAS, "Tidding-Mayodia (LOI)") else (6, 4)
+        off = (6, -11) if r["Province"] in (NIDAR_DAS,) else (6, 4)
         ax.annotate(r["Locality"].split(" (")[0], (r["lon"], r["lat"]), xytext=off,
                     textcoords="offset points", fontsize=7)
     h2 = pd.read_csv(H2_FILE).dropna(subset=["lat", "lon"])

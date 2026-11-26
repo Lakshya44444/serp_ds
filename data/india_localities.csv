@@ -1,13 +1,12 @@
 Province,Locality,lat,lon,coord_note
-Nidar Ophiolite Complex,Nyoma (Ladakh),33.19,78.65,town coordinate - replace with sample coordinates from Kapawar et al. 2026
+Nidar Ophiolite Complex,Nidar valley,33.106,78.613,"mean of 6 sample coordinates, Kapawar et al. 2026 Table 1"
 Dras Opholitic Melange,Dras (Ladakh),34.43,75.76,town coordinate - replace with sample coordinates from Ramana et al. 1986
 Nidar xenoliths (Das 2015),Nidar village (Ladakh),33.155,78.607,Nidar village coordinate from Das PhD thesis - replace with sample coordinates
 Nagaland Ophiolite Complex,Phek district (Nagaland),25.75,94.75,district missing in dataset; assumed Phek - verify in Ao et al. 2021
-Tidding-Tsangpo Suture Zone,Anjaw / Dibang Valley (Arunachal),28.3,96.3,approximate centre of Tidding suture - replace with sample coordinates from Dutt et al. 2021
 Central India,Kanker (Chhattisgarh),20.27,81.49,district HQ - replace with sample coordinates from Chalapathi Rao et al. 2011
 Eastern Dharwar Craton,Anantapur (Andhra Pradesh),14.68,77.6,district HQ - replace with sample coordinates from Mukherjee et al. 2025
 Eastern India,Mayurbhanj (Odisha),21.93,86.73,district HQ - replace with sample coordinates from Dwivedi et al. 2022
 Andaman Ophiolite,Badmash Pahar (South Andaman),11.65,92.66,area coordinate from Saha et al. 2018
 Manipur Ophiolite (south),Manipur south (24.3N),24.297,94.278,"mean of 14 sample coordinates, Khuman & Ibotombi 2022 Table 1"
 Manipur Ophiolite (north),Manipur north (25.1N),25.07,94.411,"mean of 7 sample coordinates, Khuman & Ibotombi 2022 Table 1"
-"Tidding-Mayodia (LOI)",Tidding-Mayodia LOI,28.3,96.3,same approximate centre as Tidding-Tsangpo; sample coordinates not given in Singh et al. 2022
+Tidding-Mayodia ophiolites,Tidding-Mayodia (Arunachal),28.3,96.3,approximate centre; sample coordinates not given in Dutt et al. 2021 or Singh et al. 2022
