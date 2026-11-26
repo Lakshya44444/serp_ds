@@ -59,8 +59,9 @@ ANDAMAN_FILE = "data/andaman_saha2018_loi.csv"
 TIDDING_LOI_FILE = "data/tidding_mayodia_singh2022_loi.csv"
 DUTT_LOI_FILE = "data/tidding_dutt2021_loi.csv"
 AO_LOI_FILE = "data/nagaland_ao2022_loi.csv"
+DWIVEDI_LOI_FILE = "data/simlipal_dwivedi2022_loi.csv"
 EXCLUDED_TIERS = ["source_not_found", "excluded_invalid"]
-REPLACED_BY_LOI = ["Dutt et al. 2021", "Ao et al., 2021"]   # dataset rows re-derived from the paper's LOI table
+REPLACED_BY_LOI = ["Dutt et al. 2021", "Ao et al., 2021", "Dwivedi et al. 2022"]   # dataset rows re-derived from the paper's LOI table
 WRONG_K = ["Kapawar et al. 2026"]        # dataset Mag_Sus column holds S %, not susceptibility
 COORD_FILE = "data/sample_coordinates.csv"
 H2_FILE = "data/india_h2_occurrences.csv"
@@ -134,6 +135,9 @@ LOI_SETS = [   # file, Province, District, State, Rock_Type, Reference, citation
     (AO_LOI_FILE, "Nagaland Ophiolite Complex", "northernmost NOC", "Nagaland",
      "Mantle peridotite (dunite / harzburgite / lherzolite)", "Ao et al., 2021",
      "Ao & Satyanarayanan (2022) Geol. J. 57(2)"),
+    (DWIVEDI_LOI_FILE, "Simlipal (Mayurbhanj)", "Mayurbhanj", "Odisha",
+     "Olivine-cumulate lherzolite", "Dwivedi et al. 2022",
+     "Dwivedi, Jafri, Srinivasa Sarma, Tripathi, Parthasarathy & Pandey (2022) Int. J. Earth Sci."),
     (DUTT_LOI_FILE, "Tidding-Mayodia ophiolites", "Anjaw / Dibang Valley",
      "Arunachal Pradesh", "Serpentinized harzburgite / dunite", "Dutt et al. 2021",
      "Dutt, Singh, Srivastava & Oinam (2021) Geol. J."),
@@ -322,6 +326,8 @@ def plot_map(d, s):
               ("s", "grey", "k", "Kimberlite"),
               ("*", "orange", "k", "H$_2$ measured (granite hot spring)"),
               ("*", "white", "darkorange", "H$_2$ detected, no value")]
+    if not (s["rock_class"] == "Kimberlite").any():
+        legend = [x for x in legend if x[3] != "Kimberlite"]
     for m, c, e, lab in legend:
         ax.scatter([], [], marker=m, c=c, edgecolor=e, lw=1.2, s=50, label=lab)
     ax.legend(loc="lower left", fontsize=6.5, frameon=True)

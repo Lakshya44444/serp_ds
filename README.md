@@ -26,6 +26,7 @@ python india_analysis.py   # India source layer, tests, map -> results_india/
 | `source_status.csv` | per source: corrected citation, corrected DOI, verification tier, notes |
 | `tidding_mayodia_singh2022_loi.csv` | LOI, CaO, Fe2O3T of 13 Tidding/Mayodia peridotites — Singh et al. 2022, doi:10.1002/gj.4332 (verified against Table 1) |
 | `nagaland_ao2022_loi.csv` | LOI, CaO, Fe2O3T of 6 Nagaland peridotites — Ao & Satyanarayanan 2022, doi:10.1002/gj.4314 (verified against Tables 1 and 4); replaces the dataset rows |
+| `simlipal_dwivedi2022_loi.csv` | LOI, CaO, Fe2O3T of lherzolite OP-116-05 — Dwivedi et al. 2022, doi:10.1007/s00531-022-02170-9 (verified against Table 8); replaces the dataset row |
 | `tidding_dutt2021_loi.csv` | LOI, CaO, Fe2O3T of 11 Tuting–Tidding peridotites — Dutt et al. 2021, doi:10.1002/gj.4043 (verified against Table 2); replaces the dataset rows |
 | `sample_coordinates.csv` | sample coordinates — Manipur (Khuman & Ibotombi 2022 Table 1), Nidar (Kapawar et al. 2026 Table 1) |
 | `andaman_saha2018_loi.csv` | LOI of 14 serpentinized dunites, Badmash Pahar — Saha et al. 2018, doi:10.1016/j.gsf.2017.12.017 (verified against Table 1) |
@@ -48,8 +49,8 @@ appear to contain the values, or DOI wrong) · `source_not_found` (rows excluded
 | Ao et al., 2021 | Ao & Satyanarayanan (2022) Geol. J. 57(2) — paper's serp % = (100/18) × LOI; now LOI-derived from Table 4 | verified |
 | Das et al. 2015 | GSL Spec. Publ. 412 — samples are **Nidar** lherzolite xenoliths | citation_confirmed |
 | Mukherjee et al. 2025 | JESS 134:14 — Sc density-derived (Oufi et al. 2002) and not reproducible from the stated formula; SK-2 is Raichur, not Anantapur | excluded_invalid → **6 rows excluded** |
-| Dwivedi et al. 2022 | Simlipal volcanics paper; lherzolite row unverified | citation_suspect |
-| Chalapathi Rao et al. 2011 | CMP 161:721–742; no serp % in abstract; "Kanker" label suspect | citation_suspect |
+| Dwivedi et al. 2022 | Int. J. Earth Sci. 111:1149–1184 — sample OP-116-05 (olivine-cumulate lherzolite); dataset value was LOI/12.5 × 100 → now LOI-derived from Table 8 | verified |
+| Chalapathi Rao et al. 2011 | CMP 161:721–742 — Behradih orangeite (Mainpur field, not Kanker); dataset values were LOI/12.5 × 100, but CaO 4.5–6.6 wt% with carbonate alteration and no CO2 → LOI ≠ serpentine water | excluded_invalid → **9 rows excluded** |
 | Ramana et al., 1986 | not found in any index | source_not_found → **Dras excluded (12 rows)** |
 
 ## Method
@@ -58,8 +59,9 @@ appear to contain the values, or DOI wrong) · `source_not_found` (rows excluded
 2. **Benchmark** (`train.py`): Linear, Poly2, Random Forest, Gradient Boosting, Gaussian Process;
    LOSO vs random 5-fold; paper's Table 3 equation as baseline; circularity test; per-study errors.
 3. **India** (`india_analysis.py`):
-   - source control (above); keep ultramafic rocks; kimberlites reported separately (outside the
-     model domain, not ranked); drop crustal receiver-function Vp/Vs, eclogite xenoliths,
+   - source control (above); keep ultramafic rocks (all kimberlite rows were excluded by source
+     control; kimberlites are in any case outside the model domain); drop crustal
+     receiver-function Vp/Vs, eclogite xenoliths,
      metasediments, gabbro, dykes (`removed_rows_by_rocktype.csv`);
    - serpentinization per sample: measured → LOI-derived (s = LOI/12.8 × 100, lizardite H2O,
      Kempf et al. 2020; carbonate/brucite uncorrected → "degree of hydration", upper bound) →
@@ -97,8 +99,7 @@ largest: Cutts et al., n = 155, 15.2 %).
 | Nagaland | 6 | LOI-derived | verified | 68 % | 0.83 | 0.45 | 0.69 |
 | Tidding–Mayodia (Dutt 2021 + Singh 2022) | 24 | LOI-derived | verified | 49 % | 0.49 | 0.08 | 0.51 |
 | Nidar xenoliths (Das 2015) | 3 | measured | confirmed | 13 % | n < 5 | | |
-| Mayurbhanj | 1 | measured | suspect | 10 % | n < 5 | | |
-| *Kimberlites — Central India* | 9 | measured | suspect | 84 % | 1.00 | 0.98 | (not ranked) |
+| Simlipal (Mayurbhanj) | 1 | LOI-derived | verified | 10 % | n < 5 | | |
 
 - Nidar: our density-model median (57 %) is close to the median of Kapawar et al.'s own
   Miller & Christensen (1997) estimates (59 %) from the same densities.
@@ -123,10 +124,10 @@ largest: Cutts et al., n = 155, 15.2 %).
   (Fe2O3T in the source tables), not yet computed.
 
 ## Before submission (blocking)
-1. Obtain full texts of the remaining `citation_confirmed` / `citation_suspect` sources: Das et al.
-   2015 (Nidar xenoliths), Chalapathi Rao et al. 2011 (Behradih), Dwivedi et al. 2022 (Mayurbhanj).
-2. Re-key every Indian value from the source tables with method and units; promote tiers to `verified`.
-3. Remove rows whose values are not found in their source; fix locality labels and coordinates.
-4. Decide the LOI H2O constant (12.8 vs 18 wt%) with a cited justification; report both.
-5. Cite Mahata & Ghosh (2026, Research Square, doi 10.21203/rs.3.rs-11435088/v1) as complementary
+1. Verify Das et al. 2015 (Nidar xenoliths, 3 samples) against the chapter's table, or drop it —
+   the only remaining unverified source.
+2. Replace approximate locality coordinates (Andaman, Nagaland, Tidding–Mayodia, Simlipal) with
+   sample coordinates where the sources give them.
+3. Decide the LOI H2O constant (12.8 vs 18 wt%) with a cited justification; report both.
+4. Cite Mahata & Ghosh (2026, Research Square, doi 10.21203/rs.3.rs-11435088/v1) as complementary
    work on pathways and traps.

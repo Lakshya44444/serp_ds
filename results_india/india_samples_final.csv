@@ -29,16 +29,6 @@ Su-75,Manipur Ophiolite (north),Chandel/Ukhrul,Manipur,Peridotites,Ultramafic,,,
 IND_NOC_DAS_001,Nidar xenoliths (Das 2015),Leh,Ladakh UT,"Lherzolite (xenolith in dunite channel, serpentinized)",Ultramafic,,,,19.0,,,,19.0,measured,Partial,Das et al. 2015
 IND_NOC_DAS_002,Nidar xenoliths (Das 2015),Leh,Ladakh UT,"Lherzolite (xenolith in dunite channel, weakly serpentinized)",Ultramafic,,,,5.0,,,,5.0,measured,Partial,Das et al. 2015
 IND_NOC_DAS_003,Nidar xenoliths (Das 2015),Leh,Ladakh UT,"Dunite (channelized, moderately serpentinized, mesh texture)",Ultramafic,,,,12.5,,,,12.5,measured,Partial,Das et al. 2015
-IND_SINGHBHUM_011,Eastern India,Mayurbhanj,Odisha,Lherzolite,Ultramafic,,,,9.84,,,,9.84,measured,Partial,Dwivedi et al. 2022
-IND_BST_001,Central India,Kanker,Chhattisgarh,Orangeite (Group II Kimberlite),Kimberlite,,,,73.12,,,,73.12,measured,Advanced,Chalapathi Rao et al. 2011
-IND_BST_002,Central India,Kanker,Chhattisgarh,Orangeite (Group II Kimberlite),Kimberlite,,,,100.0,,,,100.0,measured,Advanced,Chalapathi Rao et al. 2011
-IND_BST_003,Central India,Kanker,Chhattisgarh,Orangeite (Group II Kimberlite),Kimberlite,,,,84.0,,,,84.0,measured,Advanced,Chalapathi Rao et al. 2011
-IND_BST_004,Central India,Kanker,Chhattisgarh,Orangeite (Group II Kimberlite),Kimberlite,,,,83.36,,,,83.36,measured,Advanced,Chalapathi Rao et al. 2011
-IND_BST_005,Central India,Kanker,Chhattisgarh,Orangeite (Group II Kimberlite),Kimberlite,,,,58.88,,,,58.88,measured,Transitional,Chalapathi Rao et al. 2011
-IND_BST_006,Central India,Kanker,Chhattisgarh,Orangeite (Group II Kimberlite),Kimberlite,,,,77.36,,,,77.36,measured,Advanced,Chalapathi Rao et al. 2011
-IND_BST_007,Central India,Kanker,Chhattisgarh,Orangeite (Group II Kimberlite),Kimberlite,,,,100.0,,,,100.0,measured,Advanced,Chalapathi Rao et al. 2011
-IND_BST_008,Central India,Kanker,Chhattisgarh,Orangeite (Group II Kimberlite),Kimberlite,,,,100.0,,,,100.0,measured,Advanced,Chalapathi Rao et al. 2011
-IND_BST_009,Central India,Kanker,Chhattisgarh,Orangeite (Group II Kimberlite),Kimberlite,,,,100.0,,,,100.0,measured,Advanced,Chalapathi Rao et al. 2011
 AN-68,Andaman Ophiolite,South Andaman,Andaman and Nicobar Islands,Serpentinized dunite (Badmash Pahar),Ultramafic,,,6.87,,53.6719,,,53.6719,LOI-derived,Transitional,Saha et al. 2018
 AN-67,Andaman Ophiolite,South Andaman,Andaman and Nicobar Islands,Serpentinized dunite (Badmash Pahar),Ultramafic,,,5.31,,41.4844,,,41.4844,LOI-derived,Partial,Saha et al. 2018
 AN-64,Andaman Ophiolite,South Andaman,Andaman and Nicobar Islands,Serpentinized dunite (Badmash Pahar),Ultramafic,,,8.61,,67.2656,,,67.2656,LOI-derived,Transitional,Saha et al. 2018
@@ -59,6 +49,7 @@ NO21,Nagaland Ophiolite Complex,northernmost NOC,Nagaland,Mantle peridotite (dun
 NO44,Nagaland Ophiolite Complex,northernmost NOC,Nagaland,Mantle peridotite (dunite / harzburgite / lherzolite),Ultramafic,,,7.47,,58.3594,,,58.3594,LOI-derived,Transitional,"Ao et al., 2021"
 NO45,Nagaland Ophiolite Complex,northernmost NOC,Nagaland,Mantle peridotite (dunite / harzburgite / lherzolite),Ultramafic,,,11.48,,89.6875,,,89.6875,LOI-derived,Advanced,"Ao et al., 2021"
 NO48,Nagaland Ophiolite Complex,northernmost NOC,Nagaland,Mantle peridotite (dunite / harzburgite / lherzolite),Ultramafic,,,5.75,,44.9219,,,44.9219,LOI-derived,Partial,"Ao et al., 2021"
+OP-116-05,Simlipal (Mayurbhanj),Mayurbhanj,Odisha,Olivine-cumulate lherzolite,Ultramafic,,,1.23,,9.6094,,,9.6094,LOI-derived,Partial,Dwivedi et al. 2022
 AML14A,Tidding-Mayodia ophiolites,Anjaw / Dibang Valley,Arunachal Pradesh,Serpentinized harzburgite / dunite,Ultramafic,,,12.23,,95.5469,,,95.5469,LOI-derived,Advanced,Dutt et al. 2021
 AML14B,Tidding-Mayodia ophiolites,Anjaw / Dibang Valley,Arunachal Pradesh,Serpentinized harzburgite / dunite,Ultramafic,,,4.26,,33.2812,,,33.2812,LOI-derived,Partial,Dutt et al. 2021
 AML14C,Tidding-Mayodia ophiolites,Anjaw / Dibang Valley,Arunachal Pradesh,Serpentinized harzburgite / dunite,Ultramafic,,,5.35,,41.7969,,,41.7969,LOI-derived,Partial,Dutt et al. 2021
