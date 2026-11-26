@@ -1,0 +1,7 @@
+Sample_ID,dataset_id,rock,LOI_wt_pct,CaO_wt_pct,Fe2O3T_wt_pct,serp_pct_in_source
+NO27,N027,spinel lherzolite,12.98,1.67,6.89,72
+NO7A,N07A,dunite,3.88,0.07,7.67,22
+NO21,N021,dunite,9.88,0.23,9.55,55
+NO44,N044,harzburgite,7.47,0.32,7.69,42
+NO45,N045,harzburgite,11.48,0.27,7.43,64
+NO48,N048,harzburgite,5.75,0.07,8.18,32

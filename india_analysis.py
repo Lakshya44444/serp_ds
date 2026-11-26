@@ -17,7 +17,8 @@ Logic (one step = one reason):
        a. measured (petrography / modal / XRD)            -> used as is
        b. LOI-derived  s = LOI / 12.8 wt% x 100            -> Andaman (Saha et al. 2018),
                                                               Tidding-Mayodia (Dutt et al. 2021;
-                                                              Singh et al. 2022)
+                                                              Singh et al. 2022), Nagaland (Ao &
+                                                              Satyanarayanan 2022)
           (12.8 wt% = H2O in lizardite; carbonate/brucite not corrected -> "degree of
           hydration", an upper bound)
        c. predicted from density (global LOSO-validated model, +-1 sigma)
@@ -57,7 +58,9 @@ INDIA_FILE = "data/India_Extended_Dataset_final.xlsx"
 ANDAMAN_FILE = "data/andaman_saha2018_loi.csv"
 TIDDING_LOI_FILE = "data/tidding_mayodia_singh2022_loi.csv"
 DUTT_LOI_FILE = "data/tidding_dutt2021_loi.csv"
-REPLACED_BY_LOI = ["Dutt et al. 2021"]   # dataset rows re-derived from the paper's LOI table
+AO_LOI_FILE = "data/nagaland_ao2022_loi.csv"
+EXCLUDED_TIERS = ["source_not_found", "excluded_invalid"]
+REPLACED_BY_LOI = ["Dutt et al. 2021", "Ao et al., 2021"]   # dataset rows re-derived from the paper's LOI table
 WRONG_K = ["Kapawar et al. 2026"]        # dataset Mag_Sus column holds S %, not susceptibility
 COORD_FILE = "data/sample_coordinates.csv"
 H2_FILE = "data/india_h2_occurrences.csv"
@@ -105,8 +108,8 @@ def load_india():
     d["tier"] = d["Reference"].map(src["tier"]).fillna("not_listed")
     d["citation"] = d["Reference"].map(src["citation_corrected"]).fillna(d["Reference"])
     d["doi_corrected"] = d["Reference"].map(src["doi_corrected"])
-    lost = d["tier"] == "source_not_found"
-    print(f"Excluded (source not found): {lost.sum()} rows "
+    lost = d["tier"].isin(EXCLUDED_TIERS)
+    print(f"Excluded (source not found / invalid values): {lost.sum()} rows "
           f"({', '.join(sorted(d.loc[lost, 'Reference'].unique()))})")
     d = d.loc[~lost].reset_index(drop=True)
     rep = d["Reference"].isin(REPLACED_BY_LOI)
@@ -128,6 +131,9 @@ LOI_SETS = [   # file, Province, District, State, Rock_Type, Reference, citation
     (ANDAMAN_FILE, "Andaman Ophiolite", "South Andaman", "Andaman and Nicobar Islands",
      "Serpentinized dunite (Badmash Pahar)", "Saha et al. 2018",
      "Saha et al. (2018) Geosci. Front. 9:1755-1775"),
+    (AO_LOI_FILE, "Nagaland Ophiolite Complex", "northernmost NOC", "Nagaland",
+     "Mantle peridotite (dunite / harzburgite / lherzolite)", "Ao et al., 2021",
+     "Ao & Satyanarayanan (2022) Geol. J. 57(2)"),
     (DUTT_LOI_FILE, "Tidding-Mayodia ophiolites", "Anjaw / Dibang Valley",
      "Arunachal Pradesh", "Serpentinized harzburgite / dunite", "Dutt et al. 2021",
      "Dutt, Singh, Srivastava & Oinam (2021) Geol. J."),
@@ -170,18 +176,6 @@ def predict_density(d):
     d.loc[ok, "s_pred"] = preds.mean(0)
     d.loc[ok, "s_pred_sigma"] = np.sqrt(preds.std(0) ** 2 + b["loso_rmse"] ** 2)
     return d
-
-
-def independent_test(d):
-    t = d[d["rho"].notna() & d["s_measured"].notna()].copy()
-    t["error"] = t["s_pred"] - t["s_measured"]
-    t[["Sample_ID", "Province", "Rock_Type", "rho", "s_measured", "s_pred", "error",
-       "Reference"]].round(2).to_csv(f"{OUT}/india_independent_test.csv", index=False)
-    print("  note: Mukherjee et al. 2025 serp % method unknown - if density-derived, "
-          "this kimberlite test is circular")
-    for cls, g in t.groupby("rock_class"):
-        print(f"Independent test [{cls}] n={len(g)}  RMSE={np.sqrt(np.mean(g.error**2)):.1f}%"
-              f"  bias={g.error.mean():+.1f}%")
 
 
 def final_value(d):
@@ -256,6 +250,21 @@ def monte_carlo(d, s):
     s.round(3).to_csv(f"{OUT}/india_locality_summary.csv", index=False)
     print(mc.round(2).to_string(index=False))
     return s
+
+
+def loi_constant_sensitivity(d):
+    """LOI -> s depends on the assumed H2O content: 12.8 wt% (lizardite, used here) vs the
+    (100/18) x LOI relation of Parkinson & Pearce (1998) used by Ao & Satyanarayanan (2022)."""
+    rows = []
+    for prov, g in d[d["s_source"] == "LOI-derived"].groupby("Province"):
+        for const in (12.8, 18.0):
+            s = np.clip(g["LOI_wt_pct"] / const * 100, 0, 100)
+            rows.append({"Province": prov, "H2O_constant_wt%": const, "n": len(g),
+                         "median_s": s.median(), "frac_ge_50": (s >= LOW).mean(),
+                         "frac_ge_70": (s >= HIGH).mean()})
+    t = pd.DataFrame(rows).round(2)
+    t.to_csv(f"{OUT}/loi_constant_sensitivity.csv", index=False)
+    print("LOI constant sensitivity (12.8 vs 18 wt%):\n" + t.to_string(index=False))
 
 
 def threshold_sensitivity(s):
@@ -373,7 +382,6 @@ def plot_map(d, s):
 def main():
     os.makedirs(OUT, exist_ok=True)
     d = split_manipur(predict_density(load_india()))
-    independent_test(d)
     d = final_value(pd.concat([d, load_loi()], ignore_index=True))
     d[["Sample_ID", "Province", "District", "State", "Rock_Type", "rock_class", "rho",
        "K_SI", "LOI_wt_pct", "s_measured", "s_loi", "s_pred", "s_pred_sigma", "s_final",
@@ -383,6 +391,7 @@ def main():
     print(s[["Province", "n", "n_measured", "n_LOI", "n_predicted", "s_median",
              "stage_of_median"]].round(1).to_string(index=False))
     threshold_sensitivity(s)
+    loi_constant_sensitivity(d)
     s = monte_carlo(d, s)
     plot_map(d, s)
     print(f"Saved tables + Fig_India_map.png to ./{OUT}")
