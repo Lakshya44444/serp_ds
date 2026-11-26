@@ -15,7 +15,8 @@ Logic (one step = one reason):
      (whole-crust averages, not rock samples), metasediments, metabasics, gabbro, dykes.
   2. Serpentinization value per sample, in order of reliability:
        a. measured (petrography / modal / XRD)            -> used as is
-       b. LOI-derived  s = LOI / 12.8 wt% x 100            -> Andaman (Saha et al. 2018)
+       b. LOI-derived  s = LOI / 12.8 wt% x 100            -> Andaman (Saha et al. 2018),
+                                                              Tidding-Mayodia (Singh et al. 2022)
           (12.8 wt% = H2O in lizardite; carbonate/brucite not corrected -> "degree of
           hydration", an upper bound)
        c. predicted from density (global LOSO-validated model, +-1 sigma)
@@ -53,6 +54,8 @@ from models import ClippedModel  # noqa: F401  (needed to load the saved model)
 
 INDIA_FILE = "data/India_Extended_Dataset_final.xlsx"
 ANDAMAN_FILE = "data/andaman_saha2018_loi.csv"
+TIDDING_LOI_FILE = "data/tidding_mayodia_singh2022_loi.csv"
+COORD_FILE = "data/sample_coordinates.csv"
 H2_FILE = "data/india_h2_occurrences.csv"
 SOURCE_FILE = "data/source_status.csv"
 LOC_FILE = "data/india_localities.csv"
@@ -113,17 +116,39 @@ def load_india():
     return d
 
 
-def load_andaman():
-    a = pd.read_csv(ANDAMAN_FILE)
-    a["s_loi"] = np.clip(a["LOI_wt_pct"] / H2O_SERPENTINE * 100, 0, 100)
-    a["Province"] = "Andaman Ophiolite"
-    a["District"], a["State"] = "South Andaman", "Andaman and Nicobar Islands"
-    a["Rock_Type"] = "Serpentinized dunite (Badmash Pahar)"
-    a["rock_class"] = "Ultramafic"
-    a["Reference"] = "Saha et al. 2018"
-    a["tier"], a["citation"] = "verified", "Saha et al. (2018) Geosci. Front. 9:1755-1775"
-    print(f"Andaman LOI samples added: {len(a)} (s_LOI {a.s_loi.min():.0f}-{a.s_loi.max():.0f}%)")
-    return a
+LOI_SETS = [   # file, Province, District, State, Rock_Type, Reference, citation
+    (ANDAMAN_FILE, "Andaman Ophiolite", "South Andaman", "Andaman and Nicobar Islands",
+     "Serpentinized dunite (Badmash Pahar)", "Saha et al. 2018",
+     "Saha et al. (2018) Geosci. Front. 9:1755-1775"),
+    (TIDDING_LOI_FILE, "Tidding-Mayodia (LOI)", "Anjaw / Dibang Valley",
+     "Arunachal Pradesh", "Serpentinized harzburgite / dunite", "Singh et al. 2022",
+     "Singh, Dutt, Nayak et al. (2022) Geol. J. 57(2):514-536"),
+]
+
+
+def load_loi():
+    """Verified LOI sets -> s = LOI / H2O_serpentine x 100 (degree of hydration)."""
+    out = []
+    for f, prov, dist, state, rock, ref, cit in LOI_SETS:
+        a = pd.read_csv(f)
+        a["s_loi"] = np.clip(a["LOI_wt_pct"] / H2O_SERPENTINE * 100, 0, 100)
+        a["Province"], a["District"], a["State"], a["Rock_Type"] = prov, dist, state, rock
+        a["rock_class"], a["Reference"], a["tier"], a["citation"] = \
+            "Ultramafic", ref, "verified", cit
+        print(f"LOI samples added: {ref} n={len(a)} "
+              f"(s_LOI {a.s_loi.min():.0f}-{a.s_loi.max():.0f}%)")
+        out.append(a)
+    return pd.concat(out, ignore_index=True)
+
+
+def split_manipur(d):
+    """Khuman & Ibotombi (2022) samples lie in two areas ~80 km apart -> two localities."""
+    c = pd.read_csv(COORD_FILE).set_index("Sample_ID")
+    m = d["Reference"] == "Khuman et al. 2022"
+    lat = d.loc[m, "Sample_ID"].map(c["lat"])
+    d.loc[m, "Province"] = np.where(lat < 24.7, "Manipur Ophiolite (south)",
+                                    "Manipur Ophiolite (north)")
+    return d
 
 
 def predict_density(d):
@@ -259,7 +284,7 @@ def plot_map(d, s):
                 "royalblue" if r["n_LOI"] == r["n"] else "black")
         ax.scatter(r["lon"], r["lat"], s=60 + 12 * r["n"], c=[cmap(norm(r["s_median"]))],
                    marker=marker, edgecolor=edge, lw=1.4, zorder=3)
-        off = (6, -11) if r["Province"] == NIDAR_DAS else (6, 4)
+        off = (6, -11) if r["Province"] in (NIDAR_DAS, "Tidding-Mayodia (LOI)") else (6, 4)
         ax.annotate(r["Locality"].split(" (")[0], (r["lon"], r["lat"]), xytext=off,
                     textcoords="offset points", fontsize=7)
     h2 = pd.read_csv(H2_FILE).dropna(subset=["lat", "lon"])
@@ -336,9 +361,9 @@ def plot_map(d, s):
 
 def main():
     os.makedirs(OUT, exist_ok=True)
-    d = predict_density(load_india())
+    d = split_manipur(predict_density(load_india()))
     independent_test(d)
-    d = final_value(pd.concat([d, load_andaman()], ignore_index=True))
+    d = final_value(pd.concat([d, load_loi()], ignore_index=True))
     d[["Sample_ID", "Province", "District", "State", "Rock_Type", "rock_class", "rho",
        "K_SI", "LOI_wt_pct", "s_measured", "s_loi", "s_pred", "s_pred_sigma", "s_final",
        "s_source", "stage", "Reference"]].round(4).to_csv(f"{OUT}/india_samples_final.csv",

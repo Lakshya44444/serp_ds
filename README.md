@@ -24,6 +24,8 @@ python india_analysis.py   # India source layer, tests, map -> results_india/
 | `Final_Table_RP_Props_Github.xlsx` | global training data, Mathur & Mukerji (2025) TLE 44(6) 479–487 (downloaded, not tracked) |
 | `India_Extended_Dataset_final.xlsx` | Indian compilation as built (unchanged; corrections are applied in code) |
 | `source_status.csv` | per source: corrected citation, corrected DOI, verification tier, notes |
+| `tidding_mayodia_singh2022_loi.csv` | LOI, CaO, Fe2O3T of 13 Tidding/Mayodia peridotites — Singh et al. 2022, doi:10.1002/gj.4332 (verified against Table 1) |
+| `sample_coordinates.csv` | sample coordinates of the 21 Manipur peridotites — Khuman & Ibotombi 2022 Table 1 |
 | `andaman_saha2018_loi.csv` | LOI of 14 serpentinized dunites, Badmash Pahar — Saha et al. 2018, doi:10.1016/j.gsf.2017.12.017 (verified against Table 1) |
 | `india_h2_occurrences.csv` | published H2 reports in India (measured / detected), with coordinate quality |
 | `india_localities.csv` | locality coordinates (approximate — replace with sample coordinates) |
@@ -37,12 +39,13 @@ appear to contain the values, or DOI wrong) · `source_not_found` (rows excluded
 | dataset reference | corrected citation | tier |
 |---|---|---|
 | Saha et al. 2018 | Geosci. Front. 9:1755–1775 | verified |
+| Khuman et al. 2022 | Khuman & Ibotombi (2022) Geol. J. 57(12) — all 21 values match Table 1 (point counting) | verified |
+| Singh et al. 2022 (added) | Geol. J. 57(2):514–536 — LOI of 13 peridotites | verified |
+| Dutt et al. 2021 | Dutt, Singh, Srivastava & Oinam (2021) Geol. J., doi gj.4043 (DOI correct) | citation_confirmed |
 | Ao et al., 2021 | Ao & Satyanarayanan (2022) Geol. J. 57(2) | citation_confirmed |
 | Das et al. 2015 | GSL Spec. Publ. 412 — samples are **Nidar** lherzolite xenoliths | citation_confirmed |
 | Kapawar et al. 2026 | Geol. J., doi 10.1002/gj.70284 | citation_confirmed |
 | Mukherjee et al. 2025 | JESS 134:14 — serp % method unknown (possibly density-derived) | citation_confirmed |
-| Khuman et al. 2022 | Khuman & Ibotombi (2022) — partial-melting study, no serp values in abstract | citation_suspect |
-| Dutt et al. 2021 | DOI gj.4043 wrong; best match Singh, Dutt et al. (2022) gj.4332 | citation_suspect |
 | Dwivedi et al. 2022 | Simlipal volcanics paper; lherzolite row unverified | citation_suspect |
 | Chalapathi Rao et al. 2011 | CMP 161:721–742; no serp % in abstract; "Kanker" label suspect | citation_suspect |
 | Ramana et al., 1986 | not found in any index | source_not_found → **Dras excluded (12 rows)** |
@@ -85,16 +88,21 @@ largest: Cutts et al., n = 155, 15.2 %).
 **India source layer** (`results_india/india_locality_summary.csv`)
 | locality | n | source | tier | median | P(≥50 %) | P(≥70 %) | frac ≥ 50 % |
 |---|---|---|---|---|---|---|---|
-| Manipur | 21 | measured | suspect | 87 % | 1.00 | 1.00 | 1.00 |
+| Manipur south (24.3° N) | 14 | measured | verified | 89 % | 1.00 | 1.00 | 1.00 |
+| Manipur north (25.1° N) | 7 | measured | verified | 85 % | 1.00 | 0.83 | 0.99 |
 | Andaman (Badmash Pahar) | 14 | LOI-derived | verified | 55 % | 0.70 | 0.08 | 0.64 |
 | Nidar | 6 | predicted | confirmed | 57 % | 0.68 | 0.17 | 0.63 |
-| Nagaland | 6 | measured | confirmed | 49 % | 0.46 | 0.03 | 0.49 |
-| Tidding–Tsangpo | 11 | measured | suspect | 43 % | 0.39 | 0.35 | 0.46 (bimodal) |
+| Nagaland | 6 | measured | confirmed | 49 % | 0.45 | 0.03 | 0.48 |
+| Tidding–Mayodia (LOI) | 13 | LOI-derived | verified | 54 % | 0.54 | 0.07 | 0.53 |
+| Tidding–Tsangpo | 11 | measured | confirmed | 43 % | 0.40 | 0.35 | 0.46 (bimodal) |
 | Nidar xenoliths (Das 2015) | 3 | measured | confirmed | 13 % | n < 5 | | |
 | Mayurbhanj | 1 | measured | suspect | 10 % | n < 5 | | |
 | *Kimberlites — Central India* | 9 | measured | suspect | 84 % | 1.00 | 0.98 | (not ranked) |
 | *Kimberlites — E. Dharwar* | 6 | measured | confirmed | 78 % | 0.95 | 0.82 | (not ranked) |
 
+- Independent cross-check in one ophiolite: Tidding petrography (Dutt et al. 2021, n = 11,
+  fraction ≥ 50 % = 0.46) vs Tidding–Mayodia LOI (Singh et al. 2022, n = 13, 0.53) agree within
+  uncertainty, supporting the LOI → degree-of-hydration conversion.
 - Density model on Indian kimberlites: RMSE 27.7 % (n = 6) → outside the model domain. If
   Mukherjee et al.'s serp % was density-derived, this test is itself circular.
 - Published H2 in India: measured only in SONATA hot springs on granite-gneiss (0.21–0.70 vol.%;

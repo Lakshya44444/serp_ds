@@ -1,9 +1,9 @@
-low,high,Andaman Ophiolite,Central India,Eastern Dharwar Craton,Eastern India,Manipur Ophiolite Complex,Nagaland Ophiolite Complex,Nidar Ophiolite Complex,Nidar xenoliths (Das 2015),Tidding-Tsangpo Suture Zone
-40,60,Transitional,Advanced,Advanced,Partial,Advanced,Transitional,Transitional,Partial,Transitional
-40,70,Transitional,Advanced,Advanced,Partial,Advanced,Transitional,Transitional,Partial,Transitional
-40,80,Transitional,Advanced,Transitional,Partial,Advanced,Transitional,Transitional,Partial,Transitional
-50,60,Transitional,Advanced,Advanced,Partial,Advanced,Partial,Transitional,Partial,Partial
-50,70,Transitional,Advanced,Advanced,Partial,Advanced,Partial,Transitional,Partial,Partial
-50,80,Transitional,Advanced,Transitional,Partial,Advanced,Partial,Transitional,Partial,Partial
-60,70,Partial,Advanced,Advanced,Partial,Advanced,Partial,Partial,Partial,Partial
-60,80,Partial,Advanced,Transitional,Partial,Advanced,Partial,Partial,Partial,Partial
+low,high,Andaman Ophiolite,Central India,Eastern Dharwar Craton,Eastern India,Manipur Ophiolite (north),Manipur Ophiolite (south),Nagaland Ophiolite Complex,Nidar Ophiolite Complex,Nidar xenoliths (Das 2015),Tidding-Mayodia (LOI),Tidding-Tsangpo Suture Zone
+40,60,Transitional,Advanced,Advanced,Partial,Advanced,Advanced,Transitional,Transitional,Partial,Transitional,Transitional
+40,70,Transitional,Advanced,Advanced,Partial,Advanced,Advanced,Transitional,Transitional,Partial,Transitional,Transitional
+40,80,Transitional,Advanced,Transitional,Partial,Advanced,Advanced,Transitional,Transitional,Partial,Transitional,Transitional
+50,60,Transitional,Advanced,Advanced,Partial,Advanced,Advanced,Partial,Transitional,Partial,Transitional,Partial
+50,70,Transitional,Advanced,Advanced,Partial,Advanced,Advanced,Partial,Transitional,Partial,Transitional,Partial
+50,80,Transitional,Advanced,Transitional,Partial,Advanced,Advanced,Partial,Transitional,Partial,Transitional,Partial
+60,70,Partial,Advanced,Advanced,Partial,Advanced,Advanced,Partial,Partial,Partial,Partial,Partial
+60,80,Partial,Advanced,Transitional,Partial,Advanced,Advanced,Partial,Partial,Partial,Partial,Partial
