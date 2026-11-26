@@ -1,104 +1,119 @@
-# serp_ds — Serpentinization of Indian ultramafic rocks and natural H2 prospectivity
+# serp_ds — A validated serpentinization source layer for natural-H2 screening in India
 
-A density-based serpentinization model is calibrated on a global rock-physics compilation,
-validated study-by-study, and applied to a compilation of Indian ultramafic rocks. The result
-is a serpentinization map with H2-stage classes and an overlay of published H2 reports.
+This repository builds a **serpentinization (H2-source) layer** for Indian ultramafic rocks. It does
+**not** estimate H2 accumulations: no Indian H2 measurement exists on an ultramafic host, so the
+layer is a screening input (the "source" term of a source × reservoir × seal framework), not a
+prospectivity map.
+
+1. A density-based serpentinization model is calibrated on a global rock-physics compilation and
+   validated study-by-study (leave-one-study-out, LOSO).
+2. It is applied to a source-controlled compilation of Indian ultramafic rocks, with measured,
+   LOI-derived and predicted values and per-locality Monte Carlo probabilities.
 
 ## Run
 ```
 pip install -r requirements.txt
 bash get_global_data.sh    # downloads the Mathur & Mukerji (2025) compilation into data/
-python train.py            # global model benchmark (leave-one-study-out) -> results/
-python india_analysis.py   # India compilation, prediction, test, H2 overlay, map -> results_india/
+python train.py            # global benchmark, circularity test -> results/
+python india_analysis.py   # India source layer, tests, map -> results_india/
 ```
 
 ## Data (`data/`)
 | file | content |
 |---|---|
 | `Final_Table_RP_Props_Github.xlsx` | global training data, Mathur & Mukerji (2025) TLE 44(6) 479–487 (downloaded, not tracked) |
-| `India_Extended_Dataset_final.xlsx` | Indian compilation (151 rows, 15 sources) |
-| `andaman_saha2018_loi.csv` | LOI of 14 serpentinized dunites, Badmash Pahar, South Andaman — Saha et al. 2018, Geosci. Front. 9:1755–1775, doi:10.1016/j.gsf.2017.12.017 (checked against Table 1) |
+| `India_Extended_Dataset_final.xlsx` | Indian compilation as built (unchanged; corrections are applied in code) |
+| `source_status.csv` | per source: corrected citation, corrected DOI, verification tier, notes |
+| `andaman_saha2018_loi.csv` | LOI of 14 serpentinized dunites, Badmash Pahar — Saha et al. 2018, doi:10.1016/j.gsf.2017.12.017 (verified against Table 1) |
 | `india_h2_occurrences.csv` | published H2 reports in India (measured / detected), with coordinate quality |
-| `source_status.csv` | verification status of every Indian source |
 | `india_localities.csv` | locality coordinates (approximate — replace with sample coordinates) |
 | `india-soi.geojson` | Survey of India boundary (DataMeet, CC-0) |
 
+## Source control (`data/source_status.csv`)
+Verification tiers: `verified` (values matched to the source table) · `citation_confirmed`
+(paper exists and fits; values not yet matched) · `citation_suspect` (paper found but does not
+appear to contain the values, or DOI wrong) · `source_not_found` (rows excluded).
+
+| dataset reference | corrected citation | tier |
+|---|---|---|
+| Saha et al. 2018 | Geosci. Front. 9:1755–1775 | verified |
+| Ao et al., 2021 | Ao & Satyanarayanan (2022) Geol. J. 57(2) | citation_confirmed |
+| Das et al. 2015 | GSL Spec. Publ. 412 — samples are **Nidar** lherzolite xenoliths | citation_confirmed |
+| Kapawar et al. 2026 | Geol. J., doi 10.1002/gj.70284 | citation_confirmed |
+| Mukherjee et al. 2025 | JESS 134:14 — serp % method unknown (possibly density-derived) | citation_confirmed |
+| Khuman et al. 2022 | Khuman & Ibotombi (2022) — partial-melting study, no serp values in abstract | citation_suspect |
+| Dutt et al. 2021 | DOI gj.4043 wrong; best match Singh, Dutt et al. (2022) gj.4332 | citation_suspect |
+| Dwivedi et al. 2022 | Simlipal volcanics paper; lherzolite row unverified | citation_suspect |
+| Chalapathi Rao et al. 2011 | CMP 161:721–742; no serp % in abstract; "Kanker" label suspect | citation_suspect |
+| Ramana et al., 1986 | not found in any index | source_not_found → **Dras excluded (12 rows)** |
+
 ## Method
 1. **Global cleaning** (`data_prep.py`): 165 samples whose % serpentinization was computed from
-   density (Miller & Christensen 1997) are removed as targets (circular); s > 100 % removed → 400 samples.
+   density (Miller & Christensen 1997) are removed as targets; s > 100 % removed → 400 samples.
 2. **Benchmark** (`train.py`): Linear, Poly2, Random Forest, Gradient Boosting, Gaussian Process;
-   leave-one-study-out (LOSO) CV vs random 5-fold. Paper's Table 3 equation as baseline.
+   LOSO vs random 5-fold; paper's Table 3 equation as baseline; circularity test; per-study errors.
 3. **India** (`india_analysis.py`):
-   - keep ultramafic rocks (+ kimberlite as separate class); drop crustal receiver-function Vp/Vs,
-     eclogite xenoliths, metasediments, gabbro, dykes (`removed_rows_by_rocktype.csv`);
+   - source control (above); keep ultramafic rocks; kimberlites reported separately (outside the
+     model domain, not ranked); drop crustal receiver-function Vp/Vs, eclogite xenoliths,
+     metasediments, gabbro, dykes (`removed_rows_by_rocktype.csv`);
    - serpentinization per sample: measured → LOI-derived (s = LOI/12.8 × 100, lizardite H2O,
      Kempf et al. 2020; carbonate/brucite uncorrected → "degree of hydration", upper bound) →
      predicted from density (±1σ = bootstrap ⊕ LOSO RMSE);
-   - independent test on Indian samples with both density and measured s;
-   - serpentinization stage: < 50 % Partial, 50–70 % Transitional, > 70 % Advanced.
-     50 % = Mathur & Mukerji (2025) Vp/Vs–AI split ("might have low potential to generate
-     hydrogen" above it); 70 % = Maffione et al. (2014) magnetite onset at 60–70 %.
-     Stages describe relative residual potential, not H2 quantity; thresholds tested ±10 %
-     (`stage_threshold_sensitivity.csv`);
-   - Monte Carlo (5000 draws): bootstrap over samples (natural variability) + one shared error
-     draw per locality and method (systematic error; predicted = model σ, LOI-derived = 10 %,
-     measured = 5 % — the last two are stated assumptions) → P10/P50/P90 of the median,
-     P(median ≥ 50/70 %), expected fraction of samples ≥ 50/70 %; not computed for n < 5.
+   - stages: < 50 % Partial, 50–70 % Transitional, > 70 % Advanced. 50 % = Mathur & Mukerji (2025)
+     Vp/Vs–AI split; 70 % = Maffione et al. (2014) magnetite onset at 60–70 %. Stages describe
+     relative residual potential, not H2 quantity; thresholds tested ±10 %;
+   - Monte Carlo (5000 draws): bootstrap over samples + one shared error draw per locality and
+     method (predicted = model σ, LOI-derived = 10 %, measured = 5 % — last two assumed) →
+     P10/P50/P90 of the median, P(median ≥ 50/70 %), fraction of samples ≥ 50/70 %; n ≥ 5 only.
 
 ## Results
-| global LOSO | n | studies | best model | RMSE | R² |
+**Global LOSO benchmark** (`results/metrics.csv`)
+| features | n | studies | best model | RMSE | R² |
 |---|---|---|---|---|---|
 | density | 357 | 13 | Linear | 11.0 % | 0.87 |
 | density + log K | 255 | 4 | Linear | 12.1 % | 0.83 |
 | density + Vp + Vs | 98 | 9 | Gaussian Process | 7.2 % | 0.95 |
 
-Circularity test (linear density model, LOSO; `results/circularity_test.csv`): trained with the 165
-density-derived targets, the model scores RMSE 9.2 % / R² 0.885 overall, but 2.1 % on the derived
-targets themselves vs 10.9 % on measured ones — the derived targets inflate apparent skill.
-Per-study LOSO errors: `results/loso_per_study.csv` (largest: Cutts et al. n = 155, RMSE 15 %).
+ML models do not beat a linear density model; magnetic susceptibility and a porosity /
+grain-density correction add no LOSO skill.
 
-Tested and dropped (no LOSO gain): magnetic susceptibility, porosity / grain-density correction,
-tree and GP models for density data.
+**Circularity test** (`results/circularity_test.csv`): trained with the density-derived targets,
+the linear model scores RMSE 9.2 % / R² 0.885 overall — but 2.1 % on the derived targets vs
+10.9 % on measured ones. Per-study LOSO RMSE 1.7–15.5 % (`results/loso_per_study.csv`;
+largest: Cutts et al., n = 155, 15.2 %).
 
-India (median s, stage):
-| locality | n | source | median | stage |
-|---|---|---|---|---|
-| Leh (Das 2015) | 3 | measured | 13 % | Partial |
-| Tidding–Tsangpo | 11 | measured | 43 % | Partial |
-| Nagaland | 6 | measured | 49 % | Partial |
-| Andaman (Badmash Pahar) | 14 | LOI-derived | 55 % | Transitional |
-| Nidar | 6 | predicted | 57 % | Transitional |
-| Dras | 10 | measured + predicted | 73 % | Advanced |
-| Manipur | 21 | measured | 87 % | Advanced |
-| Kimberlites (Anantapur, Behradih) | 15 | measured | 78–84 % | Advanced |
+**India source layer** (`results_india/india_locality_summary.csv`)
+| locality | n | source | tier | median | P(≥50 %) | P(≥70 %) | frac ≥ 50 % |
+|---|---|---|---|---|---|---|---|
+| Manipur | 21 | measured | suspect | 87 % | 1.00 | 1.00 | 1.00 |
+| Andaman (Badmash Pahar) | 14 | LOI-derived | verified | 55 % | 0.70 | 0.08 | 0.64 |
+| Nidar | 6 | predicted | confirmed | 57 % | 0.68 | 0.17 | 0.63 |
+| Nagaland | 6 | measured | confirmed | 49 % | 0.46 | 0.03 | 0.49 |
+| Tidding–Tsangpo | 11 | measured | suspect | 43 % | 0.39 | 0.35 | 0.46 (bimodal) |
+| Nidar xenoliths (Das 2015) | 3 | measured | confirmed | 13 % | n < 5 | | |
+| Mayurbhanj | 1 | measured | suspect | 10 % | n < 5 | | |
+| *Kimberlites — Central India* | 9 | measured | suspect | 84 % | 1.00 | 0.98 | (not ranked) |
+| *Kimberlites — E. Dharwar* | 6 | measured | confirmed | 78 % | 0.95 | 0.82 | (not ranked) |
 
-- Density model on Indian kimberlites: RMSE 27.7 % (n = 6) → not valid outside peridotite protoliths.
-- Monte Carlo P(median ≥ 50 %) / P(≥ 70 %) [fraction of samples ≥ 50 %]: Manipur 1.00/1.00 [1.00],
-  Central India 1.00/0.98 [1.00], E. Dharwar 0.94/0.81 [0.83], Dras 0.82/0.52 [0.65],
-  Andaman 0.70/0.08 [0.64], Nidar 0.68/0.17 [0.63], Nagaland 0.46/0.03 [0.49],
-  Tidding–Tsangpo 0.39/0.34 [0.46] (bimodal — use the fraction, not the median);
-  Leh (n = 3) and Mayurbhanj (n = 1) not computed.
-- Threshold sensitivity (low 40–60 %, high 60–80 %): Manipur, Central India (always Advanced),
-  Leh and Mayurbhanj (always Partial) are stable; the other localities sit near a boundary, so the
-  robust result is the ranking of medians, not the class label.
+- Density model on Indian kimberlites: RMSE 27.7 % (n = 6) → outside the model domain. If
+  Mukherjee et al.'s serp % was density-derived, this test is itself circular.
 - Published H2 in India: measured only in SONATA hot springs on granite-gneiss (0.21–0.70 vol.%;
-  Bakreshwar 52 ppm; Bholeghata nil) — not ultramafic hosts. Detected without a value in South
-  Andaman "serpentinized pillow basalt" (GSI, DGH Annual Report 2024-25) and Tattapani. No Indian
-  H2 measurement exists on an ultramafic host, so the stage scheme cannot yet be tested in India.
+  Bakreshwar 52 ppm; Bholeghata nil). Detected without a value in South Andaman "serpentinized
+  pillow basalt" (GSI, DGH Annual Report 2024-25) and Tattapani. The layer therefore cannot yet
+  be validated against H2 in India.
 
 ## Considered and not used
-- GEOROC (V13) Indian extract (lat 6–37° N, lon 68–98° E, MgO ≥ 25 wt %): 627 samples, 486 volcanic
-  (komatiite, kimberlite). Filter ROCK_TYPE ∈ {PLU, MET, PER} and ROCK_NAME ∈ {peridotite, dunite,
-  harzburgite, serpentinite, wehrlite, ultramafic rock, metaperidotite, metadunite, cumulate,
-  not given} with LOI → 73 samples, almost all Archaean greenstone-belt rocks, none with CO2 →
-  carbonate/talc/chlorite contributions to LOI cannot be corrected, so not merged.
+- GEOROC (V13) Indian extract (lat 6–37° N, lon 68–98° E, MgO ≥ 25 wt %): 627 samples, 486 volcanic.
+  Filter ROCK_TYPE ∈ {PLU, MET, PER} and ROCK_NAME ∈ {peridotite, dunite, harzburgite, serpentinite,
+  wehrlite, ultramafic rock, metaperidotite, metadunite, cumulate, not given} with LOI → 73 samples,
+  almost all Archaean greenstone-belt rocks, none with CO2 → LOI cannot be corrected; not merged.
 - H2 generated / remaining (mol/kg) needs per-sample FeO, which the compilation does not have.
 
-## Open items
-- Ramana et al. 1986 (Dras) not located under that citation; candidate source Ramana & Rao 1974,
-  Geophys. J. Int. 37:207–212 (density, porosity, Vp of Indian ultramafics). DRM-x / DRM-xA pairing unknown.
-- Manipur: Ningthoujam et al. 2012 (JAES 50:128–140) gives serpentinization only as 50–60 % and 80–90 % classes.
-- Related work to cite: Mahata & Ghosh (Nov 2026 preprint, Research Square) on Manipur H2 prospectivity.
-- Replace approximate locality coordinates with sample coordinates from each paper.
-- Rutland per-sample LOI (Bhattacharya et al. 2013, Ofioliti, Table 6) to add.
-- Verify H2 units in Chaudhuri et al. 2015 (WGC) and hot-spring coordinates.
+## Before submission (blocking)
+1. Obtain full texts of all `citation_confirmed` / `citation_suspect` sources (institutional access;
+   Mukherjee et al. data also in the author's IIT(ISM) thesis, hdl 123456789/2696).
+2. Re-key every Indian value from the source tables with method and units; promote tiers to `verified`.
+3. Remove rows whose values are not found in their source; fix locality labels and coordinates.
+4. Mark kimberlite values that were density-derived as circular.
+5. Cite Mahata & Ghosh (2026, Research Square, doi 10.21203/rs.3.rs-11435088/v1) as complementary
+   work on pathways and traps.

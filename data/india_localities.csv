@@ -1,7 +1,7 @@
 Province,Locality,lat,lon,coord_note
 Nidar Ophiolite Complex,Nyoma (Ladakh),33.19,78.65,town coordinate - replace with sample coordinates from Kapawar et al. 2026
 Dras Opholitic Melange,Dras (Ladakh),34.43,75.76,town coordinate - replace with sample coordinates from Ramana et al. 1986
-Himalayan Ophiolite Belt,Leh district (Ladakh),34.16,77.58,district HQ - replace with sample coordinates from Das et al. 2015
+Nidar xenoliths (Das 2015),Nidar village (Ladakh),33.155,78.607,Nidar village coordinate from Das PhD thesis - replace with sample coordinates
 Manipur Ophiolite Complex,Chandel-Ukhrul (Manipur),24.70,94.20,midpoint of two districts - replace with sample coordinates from Khuman et al. 2022
 Nagaland Ophiolite Complex,Phek district (Nagaland),25.75,94.75,district missing in dataset; assumed Phek - verify in Ao et al. 2021
 Tidding-Tsangpo Suture Zone,Anjaw / Dibang Valley (Arunachal),28.30,96.30,approximate centre of Tidding suture - replace with sample coordinates from Dutt et al. 2021

@@ -1,10 +1,16 @@
 """
-Step 3 - India: serpentinization compilation, prediction, test, H2 overlay, and map.
+Step 3 - India: serpentinization source layer for natural-H2 screening.
+
+Scope: this builds a validated SERPENTINIZATION (H2-source) layer. It does not estimate H2
+accumulations: no Indian H2 measurement exists on an ultramafic host.
 
 Logic (one step = one reason):
+  0. Source control (data/source_status.csv): citations corrected, every row tagged with a
+     verification tier; rows whose source cannot be found are excluded (Dras).
+     Das et al. 2015 samples are Nidar lherzolite xenoliths (IDs IND_NOC_*), relabelled.
   1. Keep only rocks that can serpentinize and have data:
        ultramafic (peridotite, dunite, harzburgite, lherzolite, serpentinite)
-       kimberlite (separate class; the density model is NOT calibrated for it)
+       kimberlite (reported separately, outside the model domain, not ranked)
      Removed: eclogite / garnet xenocrysts, crustal receiver-function Vp/Vs rows
      (whole-crust averages, not rock samples), metasediments, metabasics, gabbro, dykes.
   2. Serpentinization value per sample, in order of reliability:
@@ -50,6 +56,7 @@ ANDAMAN_FILE = "data/andaman_saha2018_loi.csv"
 H2_FILE = "data/india_h2_occurrences.csv"
 SOURCE_FILE = "data/source_status.csv"
 LOC_FILE = "data/india_localities.csv"
+NIDAR_DAS = "Nidar xenoliths (Das 2015)"
 BOUNDARY = "data/india-soi.geojson"
 MODEL = "results/model_density_only.joblib"
 OUT = "results_india"
@@ -87,6 +94,16 @@ def load_india():
     d = d.rename(columns={"Bulk_Density_gcc": "rho", "Serp_pct": "s_measured",
                           "Mag_Sus (10^-6 C.G.S)": "K_cgs_1e-6"})
     d["rock_class"] = d["Rock_Type"].map(rock_class)
+    src = pd.read_csv(SOURCE_FILE).set_index("Reference")
+    d["tier"] = d["Reference"].map(src["tier"]).fillna("not_listed")
+    d["citation"] = d["Reference"].map(src["citation_corrected"]).fillna(d["Reference"])
+    d["doi_corrected"] = d["Reference"].map(src["doi_corrected"])
+    lost = d["tier"] == "source_not_found"
+    print(f"Excluded (source not found): {lost.sum()} rows "
+          f"({', '.join(sorted(d.loc[lost, 'Reference'].unique()))})")
+    d = d.loc[~lost].reset_index(drop=True)
+    das = d["Reference"] == "Das et al. 2015"
+    d.loc[das, "Province"] = NIDAR_DAS
     keep = (d["rock_class"] != "Excluded") & (d["rho"].notna() | d["s_measured"].notna())
     print(f"India rows: {len(d)} | kept: {keep.sum()} | removed: {(~keep).sum()}")
     d.loc[~keep].groupby("Rock_Type").size().sort_values(ascending=False) \
@@ -104,6 +121,7 @@ def load_andaman():
     a["Rock_Type"] = "Serpentinized dunite (Badmash Pahar)"
     a["rock_class"] = "Ultramafic"
     a["Reference"] = "Saha et al. 2018"
+    a["tier"], a["citation"] = "verified", "Saha et al. (2018) Geosci. Front. 9:1755-1775"
     print(f"Andaman LOI samples added: {len(a)} (s_LOI {a.s_loi.min():.0f}-{a.s_loi.max():.0f}%)")
     return a
 
@@ -123,6 +141,8 @@ def independent_test(d):
     t["error"] = t["s_pred"] - t["s_measured"]
     t[["Sample_ID", "Province", "Rock_Type", "rho", "s_measured", "s_pred", "error",
        "Reference"]].round(2).to_csv(f"{OUT}/india_independent_test.csv", index=False)
+    print("  note: Mukherjee et al. 2025 serp % method unknown - if density-derived, "
+          "this kimberlite test is circular")
     for cls, g in t.groupby("rock_class"):
         print(f"Independent test [{cls}] n={len(g)}  RMSE={np.sqrt(np.mean(g.error**2)):.1f}%"
               f"  bias={g.error.mean():+.1f}%")
@@ -153,10 +173,15 @@ def locality_summary(d):
         "s_median": g["s_final"].median(),
         "s_q25": g["s_final"].quantile(0.25),
         "s_q75": g["s_final"].quantile(0.75),
-        "frac_partial": g["stage"].agg(lambda x: (x == STAGE_NAMES[1]).mean()),
+        "frac_transitional": g["stage"].agg(lambda x: (x == STAGE_NAMES[1]).mean()),
         "references": g["Reference"].agg(lambda x: "; ".join(sorted(set(x)))),
     }).reset_index()
     s["stage_of_median"] = stage(s["s_median"])
+    rank = ["source_not_found", "citation_suspect", "citation_confirmed", "verified"]
+    s["weakest_tier"] = s["Province"].map(
+        d.groupby("Province")["tier"].agg(lambda x: min(x, key=rank.index)))
+    s["citations"] = s["Province"].map(
+        d.groupby("Province")["citation"].agg(lambda x: "; ".join(sorted(set(x)))))
     status = pd.read_csv(SOURCE_FILE).set_index("Reference")["status"]
     s["source_check"] = s["references"].map(
         lambda refs: " | ".join(f"{r}: {status.get(r, 'not listed')}" for r in refs.split("; ")))
@@ -234,7 +259,8 @@ def plot_map(d, s):
                 "royalblue" if r["n_LOI"] == r["n"] else "black")
         ax.scatter(r["lon"], r["lat"], s=60 + 12 * r["n"], c=[cmap(norm(r["s_median"]))],
                    marker=marker, edgecolor=edge, lw=1.4, zorder=3)
-        ax.annotate(r["Locality"].split(" (")[0], (r["lon"], r["lat"]), xytext=(6, 4),
+        off = (6, -11) if r["Province"] == NIDAR_DAS else (6, 4)
+        ax.annotate(r["Locality"].split(" (")[0], (r["lon"], r["lat"]), xytext=off,
                     textcoords="offset points", fontsize=7)
     h2 = pd.read_csv(H2_FILE).dropna(subset=["lat", "lon"])
     meas = h2["status"].str.startswith("measured")
@@ -256,10 +282,12 @@ def plot_map(d, s):
     ax.legend(loc="lower left", fontsize=6.5, frameon=True)
     ax.set_xlim(67, 101); ax.set_ylim(6, 37.5); ax.set_aspect("equal")
     ax.set_xlabel("Longitude (°E)"); ax.set_ylabel("Latitude (°N)")
-    ax.set_title("(a) Serpentinization of Indian ultramafic rocks and H$_2$ reports", fontsize=10)
+    ax.set_title("(a) Serpentinization source layer and published H$_2$ reports", fontsize=10)
 
-    ax2 = fig.add_axes([0.63, 0.08, 0.29, 0.80])
-    order = s.sort_values("s_median")["Province"].tolist()
+    ax2 = fig.add_axes([0.63, 0.12, 0.29, 0.76])
+    srt = s.sort_values("s_median")
+    kimb = srt.loc[srt["rock_class"] == "Kimberlite", "Province"].tolist()
+    order = kimb + srt.loc[srt["rock_class"] != "Kimberlite", "Province"].tolist()
     for lo_, hi_, c in [(0, LOW, "#4c72b0"), (LOW, HIGH, "#dd8452"), (HIGH, 100, "#55a868")]:
         ax2.axvspan(lo_, hi_, color=c, alpha=0.13)
     for i, prov in enumerate(order):
@@ -284,8 +312,16 @@ def plot_map(d, s):
                  transform=ax2.get_yaxis_transform(), va="center", fontsize=7.5)
     ax2.text(1.02, len(order) - 0.45, "P(≥50%) / P(≥70%)", transform=ax2.get_yaxis_transform(),
              va="bottom", fontsize=7.5, fontweight="bold")
+    if kimb:
+        ax2.axhline(len(kimb) - 0.5, color="k", lw=0.8, ls="--")
+        ax2.text(1, len(kimb) - 0.58, "kimberlites: outside model domain, not ranked",
+                 ha="left", va="top", fontsize=7, style="italic")
+    mark = {"citation_suspect": " *", "citation_confirmed": "", "verified": " ✓"}
     ax2.set_yticks(range(len(order)))
-    ax2.set_yticklabels([f"{p} (n={(d.Province == p).sum()})" for p in order], fontsize=8)
+    ax2.set_yticklabels([f"{p} (n={(d.Province == p).sum()}){mark.get(pr.loc[p, 'weakest_tier'], '')}"
+                         for p in order], fontsize=8)
+    fig.text(0.63, 0.012, "✓ values verified against source table;  * citation suspect "
+             "(see data/source_status.csv)", fontsize=7)
     ax2.set_xlim(-2, 102); ax2.set_ylim(-0.6, len(order) - 0.4)
     ax2.set_xlabel("Serpentinization (%)")
     for x, t in [(LOW / 2, "Partial"), ((LOW + HIGH) / 2, "Transitional"),
