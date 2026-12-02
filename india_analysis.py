@@ -19,8 +19,9 @@ Logic (one step = one reason):
                                                               Tidding-Mayodia (Dutt et al. 2021;
                                                               Singh et al. 2022), Nagaland (Ao &
                                                               Satyanarayanan 2022)
-          (12.8 wt% = H2O in lizardite; carbonate/brucite not corrected -> "degree of
-          hydration", an upper bound)
+          (12.8 wt% = mid-range of ideal serpentine H2O, 12.3 antigorite - 13.0 lizardite;
+          cf. ~12.5 wt% Klein et al. 2020, ~13 % mass gain de Obeso & Kelemen 2020;
+          brucite/carbonate not corrected -> "degree of hydration", an upper bound)
        c. predicted from density (global LOSO-validated model, +-1 sigma)
   3. Independent test: Indian samples with BOTH density and measured s.
   4. Serpentinization stage per sample + threshold sensitivity test. Boundaries are
@@ -75,7 +76,7 @@ OUT = "results_india"
 ULTRAMAFIC_WORDS = ["dunite", "harzburgite", "lherzolite", "peridotite", "serpentinite",
                     "ultramafic"]
 KIMBERLITE_WORDS = ["kimberlite", "orangeite"]
-H2O_SERPENTINE = 12.8   # wt% H2O in lizardite (Kempf et al. 2020); antigorite ~12.2
+H2O_SERPENTINE = 12.8   # wt% H2O: mid-range of ideal antigorite (12.3) and lizardite/chrysotile (13.0)
 LOW, HIGH = 50, 70      # stage thresholds (literature-anchored; tested +-10 %)
 STAGE_NAMES = ["Partial", "Transitional", "Advanced"]
 SIGMA_MEASURED = 5.0    # assumed 1-sigma of petrographic / modal estimates (%)
@@ -257,18 +258,19 @@ def monte_carlo(d, s):
 
 
 def loi_constant_sensitivity(d):
-    """LOI -> s depends on the assumed H2O content: 12.8 wt% (lizardite, used here) vs the
-    (100/18) x LOI relation of Parkinson & Pearce (1998) used by Ao & Satyanarayanan (2022)."""
+    """LOI -> s depends on the assumed H2O content: 12.3 (antigorite), 12.8 (used here),
+    13.0 (lizardite/chrysotile) wt%, and the (100/18) x LOI relation used by Ao &
+    Satyanarayanan (2022), attributed there to Parkinson & Pearce (1998)."""
     rows = []
     for prov, g in d[d["s_source"] == "LOI-derived"].groupby("Province"):
-        for const in (12.8, 18.0):
+        for const in (12.3, 12.8, 13.0, 18.0):
             s = np.clip(g["LOI_wt_pct"] / const * 100, 0, 100)
             rows.append({"Province": prov, "H2O_constant_wt%": const, "n": len(g),
                          "median_s": s.median(), "frac_ge_50": (s >= LOW).mean(),
                          "frac_ge_70": (s >= HIGH).mean()})
     t = pd.DataFrame(rows).round(2)
     t.to_csv(f"{OUT}/loi_constant_sensitivity.csv", index=False)
-    print("LOI constant sensitivity (12.8 vs 18 wt%):\n" + t.to_string(index=False))
+    print("LOI constant sensitivity (12.3 / 12.8 / 13.0 / 18 wt%):\n" + t.to_string(index=False))
 
 
 def threshold_sensitivity(s):

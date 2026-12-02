@@ -63,8 +63,10 @@ appear to contain the values, or DOI wrong) · `source_not_found` (rows excluded
      control; kimberlites are in any case outside the model domain); drop crustal
      receiver-function Vp/Vs, eclogite xenoliths,
      metasediments, gabbro, dykes (`removed_rows_by_rocktype.csv`);
-   - serpentinization per sample: measured → LOI-derived (s = LOI/12.8 × 100, lizardite H2O,
-     Kempf et al. 2020; carbonate/brucite uncorrected → "degree of hydration", upper bound) →
+   - serpentinization per sample: measured → LOI-derived (s = LOI/12.8 × 100; 12.8 wt% is the
+     mid-range of ideal serpentine H2O, 12.3 antigorite – 13.0 lizardite/chrysotile, cf. ~12.5 wt%
+     in Klein et al. 2020 and ~13 % mass gain in de Obeso & Kelemen 2020; brucite/carbonate
+     uncorrected → "degree of hydration", upper bound) →
      predicted from density (±1σ = bootstrap ⊕ LOSO RMSE);
    - stages: < 50 % Partial, 50–70 % Transitional, > 70 % Advanced. 50 % = Mathur & Mukerji (2025)
      Vp/Vs–AI split; 70 % = Maffione et al. (2014) magnetite onset at 60–70 %. Stages describe
@@ -104,7 +106,8 @@ largest: Cutts et al., n = 155, 15.2 %).
 - Nidar: our density-model median (57 %) is close to the median of Kapawar et al.'s own
   Miller & Christensen (1997) estimates (59 %) from the same densities.
 - **Main systematic for LOI-derived localities: the assumed H2O content of serpentine**
-  (`loi_constant_sensitivity.csv`). With 12.8 wt% (lizardite stoichiometry, used here) vs the
+  (`loi_constant_sensitivity.csv`). Any value in the mineralogical range 12.3–13.0 wt% changes
+  medians by ≤ 3 points; with 12.8 wt% (used here) vs the
   (100/18) × LOI relation of Parkinson & Pearce (1998) used by Ao & Satyanarayanan (2022),
   medians shift Andaman 55 → 39 %, Nagaland 68 → 48 %, Tidding–Mayodia 48 → 34 %.
 - No Indian sample has both a measured (petrographic) serpentinization and a density, so the
