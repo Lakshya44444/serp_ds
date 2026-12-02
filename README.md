@@ -29,6 +29,8 @@ python india_analysis.py   # India source layer, tests, map -> results_india/
 | `tidding_mayodia_singh2022_loi.csv` | LOI, CaO, Fe2O3T of 13 Tidding/Mayodia peridotites — Singh et al. 2022, doi:10.1002/gj.4332 (verified against Table 1) |
 | `nagaland_ao2022_loi.csv` | LOI, CaO, Fe2O3T of 6 Nagaland peridotites — Ao & Satyanarayanan 2022, doi:10.1002/gj.4314 (verified against Tables 1 and 4); replaces the dataset rows |
 | `simlipal_dwivedi2022_loi.csv` | LOI, CaO, Fe2O3T of lherzolite OP-116-05 — Dwivedi et al. 2022, doi:10.1007/s00531-022-02170-9 (verified against Table 8); replaces the dataset row |
+| `singh2022_gj4629_loi.csv` | LOI, CaO, Fe2O3, Al2O3 of 45 peridotites (Manipur 20, Nagaland 10, Tidding 5, Mayodia 10) — Singh, Chung & Somerville 2022, doi:10.1002/gj.4629 (Tables 1–3 verified) |
+| `suru_bhat2019_loi.csv` | LOI of 10 Suru Valley (Ladakh) harzburgites — Bhat et al. 2019, doi:10.1016/j.chemer.2018.10.003 (Table 1 verified) |
 | `sukinda_nayak2023_loi.csv` | LOI of 6 Sukinda dunites (SiO2 ≤ 45 wt%) — Nayak et al. 2023, doi:10.3390/min13111440 (Table 1 verified); orthopyroxenites and high-SiO2 samples excluded |
 | `tidding_dutt2021_loi.csv` | LOI, CaO, Fe2O3T of 11 Tuting–Tidding peridotites — Dutt et al. 2021, doi:10.1002/gj.4043 (verified against Table 2); replaces the dataset rows |
 | `sample_coordinates.csv` | sample coordinates — Manipur (Khuman & Ibotombi 2022 Table 1), Nidar (Kapawar et al. 2026 Table 1) |
@@ -46,6 +48,8 @@ appear to contain the values, or DOI wrong) · `source_not_found` (rows excluded
 |---|---|---|
 | Saha et al. 2018 | Geosci. Front. 9:1755–1775 | verified |
 | Khuman et al. 2022 | Khuman & Ibotombi (2022) Geol. J. 57(12) — all 21 values match Table 1 (point counting) | verified |
+| Singh, Chung & Somerville 2022 (added) | Geol. J. 57(12):4886–4919 — LOI of 45 NE-India peridotites (Tables 1–3) | verified |
+| Bhat et al. 2019 (added) | Geochemistry 79:78–93 — LOI of 10 Suru Valley harzburgites (Table 1) | verified |
 | Nayak et al. 2023 (added) | Minerals 13:1440 — LOI of Sukinda dunites (Table 1) | verified |
 | Singh et al. 2022 (added) | Geol. J. 57(2):514–536 — LOI of 13 peridotites | verified |
 | Dutt et al. 2021 | Dutt, Singh, Srivastava & Oinam (2021) Geol. J. — no serp % in paper; dataset values were LOI/12.5 × 100 → now LOI-derived from Table 2 | verified |
@@ -112,15 +116,21 @@ largest: Cutts et al., n = 155, 15.2 %).
 | locality | n | source | tier | median | P(≥50 %) | P(≥70 %) | frac ≥ 50 % |
 |---|---|---|---|---|---|---|---|
 | Manipur south (24.3° N) | 14 | measured | verified | 89 % | 1.00 | 1.00 | 1.00 |
-| Manipur north (25.1° N) | 7 | measured | verified | 85 % | 1.00 | 0.82 | 0.99 |
+| Manipur north (25.1° N) | 7 | measured | verified | 85 % | 1.00 | 0.83 | 0.99 |
+| Manipur (LOI, Singh 2022) | 20 | LOI-derived | verified | 67 % | 0.90 | 0.39 | 0.82 |
 | Andaman (Badmash Pahar) | 14 | LOI-derived | verified | 55 % | 0.66 | 0.13 | 0.63 |
-| Nidar | 6 | predicted | verified (density) | 57 % | 0.65 | 0.25 | 0.63 |
-| Nagaland | 6 | LOI-derived | verified | 68 % | 0.80 | 0.45 | 0.69 |
-| Tidding–Mayodia (Dutt 2021 + Singh 2022) | 24 | LOI-derived | verified | 49 % | 0.49 | 0.11 | 0.52 |
+| Nidar | 6 | predicted | verified (density) | 57 % | 0.62 | 0.23 | 0.61 |
+| Nagaland (Ao 2022 + Singh 2022) | 16 | LOI-derived | verified | 60 % | 0.80 | 0.30 | 0.71 |
+| Suru Valley, Ladakh (Bhat 2019) | 10 | LOI-derived | verified | 59 % | 0.78 | 0.25 | 0.72 |
+| Tidding–Mayodia (Dutt 2021 + Singh et al. 2022 + Singh, Chung & Somerville 2022) | 39 | LOI-derived | verified | 55 % | 0.64 | 0.15 | 0.57 |
 | Nidar xenoliths (Das 2015) | 3 | measured | confirmed | 13 % | n < 5 | | |
 | Sukinda (Odisha) | 6 | LOI-derived | verified | 94 % | 1.00 | 0.95 | 1.00 |
 | Simlipal (Mayurbhanj) | 1 | LOI-derived | verified | 10 % | n < 5 | | |
 
+- Method contrast within one ophiolite (different samples): Manipur point-counting (Khuman &
+  Ibotombi 2022) gives medians 85–89 %, whereas LOI/12.8 on Singh et al. (2022) Manipur samples
+  gives 67 % — opposite in sign to the U1601C bias (LOI/12.8 too high there). The LOI → s
+  relation is therefore setting-dependent; LOI-derived values carry ~10–20 % systematic error.
 - Nidar: our density-model median (57 %) is close to the median of Kapawar et al.'s own
   Miller & Christensen (1997) estimates (59 %) from the same densities.
 - **Main systematic for LOI-derived localities: the assumed H2O content of serpentine**
@@ -137,9 +147,8 @@ largest: Cutts et al., n = 155, 15.2 %).
   be validated against H2 in India.
 
 ## Considered and not used
-- Old-project Indian rows: Singh et al. 2022 (gj.4629, 30 MOC peridotites), Bhat et al. 2019
-  (Suru Valley, 10) and Pal 2011 (Andaman, 8; with H2O+ and CO2) are real papers with per-sample
-  LOI, but their tables could not be checked → not added until verified. Rows with round
+- Old-project Indian rows: Pal 2011 (Andaman, 8; with H2O+ and CO2) is a real paper with
+  per-sample LOI, but its table could not be checked → not added until verified. Rows with round
   "~X %" literature estimates (Khan 2005, Talukdar 2020, Singh 2013, Majumdar 2016, Karmalkar
   2009) are unsupported by the sources checked → not used.
 - GEOROC (V13) Indian extract (lat 6–37° N, lon 68–98° E, MgO ≥ 25 wt %): 627 samples, 486 volcanic.

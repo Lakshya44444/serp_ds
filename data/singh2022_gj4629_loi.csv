@@ -1,0 +1,46 @@
+Sample_ID,complex,Province,rock,LOI_wt_pct,CaO_wt_pct,Fe2O3T_wt_pct,Al2O3_wt_pct
+MLE-14,MOC,"Manipur Ophiolite (LOI)",lherzolite / Cpx-harzburgite,8.97,0.42,8.22,2.21
+MLE-15,MOC,"Manipur Ophiolite (LOI)",lherzolite / Cpx-harzburgite,9.98,0.45,8.51,1.78
+MLE-16,MOC,"Manipur Ophiolite (LOI)",lherzolite / Cpx-harzburgite,9.56,0.65,8.24,1.12
+MLE-17,MOC,"Manipur Ophiolite (LOI)",lherzolite / Cpx-harzburgite,9.43,0.51,8.52,1.92
+MLE-18,MOC,"Manipur Ophiolite (LOI)",lherzolite / Cpx-harzburgite,9.29,1.11,7.94,1.76
+MLE-19,MOC,"Manipur Ophiolite (LOI)",lherzolite / Cpx-harzburgite,9.95,1.12,9.22,2.11
+MLE-20,MOC,"Manipur Ophiolite (LOI)",lherzolite / Cpx-harzburgite,6.92,1.91,10.34,3.13
+MLE-21,MOC,"Manipur Ophiolite (LOI)",lherzolite / Cpx-harzburgite,10.37,0.86,7.92,2.19
+MLE-22,MOC,"Manipur Ophiolite (LOI)",lherzolite / Cpx-harzburgite,7.79,2.11,7.56,2.67
+MLE-23,MOC,"Manipur Ophiolite (LOI)",lherzolite / Cpx-harzburgite,8.59,0.72,9.23,2.19
+MHZ-10,MOC,"Manipur Ophiolite (LOI)",lherzolite / Cpx-harzburgite,8.48,1.15,8.46,1.36
+MHZ-11,MOC,"Manipur Ophiolite (LOI)",lherzolite / Cpx-harzburgite,4.43,2.77,8.32,2.12
+MHZ-12,MOC,"Manipur Ophiolite (LOI)",lherzolite / Cpx-harzburgite,6.43,1.27,8.12,3.29
+MHZ-13,MOC,"Manipur Ophiolite (LOI)",lherzolite / Cpx-harzburgite,9.72,1.28,7.95,1.51
+MHZ-14,MOC,"Manipur Ophiolite (LOI)",lherzolite / Cpx-harzburgite,7.87,1.89,7.51,0.87
+NHA-22,NOC,Nagaland Ophiolite Complex,harzburgite,5.22,1.36,10.13,3.31
+NHA-23,NOC,Nagaland Ophiolite Complex,harzburgite,9.04,0.59,10.46,0.96
+NHA-24,NOC,Nagaland Ophiolite Complex,harzburgite,9.39,0.64,7.92,1.69
+AI-16R,NOC,Nagaland Ophiolite Complex,harzburgite,9.12,1.22,8.78,0.85
+AI-16R1,NOC,Nagaland Ophiolite Complex,harzburgite,9.43,1.49,8.69,0.83
+THA-15,TOC,Tidding-Mayodia ophiolites,harzburgite,9.91,0.01,5.61,0.28
+THA-16,TOC,Tidding-Mayodia ophiolites,harzburgite,9.85,0.09,5.81,0.17
+THA-17,TOC,Tidding-Mayodia ophiolites,harzburgite,8.58,0.08,5.65,0.37
+THA-18,TOC,Tidding-Mayodia ophiolites,harzburgite,8.21,0.01,5.59,0.19
+THA-19,TOC,Tidding-Mayodia ophiolites,harzburgite,6.97,0.12,8.21,0.42
+MHA-10,MYOC,Tidding-Mayodia ophiolites,harzburgite,7.11,0.13,7.72,0.61
+MHA-11,MYOC,Tidding-Mayodia ophiolites,harzburgite,9.68,0.02,7.32,0.71
+MHA-12,MYOC,Tidding-Mayodia ophiolites,harzburgite,8.34,0.01,7.34,0.52
+MHA-13,MYOC,Tidding-Mayodia ophiolites,harzburgite,7.52,0.62,9.67,1.51
+MHA-14,MYOC,Tidding-Mayodia ophiolites,harzburgite,9.11,0.17,7.74,1.41
+MDU-3,MOC,"Manipur Ophiolite (LOI)",dunite,7.62,0.03,7.04,0.11
+MDU-4,MOC,"Manipur Ophiolite (LOI)",dunite,8.98,0.03,6.99,0.13
+MDU-5,MOC,"Manipur Ophiolite (LOI)",dunite,7.58,0.04,6.09,0.18
+MDU-6,MOC,"Manipur Ophiolite (LOI)",dunite,8.36,0.05,6.67,0.17
+MDU-7,MOC,"Manipur Ophiolite (LOI)",dunite,7.46,0.03,7.21,0.16
+NDU-1,NOC,Nagaland Ophiolite Complex,dunite,7.47,0.07,9.15,0.19
+NDU-2,NOC,Nagaland Ophiolite Complex,dunite,6.92,0.09,8.32,0.12
+NDU-3,NOC,Nagaland Ophiolite Complex,dunite,5.97,0.63,9.27,0.09
+AKI-04R,NOC,Nagaland Ophiolite Complex,dunite,7.92,0.49,10.11,0.14
+AKI-04R1,NOC,Nagaland Ophiolite Complex,dunite,6.83,0.34,7.89,0.24
+MYD-1,MYOC,Tidding-Mayodia ophiolites,dunite,4.83,0.81,8.38,1.11
+MYD-2,MYOC,Tidding-Mayodia ophiolites,dunite,6.11,0.62,8.39,0.63
+MYD-3,MYOC,Tidding-Mayodia ophiolites,dunite,5.15,0.82,8.44,0.38
+MYD-4,MYOC,Tidding-Mayodia ophiolites,dunite,4.89,0.79,8.17,1.23
+MYD-5,MYOC,Tidding-Mayodia ophiolites,dunite,5.66,0.32,9.27,0.69
