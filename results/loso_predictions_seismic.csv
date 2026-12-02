@@ -1,0 +1,95 @@
+study,s_measured,s_loso,model
+"Watanabe et al., 2007",71.8,80.37723397436997,GaussProc
+"Watanabe et al., 2007",82.9,79.11877552254481,GaussProc
+"Watanabe et al., 2007",82.6,83.57567629831853,GaussProc
+"Watanabe et al., 2007",65.0,53.38019393675568,GaussProc
+"Watanabe et al., 2007",79.9,76.855642993967,GaussProc
+"Watanabe et al., 2007",88.8,80.07375172561095,GaussProc
+"Watanabe et al., 2007",67.9,75.79695061355137,GaussProc
+"Watanabe et al., 2007",55.1,71.00334445672087,GaussProc
+"Watanabe et al., 2007",69.8,70.72950892396045,GaussProc
+"Watanabe et al., 2007",42.1,34.537013147726256,GaussProc
+"Watanabe et al., 2007",50.1,48.27058633479447,GaussProc
+"Watanabe et al., 2007",44.2,37.20096875275195,GaussProc
+"Watanabe et al., 2007",67.3,61.04869827761342,GaussProc
+"Watanabe et al., 2007",95.0,88.39091897861994,GaussProc
+"Watanabe et al., 2007",58.0,50.29783570174703,GaussProc
+"Watanabe et al., 2007",81.0,75.28201311484787,GaussProc
+Miller & Christensen 1997,81.0,84.79158409732631,GaussProc
+Miller & Christensen 1997,78.0,81.57932130862237,GaussProc
+Miller & Christensen 1997,80.0,83.30166645206604,GaussProc
+Miller & Christensen 1997,81.0,85.55345283017223,GaussProc
+Miller & Christensen 1997,92.0,89.48741046734084,GaussProc
+Miller & Christensen 1997,86.0,83.32835319938698,GaussProc
+Miller & Christensen 1997,87.0,86.26615930035413,GaussProc
+Miller & Christensen 1997,85.0,83.07871223125025,GaussProc
+Miller & Christensen 1997,98.0,97.0466999412665,GaussProc
+Miller & Christensen 1997,84.0,84.54924875567932,GaussProc
+Miller & Christensen 1997,82.0,85.3541405801576,GaussProc
+Miller & Christensen 1997,72.0,79.1825393319007,GaussProc
+Miller & Christensen 1997,85.0,80.04298804291747,GaussProc
+Miller & Christensen 1997,93.0,86.20122783448774,GaussProc
+Miller & Christensen 1997,83.0,84.30062991307108,GaussProc
+Miller & Christensen 1997,74.0,81.92045768924189,GaussProc
+Miller & Christensen 1997,79.0,76.97420158646457,GaussProc
+Miller & Christensen 1997,74.0,70.6618109564876,GaussProc
+Miller & Christensen 1997,85.0,84.35522388023881,GaussProc
+Miller & Christensen 1997,84.0,81.42404304751759,GaussProc
+Miller & Christensen 1997,87.0,83.54738913099106,GaussProc
+Miller & Christensen 1997,93.0,90.47991290455352,GaussProc
+Miller & Christensen 1997,92.0,88.8411920099862,GaussProc
+Miller & Christensen 1997,85.0,83.85134710783026,GaussProc
+Miller & Christensen 1997,79.0,86.08757038794124,GaussProc
+Miller & Christensen 1997,76.0,81.45260060703691,GaussProc
+Miller & Christensen 1997,80.0,78.65829797048283,GaussProc
+Miller & Christensen 1997,86.0,82.55077103486934,GaussProc
+Miller & Christensen 1997,86.0,86.06270311007466,GaussProc
+Miller & Christensen 1997,57.0,59.504800848902875,GaussProc
+Miller & Christensen 1997,86.0,80.84646625985832,GaussProc
+Miller & Christensen 1997,64.0,66.49078909285302,GaussProc
+Kroenke et al.,16.0,11.641897484197315,GaussProc
+Kroenke et al.,20.0,6.354743238097797,GaussProc
+Kroenke et al.,14.0,3.4621888854157987,GaussProc
+Kroenke et al.,16.0,13.531385473447834,GaussProc
+Kroenke et al.,0.0,5.5219999754861036,GaussProc
+Kroenke et al.,1.0,3.1421066060652194,GaussProc
+Kroenke et al.,0.0,0.0,GaussProc
+Kroenke et al.,0.1,0.0,GaussProc
+Kroenke et al.,0.1,1.3797565756619576,GaussProc
+"Horen et al., 1996",70.0,74.71410895185657,GaussProc
+"Horen et al., 1996",45.0,44.37352394477703,GaussProc
+"Horen et al., 1996",35.0,35.93546096099173,GaussProc
+"Horen et al., 1996",35.0,27.913831824645037,GaussProc
+"Horen et al., 1996",15.0,11.501859464646039,GaussProc
+"Horen et al., 1996",3.0,5.1204595255091405,GaussProc
+Kern & Tubia 93,75.0,60.763758949642295,GaussProc
+Kern & Tubia 93,1.0,0.0,GaussProc
+Kern & Tubia 93,52.0,46.59537649240968,GaussProc
+Kern & Tubia 93,31.0,27.936808960709392,GaussProc
+Kern & Tubia 93,0.1,0.8341702484405147,GaussProc
+Kern & Tubia 93,0.4,1.5073097404423237,GaussProc
+Christensen 1978,95.0,93.09574661305595,GaussProc
+Christensen 1978,96.0,92.86062087854211,GaussProc
+Christensen 1978,95.0,89.48186398263113,GaussProc
+Christensen 1978,94.0,91.05990443376658,GaussProc
+Christensen 1978,90.0,80.24910934586299,GaussProc
+Christensen 1978,88.0,79.35713598720508,GaussProc
+Christensen 1978,70.0,80.0518756413812,GaussProc
+Christensen 1978,95.0,84.88841223969948,GaussProc
+Christensen 1978,40.0,51.66978287077289,GaussProc
+Christensen 1978,15.0,39.41452328833537,GaussProc
+Christensen 1978,7.0,11.025212014206417,GaussProc
+Christensen 1978,1.0,6.0762948437274815,GaussProc
+Christensen 1972,95.0,99.03918450939337,GaussProc
+Christensen 1972,94.0,99.58478250335773,GaussProc
+Christensen 1972,95.0,93.01301780826414,GaussProc
+Christensen 1966,95.2,94.7135720664599,GaussProc
+Christensen 1966,60.8,66.73924175222997,GaussProc
+Christensen 1966,52.7,55.05516639593591,GaussProc
+Christensen 1966,28.9,31.378717436980324,GaussProc
+Christensen 1966,29.4,29.076985813903946,GaussProc
+Christensen 1966,22.4,22.28552616260682,GaussProc
+Christensen 1966,22.4,21.71843680870043,GaussProc
+Christensen 1966,0.0,21.2005811562464,GaussProc
+Christensen 1966,0.0,23.381271341269986,GaussProc
+Christensen 1966,0.0,0.0,GaussProc

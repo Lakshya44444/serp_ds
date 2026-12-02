@@ -1,0 +1,274 @@
+study,s_measured,s_loso,model
+"Watanabe et al., 2007",71.8,70.02558811532262,Linear
+"Watanabe et al., 2007",82.9,70.02558811532262,Linear
+"Watanabe et al., 2007",82.6,72.71174311939244,Linear
+"Watanabe et al., 2007",65.0,48.53634808276411,Linear
+"Watanabe et al., 2007",79.9,67.33943311125286,Linear
+"Watanabe et al., 2007",88.8,70.02558811532262,Linear
+"Watanabe et al., 2007",67.9,65.99635560921791,Linear
+"Watanabe et al., 2007",55.1,64.65327810718303,Linear
+"Watanabe et al., 2007",69.8,61.96712310311321,Linear
+"Watanabe et al., 2007",42.1,35.105573062415004,Linear
+"Watanabe et al., 2007",50.1,44.507115576659345,Linear
+"Watanabe et al., 2007",44.2,35.105573062415004,Linear
+"Watanabe et al., 2007",67.3,55.25173559293863,Linear
+"Watanabe et al., 2007",95.0,92.85790564991612,Linear
+"Watanabe et al., 2007",58.0,51.222503086833925,Linear
+"Watanabe et al., 2007",81.0,78.08405312753209,Linear
+Miller & Christensen 1997,81.0,88.9312737226931,Linear
+Miller & Christensen 1997,78.0,84.83253739058482,Linear
+Miller & Christensen 1997,80.0,86.19878283462093,Linear
+Miller & Christensen 1997,81.0,88.9312737226931,Linear
+Miller & Christensen 1997,92.0,95.7625009428735,Linear
+Miller & Christensen 1997,86.0,88.9312737226931,Linear
+Miller & Christensen 1997,87.0,93.03001005480132,Linear
+Miller & Christensen 1997,85.0,88.9312737226931,Linear
+Miller & Christensen 1997,98.0,100.0,Linear
+Miller & Christensen 1997,84.0,88.9312737226931,Linear
+Miller & Christensen 1997,82.0,88.9312737226931,Linear
+Miller & Christensen 1997,72.0,79.36755561444048,Linear
+Miller & Christensen 1997,85.0,86.19878283462093,Linear
+Miller & Christensen 1997,93.0,94.39625549883745,Linear
+Miller & Christensen 1997,83.0,88.9312737226931,Linear
+Miller & Christensen 1997,74.0,82.10004650251264,Linear
+Miller & Christensen 1997,79.0,80.73380105847659,Linear
+Miller & Christensen 1997,74.0,73.90257383829612,Linear
+Miller & Christensen 1997,85.0,88.9312737226931,Linear
+Miller & Christensen 1997,84.0,86.19878283462093,Linear
+Miller & Christensen 1997,87.0,88.9312737226931,Linear
+Miller & Christensen 1997,93.0,98.49499183094568,Linear
+Miller & Christensen 1997,92.0,94.39625549883745,Linear
+Miller & Christensen 1997,85.0,88.9312737226931,Linear
+Miller & Christensen 1997,79.0,86.19878283462093,Linear
+Miller & Christensen 1997,76.0,83.46629194654875,Linear
+Miller & Christensen 1997,80.0,82.10004650251264,Linear
+Miller & Christensen 1997,86.0,87.56502827865698,Linear
+Miller & Christensen 1997,86.0,91.66376461076527,Linear
+Miller & Christensen 1997,57.0,60.240119397935324,Linear
+Miller & Christensen 1997,86.0,87.56502827865698,Linear
+Miller & Christensen 1997,64.0,67.07134661811573,Linear
+Kroenke et al.,16.0,7.647060646662929,Linear
+Kroenke et al.,20.0,1.330559089249391,Linear
+Kroenke et al.,14.0,0.0,Linear
+Kroenke et al.,16.0,9.02021315914417,Linear
+Kroenke et al.,0.0,0.0,Linear
+Kroenke et al.,1.0,0.0,Linear
+Kroenke et al.,0.0,0.0,Linear
+Kroenke et al.,0.1,0.0,Linear
+Kroenke et al.,0.1,0.0,Linear
+"Horen et al., 1996",70.0,74.49570977410478,Linear
+"Horen et al., 1996",45.0,44.84510371419862,Linear
+"Horen et al., 1996",35.0,35.410819967864875,Linear
+"Horen et al., 1996",35.0,27.324291042435924,Linear
+"Horen et al., 1996",15.0,8.455723549768365,Linear
+"Horen et al., 1996",3.0,0.36919462433947814,Linear
+Kern & Tubia 93,75.0,61.445125989817406,Linear
+Kern & Tubia 93,1.0,0.0,Linear
+Kern & Tubia 93,52.0,47.1045695455701,Linear
+Kern & Tubia 93,31.0,26.946617562618677,Linear
+Kern & Tubia 93,0.1,0.0,Linear
+Kern & Tubia 93,0.4,0.0,Linear
+Christensen 1978,95.0,100.0,Linear
+Christensen 1978,96.0,100.0,Linear
+Christensen 1978,95.0,98.47162042233057,Linear
+Christensen 1978,94.0,96.45338489875206,Linear
+Christensen 1978,90.0,86.63130535066973,Linear
+Christensen 1978,88.0,85.5549130714279,Linear
+Christensen 1978,70.0,85.42036403652261,Linear
+Christensen 1978,95.0,80.98024588464982,Linear
+Christensen 1978,45.0,73.93884639127572,Linear
+Christensen 1978,40.0,53.93588986869725,Linear
+Christensen 1978,20.0,57.56871381113866,Linear
+Christensen 1978,15.0,34.157181737627496,Linear
+Christensen 1978,7.0,7.785570896201101,Linear
+Christensen 1978,1.0,0.0,Linear
+Christensen 1972,95.0,100.0,Linear
+Christensen 1972,94.0,100.0,Linear
+Christensen 1972,95.0,96.82887967959977,Linear
+Christensen 1966,95.2,100.0,Linear
+Christensen 1966,60.8,69.1369593902492,Linear
+Christensen 1966,52.7,56.92081106244854,Linear
+Christensen 1966,28.9,28.416464964246963,Linear
+Christensen 1966,29.4,25.7017653358468,Linear
+Christensen 1966,22.4,17.557666450646344,Linear
+Christensen 1966,22.4,16.20031663644624,Linear
+Christensen 1966,0.0,0.0,Linear
+Christensen 1966,0.0,0.0,Linear
+Christensen 1966,0.0,0.0,Linear
+Christensen 1966,16.3,9.413567565445888,Linear
+"Cutts et al., 21",15.126,47.2699833363064,Linear
+"Cutts et al., 21",93.992,79.02774704297369,Linear
+"Cutts et al., 21",94.32,83.59888883511545,Linear
+"Cutts et al., 21",81.652,81.45141105681314,Linear
+"Cutts et al., 21",78.357,85.07007792657171,Linear
+"Cutts et al., 21",77.29,74.34999884491802,Linear
+"Cutts et al., 21",94.752,77.93163015758815,Linear
+"Cutts et al., 21",83.263,76.60408302913424,Linear
+"Cutts et al., 21",56.41,64.48576295993703,Linear
+"Cutts et al., 21",72.46,76.60408302913424,Linear
+"Cutts et al., 21",38.967,43.88461884230165,Linear
+"Cutts et al., 21",9.686,47.520114863060854,Linear
+"Cutts et al., 21",46.78,54.791106904579216,Linear
+"Cutts et al., 21",1.621,49.94377887690031,Linear
+"Cutts et al., 21",24.256,46.3082828561411,Linear
+"Cutts et al., 21",21.3,42.67278683538195,Linear
+"Cutts et al., 21",23.49,42.67278683538195,Linear
+"Cutts et al., 21",86.873,85.20704031956856,Linear
+"Cutts et al., 21",82.82,74.18041901529479,Linear
+"Cutts et al., 21",32.826,58.426602925338365,Linear
+"Cutts et al., 21",28.961,58.426602925338365,Linear
+"Cutts et al., 21",44.467,71.75675500145533,Linear
+"Cutts et al., 21",82.376,71.75675500145533,Linear
+"Cutts et al., 21",87.32,74.18041901529479,Linear
+"Cutts et al., 21",85.747,74.18041901529479,Linear
+"Cutts et al., 21",38.16,58.426602925338365,Linear
+"Cutts et al., 21",85.21,74.18041901529479,Linear
+"Cutts et al., 21",85.4,74.18041901529479,Linear
+"Cutts et al., 21",84.99,77.63138129471585,Linear
+"Cutts et al., 21",84.425,68.66704004669401,Linear
+"Cutts et al., 21",82.311,74.18041901529479,Linear
+"Cutts et al., 21",79.579,78.3769281760529,Linear
+"Cutts et al., 21",79.68,68.12125898069618,Linear
+"Cutts et al., 21",86.25,75.30847790908271,Linear
+"Cutts et al., 21",85.327,77.815915036054,Linear
+"Cutts et al., 21",89.699,76.60408302913424,Linear
+"Cutts et al., 21",73.159,69.33309098761589,Linear
+"Cutts et al., 21",75.12,71.25700477509521,Linear
+"Cutts et al., 21",45.17,63.27393095301727,Linear
+"Cutts et al., 21",79.262,53.52407159960705,Linear
+"Cutts et al., 21",78.427,79.26262327347418,Linear
+"Cutts et al., 21",83.1,72.9685870083751,Linear
+"Cutts et al., 21",86.696,79.33223575634801,Linear
+"Cutts et al., 21",85.251,81.45141105681314,Linear
+"Cutts et al., 21",31.386,36.61362680078329,Linear
+"Cutts et al., 21",87.845,75.39225102221454,Linear
+"Cutts et al., 21",88.97,77.51232127860607,Linear
+"Cutts et al., 21",81.483,69.33309098761589,Linear
+"Cutts et al., 21",44.377,53.57927489765946,Linear
+"Cutts et al., 21",24.579,53.57208117156485,Linear
+"Cutts et al., 21",26.473,53.57927489765946,Linear
+"Cutts et al., 21",85.87,70.54492299453564,Linear
+"Cutts et al., 21",96.881,80.87835885147119,Linear
+"Cutts et al., 21",79.235,63.27393095301727,Linear
+"Cutts et al., 21",84.442,77.1814592020697,Linear
+"Cutts et al., 21",93.236,72.03611338333207,Linear
+"Cutts et al., 21",79.249,70.26031676346885,Linear
+"Cutts et al., 21",86.245,65.92515838657144,Linear
+"Cutts et al., 21",89.74,77.815915036054,Linear
+"Cutts et al., 21",94.273,76.01908033288956,Linear
+"Cutts et al., 21",91.118,83.8750750706526,Linear
+"Cutts et al., 21",93.182,76.60408302913424,Linear
+"Cutts et al., 21",78.665,68.12125898069618,Linear
+"Cutts et al., 21",91.494,75.40597077520387,Linear
+"Cutts et al., 21",82.855,71.64488624026569,Linear
+"Cutts et al., 21",86.67,71.75675500145533,Linear
+"Cutts et al., 21",92.138,74.18041901529479,Linear
+"Cutts et al., 21",85.456,76.95558361516717,Linear
+"Cutts et al., 21",78.884,66.90942697377642,Linear
+"Cutts et al., 21",91.435,76.60408302913424,Linear
+"Cutts et al., 21",87.882,74.18041901529479,Linear
+"Cutts et al., 21",79.677,70.54492299453564,Linear
+"Cutts et al., 21",27.628,43.88461884230165,Linear
+"Cutts et al., 21",65.666,71.75675500145533,Linear
+"Cutts et al., 21",91.831,82.66324306373289,Linear
+"Cutts et al., 21",91.933,72.9685870083751,Linear
+"Cutts et al., 21",93.473,80.23957904989345,Linear
+"Cutts et al., 21",74.45,69.33309098761589,Linear
+"Cutts et al., 21",66.279,65.21490215768537,Linear
+"Cutts et al., 21",19.61,39.50768466899945,Linear
+"Cutts et al., 21",16.639,37.54327641849883,Linear
+"Cutts et al., 21",15.25254936159,24.791229610032612,Linear
+"Cutts et al., 21",23.39942865974,36.86678584220371,Linear
+"Cutts et al., 21",51.46,55.96375223162959,Linear
+"Cutts et al., 21",8.332,25.707138738505773,Linear
+"Cutts et al., 21",67.59,80.77716011749985,Linear
+"Cutts et al., 21",1.991,29.342634759264982,Linear
+"Cutts et al., 21",35.22,42.298446049932394,Linear
+"Cutts et al., 21",2.988,39.037290814622736,Linear
+"Cutts et al., 21",83.839,77.10446364192387,Linear
+"Cutts et al., 21",82.277255,75.03445963211337,Linear
+"Cutts et al., 21",83.17765,79.02774704297369,Linear
+"Cutts et al., 21",21.735264,41.46095482846219,Linear
+"Cutts et al., 21",79.6751,72.9685870083751,Linear
+"Cutts et al., 21",83.22552,75.39225102221454,Linear
+"Cutts et al., 21",82.61115,79.02774704297369,Linear
+"Cutts et al., 21",1.692133,49.64835301290846,Linear
+"Cutts et al., 21",58.61822,60.85026693917782,Linear
+"Cutts et al., 21",65.249211,52.36744289073976,Linear
+"Cutts et al., 21",79.864371,76.60408302913424,Linear
+"Cutts et al., 21",49.84911,52.36744289073976,Linear
+"Cutts et al., 21",31.76675,41.46095482846219,Linear
+"Cutts et al., 21",34.33827,48.731946869980554,Linear
+"Cutts et al., 21",67.619173,63.29073351045655,Linear
+"Cutts et al., 21",75.15488,70.89652558380233,Linear
+"Cutts et al., 21",77.77316,76.60408302913424,Linear
+"Cutts et al., 21",66.462381144739,64.46181505656267,Linear
+"Cutts et al., 21",52.393651,54.791106904579216,Linear
+"Cutts et al., 21",71.633391,74.39662328969213,Linear
+"Cutts et al., 21",85.843699,80.23957904989345,Linear
+"Cutts et al., 21",9.757887,44.24921907732874,Linear
+"Cutts et al., 21",17.93785,41.46095482846219,Linear
+"Cutts et al., 21",68.126931,63.58592442923823,Linear
+"Cutts et al., 21",84.298166,84.83037034724586,Linear
+"Cutts et al., 21",95.424261,83.8750750706526,Linear
+"Cutts et al., 21",87.8129,77.815915036054,Linear
+"Cutts et al., 21",71.83253,69.89340692747592,Linear
+"Cutts et al., 21",66.473912,63.27393095301727,Linear
+"Cutts et al., 21",5.346188,41.90543131577694,Linear
+"Cutts et al., 21",44.9571,55.54668667175885,Linear
+"Cutts et al., 21",31.768813,52.36744289073976,Linear
+"Cutts et al., 21",64.924311,57.082871438379954,Linear
+"Cutts et al., 21",84.51311,74.1396275270348,Linear
+"Cutts et al., 21",44.297499,52.27541993674286,Linear
+"Cutts et al., 21",69.8317,59.10467862593602,Linear
+"Cutts et al., 21",34.966564,44.78783351845975,Linear
+"Cutts et al., 21",64.461271,55.556932623880094,Linear
+"Cutts et al., 21",88.72335,77.815915036054,Linear
+"Cutts et al., 21",59.73577,59.19740871070263,Linear
+"Cutts et al., 21",77.94583,70.54492299453564,Linear
+"Cutts et al., 21",92.61866,68.12125898069618,Linear
+"Cutts et al., 21",78.49669,82.53467114947097,Linear
+"Cutts et al., 21",63.524535,60.85026693917782,Linear
+"Cutts et al., 21",64.447884,56.002938911498916,Linear
+"Cutts et al., 21",71.3238,75.39225102221454,Linear
+"Cutts et al., 21",45.777364,71.75675500145533,Linear
+"Cutts et al., 21",59.45517,72.07607976440869,Linear
+"Cutts et al., 21",63.19353,70.92900151875352,Linear
+"Cutts et al., 21",67.34899,58.426602925338365,Linear
+"Cutts et al., 21",71.89643,62.90509420397629,Linear
+"Cutts et al., 21",46.5412,48.731946869980554,Linear
+"Cutts et al., 21",51.817824,56.27235885879762,Linear
+"Cutts et al., 21",68.53937,63.27393095301727,Linear
+"Cutts et al., 21",19.762,24.146129990777226,Linear
+"Cutts et al., 21",58.264,54.791106904579216,Linear
+"Cutts et al., 21",57.496282,54.64314573464968,Linear
+"Cutts et al., 21",58.538224,66.51811150692224,Linear
+"Cutts et al., 21",86.875946,75.49715621693392,Linear
+"Cutts et al., 21",94.696869,84.65959794899075,Linear
+"Cutts et al., 21",83.66637,82.66324306373289,Linear
+"Cutts et al., 21",92.222651,79.02774704297369,Linear
+"Cutts et al., 21",94.379971,86.00779076464728,Linear
+"Cutts et al., 21",84.783,76.34795515670261,Linear
+"Cutts et al., 21",41.48,43.44325284285897,Linear
+"Cutts et al., 21",31.286,65.69759496685673,Linear
+"Li et al., 20",4.987203864882829,0.0,Linear
+"Li et al., 20",26.228247179850772,19.340239717659045,Linear
+"Li et al., 20",2.8492602161767713,0.0,Linear
+"Li et al., 20",18.40356223963741,11.893955691293847,Linear
+"Li et al., 20",2.809520689679081,0.0,Linear
+"Li et al., 20",4.031423033827411,0.0,Linear
+"Li et al., 20",8.725503381644945,1.2288792287482124,Linear
+"Li et al., 20",2.2659941645465174,0.0,Linear
+"Li et al., 20",52.85475585857845,45.82526723383215,Linear
+"Li et al., 20",6.049850512950643,0.0,Linear
+"Li et al., 20",0.0,0.0,Linear
+"Li et al., 20",0.0,0.0,Linear
+"Li et al., 20",68.53365644446333,64.16467597659388,Linear
+"Li et al., 20",0.0,0.0,Linear
+"Li et al., 20",94.16939496620608,90.52842751654902,Linear
+"Li et al., 20",33.254588587017736,26.782894340463308,Linear
+"Li et al., 20",14.325178085895457,7.361842689815404,Linear
+"Li et al., 20",92.32191510552875,87.8044355968262,Linear
+"Li et al., 20",64.80035702871436,56.16392754369922,Linear
+"Li et al., 20",13.999144496199614,6.369990932252186,Linear
+"Li et al., 20",11.537267057440527,4.0851760310303575,Linear

@@ -13,6 +13,7 @@ import numpy as np
 import pandas as pd
 
 RAW_FILE = "data/Final_Table_RP_Props_Github.xlsx"
+R_FORMULA = 0.999   # |r(s, rho)| above which a study is treated as formula-derived
 
 RENAME = {
     "Bulk Density (g/cc)": "rho",
@@ -42,7 +43,19 @@ def load_clean(path=RAW_FILE, verbose=True, keep_derived=False):
 
     # 1) remove density-derived targets (leakage)
     derived = df["s_method"].astype(str).str.contains("Miller and Christensen", case=False)
+    # 1b) studies with no recorded method whose s is an exact linear function of density
+    #     (|r| >= 0.999, n >= 10) were also computed from a density formula
+    no_method = df["s_method"].isna() | df["s_method"].astype(str).str.strip().isin(["", "nan", "-"])
+    for ref, g in df[no_method & df["s"].notna() & df["rho"].notna()].groupby("ref"):
+        if len(g) >= 10 and abs(np.corrcoef(g["rho"], g["s"])[0, 1]) >= R_FORMULA:
+            derived |= (df["ref"] == ref) & no_method
+            log.append(f"formula-consistent study flagged as derived: {ref} "
+                       f"(n={len(g)}, r={np.corrcoef(g['rho'], g['s'])[0, 1]:.4f})")
     df["s_derived"] = derived
+    # 1c) targets computed from seismic velocity are circular for the velocity models: always removed
+    vel = df["s_method"].astype(str).str.contains("velocity", case=False) & df["s"].notna()
+    log.append(f"s derived from velocity (removed): {vel.sum()}")
+    df.loc[vel, "s"] = np.nan
     if not keep_derived:
         log.append(f"s derived from density formula (removed from s-target): {derived.sum()}")
         df.loc[derived, "s"] = np.nan

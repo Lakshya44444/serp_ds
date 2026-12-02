@@ -172,10 +172,31 @@ def main(raw_path):
         joblib.dump(dict(features=feats, model_name=best, ensemble=ens, loso_rmse=loso_rmse,
                          train_range={f: (df[f].min(), df[f].max()) for f in feats}),
                     f"{OUT}/model_{fs_name}.joblib")
+        pd.DataFrame({"study": g, "s_measured": y, "s_loso": loso_preds[best], "model": best}).to_csv(
+            f"{OUT}/loso_predictions_{fs_name}.csv", index=False)
         plot_pred_vs_true(y, loso_preds[best], g, f"{fs_name}: {best}",
                           f"{OUT}/fig_pred_vs_true_{fs_name}.png")
         if fs_name == "density_magnetic":
             plot_surface(ens, df, f"{OUT}/fig_rho_logK_surface.png")
+
+    # same-sample comparison: does adding logK or Vp, Vs help, or is it only the subset?
+    same = []
+    for fs_name, feats in FEATURE_SETS.items():
+        if fs_name == "density_only":
+            continue
+        df = subset(df_all, feats)
+        y, g = df["s"].to_numpy(float), df["ref"].to_numpy()
+        for lab, cols, mdl in [("density only, linear", ["rho"], LinearRegression()),
+                               ("density only, equation (1)", ["rho"], PaperDensityEq()),
+                               (f"{'+'.join(feats)}, linear", feats, LinearRegression()),
+                               (f"{'+'.join(feats)}, Gaussian process", feats,
+                                get_models(len(feats))["GaussProc"])]:
+            p = cross_val_predict_custom(mdl, df[cols].to_numpy(float), y, LeaveOneGroupOut(), g)
+            sc = scores(y, p)
+            same.append(dict(subset=fs_name, n=len(y), studies=len(set(g)), predictors=lab,
+                             LOSO_RMSE=sc["RMSE"], LOSO_R2=sc["R2"]))
+    pd.DataFrame(same).round(3).to_csv(f"{OUT}/same_sample_comparison.csv", index=False)
+    print(pd.DataFrame(same).round(2).to_string(index=False))
 
     pd.DataFrame(rows).round(3).to_csv(f"{OUT}/metrics.csv", index=False)
     pd.DataFrame(fold_rows).round(2).to_csv(f"{OUT}/loso_per_study.csv", index=False)

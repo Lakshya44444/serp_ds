@@ -1,9 +1,8 @@
 Site,lat,lon,coord_quality,host_rock,H2_vol_pct,H2_as_printed,status,source
-Surajkund (Hazaribagh),24.17,85.65,approximate - verify,Precambrian granite-gneiss,0.21,0.21 vol.%,measured,Chaudhuri Sinha & Chandrasekharam 2015 WGC paper 39007 Table 4
-Tantloi (Dumka),24.03,87.27,approximate - verify,Precambrian granite-gneiss,0.70,0.70 vol.%,measured,Chaudhuri Sinha & Chandrasekharam 2015 WGC paper 39007 Table 4
-Agnikunda (Bakreshwar),23.88,87.37,approximate - verify,Precambrian granite-gneiss,0.0052,52 ppm,measured,Chaudhuri Sinha & Chandrasekharam 2015 WGC paper 39007 Table 4
-Kendhughata,,,not located,Precambrian granite-gneiss,0.50,0.50 vol.%,measured,Chaudhuri Sinha & Chandrasekharam 2015 WGC paper 39007 Table 4
-Tantni,,,not located,Precambrian granite-gneiss,0.40,0.40 vol.%,measured,Chaudhuri Sinha & Chandrasekharam 2015 WGC paper 39007 Table 4
-Bholeghata,,,not located,Precambrian granite-gneiss,0,Nil,measured (nil),Chaudhuri Sinha & Chandrasekharam 2015 WGC paper 39007 Table 4
-Tattapani (Chhattisgarh),23.70,83.65,approximate - verify,Gondwana/Precambrian (SONATA),,,detected - no value,BARC 2015 conference paper
-South Andaman (GSI 2025),11.70,92.70,district only - site not published,serpentinized pillow basalt (ophiolite),,,detected - no value,DGH Annual Report 2024-25 sec 9.5.3
+Surajkund (Hazaribagh),24.17,85.65,approximate - verify,Chota Nagpur granite / Gondwana sediments (spring at contact),0.21,0.21 vol.%,measured,Chaudhuri Sinha & Chandrasekharam 2015 WGC paper 39007 Table 4
+Tantloi (Dumka),24.03,87.27,approximate - verify,Chota Nagpur granite / Gondwana sediments (spring at contact),0.7,0.70 vol.%,measured,Chaudhuri Sinha & Chandrasekharam 2015 WGC paper 39007 Table 4
+Agnikunda (Bakreshwar),23.88,87.37,approximate - verify,Chota Nagpur granite / Gondwana sediments (spring at contact),0.0052,52 ppm,measured,Chaudhuri Sinha & Chandrasekharam 2015 WGC paper 39007 Table 4
+Kendhughata,,,not located,Chota Nagpur granite / Gondwana sediments (spring at contact),0.5,0.50 vol.%,measured,Chaudhuri Sinha & Chandrasekharam 2015 WGC paper 39007 Table 4
+Tantni,,,not located,Chota Nagpur granite / Gondwana sediments (spring at contact),0.4,0.40 vol.%,measured,Chaudhuri Sinha & Chandrasekharam 2015 WGC paper 39007 Table 4
+Bholeghata,,,not located,Chota Nagpur granite / Gondwana sediments (spring at contact),0.0,Nil,measured (nil),Chaudhuri Sinha & Chandrasekharam 2015 WGC paper 39007 Table 4
+South Andaman (GSI 2025),11.7,92.7,district only - site not published,serpentinized pillow basalt (ophiolite),,,detected - no value,DGH Annual Report 2024-25 sec 9.5.3

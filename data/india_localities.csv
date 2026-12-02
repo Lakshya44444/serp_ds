@@ -1,12 +1,12 @@
 Province,Locality,lat,lon,coord_note
-Nidar Ophiolite Complex,Nidar valley,33.106,78.613,"mean of 6 sample coordinates, Kapawar et al. 2026 Table 1"
+Nidar Ophiolite Complex,Nidar valley,33.106,78.603,"mean of 6 sample coordinates, Kapawar et al. 2026 Table 1"
 Nidar xenoliths (Das 2015),Nidar village (Ladakh),33.155,78.607,Nidar village coordinate from Das PhD thesis - replace with sample coordinates
 Nagaland Ophiolite Complex,Phek district (Nagaland),25.75,94.75,district missing in dataset; assumed Phek - verify in Ao et al. 2021
 Simlipal (Mayurbhanj),Simlipal (Odisha),21.93,86.73,district HQ - Dwivedi et al. 2022 give no sample coordinates
 Andaman Ophiolite,Badmash Pahar (South Andaman),11.65,92.66,area coordinate from Saha et al. 2018
 Manipur Ophiolite (south),Manipur south (24.3N),24.297,94.278,"mean of 14 sample coordinates, Khuman & Ibotombi 2022 Table 1"
 Manipur Ophiolite (north),Manipur north (25.1N),25.07,94.411,"mean of 7 sample coordinates, Khuman & Ibotombi 2022 Table 1"
-Tidding-Mayodia ophiolites,Tidding-Mayodia (Arunachal),28.3,96.3,approximate centre; sample coordinates not given in Dutt et al. 2021 or Singh et al. 2022
+Tidding-Mayodia ophiolites,Tidding-Mayodia (Arunachal),28.12,96.15,"midpoint of Tidding (27.981N, 96.401E) and Mayodia (28.25N, 95.90E) GPS in Dutt et al. 2021 Table 1"
 Sukinda ultramafic complex,Sukinda,20.95,85.77,"approximate (Sukinda valley); Nayak et al. 2023 give mine names only (Katpal, Kaliapani)"
-"Manipur Ophiolite (LOI)",Manipur (LOI),24.7,94.3,approximate centre of Manipur Ophiolite Complex; Singh et al. 2022 give no sample coordinates
+Manipur Ophiolite (LOI),Manipur (LOI),24.7,94.3,approximate centre of Manipur Ophiolite Complex; Singh et al. 2022 give no sample coordinates
 Suru Valley ophiolite (Ladakh),Suru Valley,34.3,76.05,"approximate (Trespone village, ~30 km S of Kargil, per Bhat et al. 2019)"

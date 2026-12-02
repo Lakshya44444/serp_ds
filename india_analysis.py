@@ -331,92 +331,105 @@ def plot_boundary(ax):
 
 
 def plot_map(d, s):
-    fig = plt.figure(figsize=(14, 7.4))
-    ax = fig.add_axes([0.05, 0.08, 0.36, 0.84])
-    plot_boundary(ax)
-    cmap, norm = plt.cm.viridis, plt.Normalize(0, 100)
-    for _, r in s.iterrows():
-        marker = "s" if r["rock_class"] == "Kimberlite" else "o"
-        edge = ("red" if r["n_predicted"] == r["n"] else
-                "royalblue" if r["n_LOI"] == r["n"] else "black")
-        ax.scatter(r["lon"], r["lat"], s=60 + 12 * r["n"], c=[cmap(norm(r["s_median"]))],
-                   marker=marker, edgecolor=edge, lw=1.4, zorder=3)
-        off = (6, -11) if r["Province"] in (NIDAR_DAS, "Sukinda ultramafic complex") else (6, 4)
-        left = r["Province"] == "Manipur Ophiolite (LOI)"
-        ax.annotate(r["Locality"].split(" (")[0], (r["lon"], r["lat"]),
-                    xytext=(-8, -3) if left else off, ha="right" if left else "left",
-                    textcoords="offset points", fontsize=7)
+    """Fig. 5: (a) locality medians on the map with H2 reports; (b) sample values.
+    Localities are numbered by median (1 = highest) in both panels."""
+    import plot_style as ps
+    ps.apply()
+    srt = s.sort_values("s_median", ascending=False).reset_index(drop=True)
+    num = {p: i + 1 for i, p in enumerate(srt["Province"])}
+    fig = plt.figure(figsize=(ps.WIDE, 3.9))
+    ax = fig.add_axes([0.0, 0.10, 0.47, 0.80])
+    cmap, norm = plt.get_cmap(ps.SERP_CMAP), plt.Normalize(0, 100)
     h2 = pd.read_csv(H2_FILE).dropna(subset=["lat", "lon"])
     meas = h2["status"].str.startswith("measured")
-    ax.scatter(h2.loc[meas, "lon"], h2.loc[meas, "lat"], marker="*", s=140, c="orange",
-               edgecolor="k", lw=0.6, zorder=4)
-    ax.scatter(h2.loc[~meas, "lon"], h2.loc[~meas, "lat"], marker="*", s=140, c="white",
-               edgecolor="darkorange", lw=1.2, zorder=4)
-    cax = fig.add_axes([0.42, 0.30, 0.010, 0.40])
-    fig.colorbar(plt.cm.ScalarMappable(norm=norm, cmap=cmap), cax=cax,
-                 label="Median serpentinization (%)")
-    legend = [("o", "grey", "k", "Ultramafic, measured s"),
-              ("o", "grey", "royalblue", "Ultramafic, LOI-derived s"),
-              ("o", "white", "red", "Ultramafic, predicted from density"),
-              ("s", "grey", "k", "Kimberlite"),
-              ("*", "orange", "k", "H$_2$ measured (granite hot spring)"),
-              ("*", "white", "darkorange", "H$_2$ detected, no value")]
-    if not (s["rock_class"] == "Kimberlite").any():
-        legend = [x for x in legend if x[3] != "Kimberlite"]
-    for m, c, e, lab in legend:
-        ax.scatter([], [], marker=m, c=c, edgecolor=e, lw=1.2, s=50, label=lab)
-    ax.legend(loc="lower left", fontsize=6.5, frameon=True)
-    ax.set_xlim(67, 101); ax.set_ylim(6, 37.5); ax.set_aspect("equal")
-    ax.set_xlabel("Longitude (°E)"); ax.set_ylabel("Latitude (°N)")
-    ax.set_title("(a) Serpentinization source layer and published H$_2$ reports", fontsize=10)
 
-    ax2 = fig.add_axes([0.63, 0.12, 0.29, 0.76])
-    srt = s.sort_values("s_median")
-    kimb = srt.loc[srt["rock_class"] == "Kimberlite", "Province"].tolist()
-    order = kimb + srt.loc[srt["rock_class"] != "Kimberlite", "Province"].tolist()
-    for lo_, hi_, c in [(0, LOW, "#4c72b0"), (LOW, HIGH, "#dd8452"), (HIGH, 100, "#55a868")]:
-        ax2.axvspan(lo_, hi_, color=c, alpha=0.13)
+    def draw(axx, off, size):
+        plot_boundary(axx)
+        for _, r in srt.iterrows():
+            axx.scatter(r["lon"], r["lat"], s=size * (18 + 2.2 * r["n"]), c=[cmap(norm(r["s_median"]))],
+                        edgecolor="k", lw=0.6, zorder=3)
+            dx, dy = off.get(r["Province"], (4, 2))
+            axx.annotate(str(num[r["Province"]]), (r["lon"], r["lat"]), xytext=(dx, dy),
+                         textcoords="offset points", fontsize=7, weight="bold",
+                         ha="right" if dx < 0 else "left", va="center", clip_on=True)
+        axx.scatter(h2.loc[meas, "lon"], h2.loc[meas, "lat"], marker="*", s=55, c="#f4a300",
+                    edgecolor="k", lw=0.5, zorder=4)
+        axx.scatter(h2.loc[~meas, "lon"], h2.loc[~meas, "lat"], marker="*", s=55, c="white",
+                    edgecolor="#d95f02", lw=0.8, zorder=4)
+
+    ne = ["Manipur Ophiolite (LOI)", "Manipur Ophiolite (north)", "Manipur Ophiolite (south)",
+          "Nagaland Ophiolite Complex"]
+    off_main = {p: (0, 0) for p in ne}
+    off_main.update({NIDAR_DAS: (5, -5), "Nidar Ophiolite Complex": (5, 4),
+                     "Sukinda ultramafic complex": (-5, -2), "Tidding-Mayodia ophiolites": (-6, 4),
+                     "Andaman Ophiolite": (6, 0)})
+    draw(ax, off_main, 1.0)
+    for t in ax.texts:                      # NE numbers are shown in the inset only
+        if t.get_text() in {str(num[p]) for p in ne}:
+            t.set_visible(False)
+    ax.scatter([], [], marker="*", s=55, c="#f4a300", edgecolor="k", lw=0.5,
+               label="H$_2$ measured (thermal spring, Chota Nagpur)")
+    ax.scatter([], [], marker="*", s=55, c="white", edgecolor="#d95f02", lw=0.8,
+               label="H$_2$ reported, no value")
+    ax.legend(loc="lower left", fontsize=6.5, frameon=True, framealpha=0.9, borderpad=0.4)
+    ax.set_xlim(67, 99.5); ax.set_ylim(6, 37.5); ax.set_aspect("equal")
+    ax.set_xlabel("Longitude (°E)"); ax.set_ylabel("Latitude (°N)")
+    ax.set_title("(a) Locality median and H$_2$ reports")
+    box = (93.4, 96.0, 23.6, 26.4)
+    ins = ax.inset_axes([0.70, 0.25, 0.29, 0.29])
+    draw(ins, {"Manipur Ophiolite (LOI)": (-6, 0), "Manipur Ophiolite (north)": (6, 0),
+               "Manipur Ophiolite (south)": (6, 0), "Nagaland Ophiolite Complex": (6, 0)}, 0.8)
+    ins.set_xlim(box[0], box[1]); ins.set_ylim(box[2], box[3]); ins.set_aspect("equal")
+    ins.set_xticks([]); ins.set_yticks([])
+    ax.indicate_inset_zoom(ins, edgecolor="k", lw=0.5, alpha=0.6)
+    for sp in ins.spines.values():
+        sp.set_linestyle("--"); sp.set_linewidth(0.6)
+    cax = fig.add_axes([0.475, 0.22, 0.011, 0.52])
+    fig.colorbar(plt.cm.ScalarMappable(norm=norm, cmap=cmap), cax=cax).set_label(
+        "Median serpentinization (%)", fontsize=7)
+    cax.tick_params(labelsize=6.5)
+
+    ax2 = fig.add_axes([0.735, 0.10, 0.26, 0.80])
+    for lo_, hi_, nm, lab in [(-2, LOW, "Partial", "Partial"), (LOW, HIGH, "Transitional", "Trans."),
+                              (HIGH, 102, "Advanced", "Advanced")]:
+        ax2.axvspan(lo_, hi_, color=ps.STAGE_COL[nm], zorder=0)
+        ax2.text((lo_ + hi_) / 2, 1.005, lab, ha="center", va="bottom", fontsize=6.5,
+                 transform=ax2.get_xaxis_transform())
+    order = srt["Province"].tolist()[::-1]
+    mk = {"measured": "o", "LOI-derived": "^", "predicted": "s"}
+    col = {"measured": ps.BASIS_COL["measured"], "LOI-derived": ps.BASIS_COL["LOI"], "predicted": ps.BASIS_COL["predicted"]}
     for i, prov in enumerate(order):
         g = d[d["Province"] == prov]
-        y = i + np.random.default_rng(i).uniform(-0.15, 0.15, len(g))
-        for src, (mk, col) in SOURCE_STYLE.items():
+        y = i + np.random.default_rng(i).uniform(-0.17, 0.17, len(g))
+        for src in ("measured", "LOI-derived", "predicted"):
             m = (g["s_source"] == src).values
             if not m.any():
                 continue
-            filled = src == "measured"
-            ax2.scatter(g["s_final"].values[m], y[m], marker=mk, s=20, zorder=3,
-                        facecolor=col if filled else "none", edgecolor=col)
             if src == "predicted":
                 ax2.errorbar(g["s_final"].values[m], y[m], xerr=g["s_pred_sigma"].values[m],
-                             fmt="none", ecolor="red", alpha=0.35, lw=0.8)
-        ax2.plot(np.median(g["s_final"]), i, "|", c="k", ms=16, mew=2)
-    pr = s.set_index("Province")
-    for i, prov in enumerate(order):
-        txt = ("n < 5" if np.isnan(pr.loc[prov, "P_ge_50"]) else
-               f"{pr.loc[prov, 'P_ge_50']:.2f} / {pr.loc[prov, 'P_ge_70']:.2f}")
-        ax2.text(1.02, i, txt,
-                 transform=ax2.get_yaxis_transform(), va="center", fontsize=7.5)
-    ax2.text(1.02, len(order) - 0.45, "P(≥50%) / P(≥70%)", transform=ax2.get_yaxis_transform(),
-             va="bottom", fontsize=7.5, fontweight="bold")
-    if kimb:
-        ax2.axhline(len(kimb) - 0.5, color="k", lw=0.8, ls="--")
-        ax2.text(1, len(kimb) - 0.58, "kimberlites: outside model domain, not ranked",
-                 ha="left", va="top", fontsize=7, style="italic")
-    mark = {"citation_suspect": " *", "citation_confirmed": "", "verified": " ✓"}
+                             fmt="none", ecolor=col[src], alpha=0.5, lw=0.6, zorder=2)
+            ax2.scatter(g["s_final"].values[m], y[m], marker=mk[src], s=11, lw=0.5, zorder=3,
+                        facecolor=col[src], edgecolor="k")
+        ax2.plot(np.median(g["s_final"]), i, "|", c="k", ms=10, mew=1.6, zorder=4)
+    for src, lab in [("measured", "Measured"), ("LOI-derived", "LOI-derived"), ("predicted", "Density, ±1σ")]:
+        ax2.scatter([], [], marker=mk[src], s=14, facecolor=col[src], edgecolor="k",
+                    lw=0.5, label=lab)
+    ax2.plot([], [], "|", c="k", ms=8, mew=1.6, label="Median")
+    ax2.legend(loc="upper left", fontsize=6.3, frameon=True, framealpha=0.9, borderpad=0.3,
+               handletextpad=0.2)
+    short = {"Andaman Ophiolite": "Andaman", "Manipur Ophiolite (LOI)": "Manipur (LOI)",
+             "Manipur Ophiolite (north)": "Manipur (north)", "Manipur Ophiolite (south)": "Manipur (south)",
+             "Nagaland Ophiolite Complex": "Nagaland", "Nidar Ophiolite Complex": "Nidar",
+             NIDAR_DAS: "Nidar xenoliths", "Simlipal (Mayurbhanj)": "Simlipal",
+             "Sukinda ultramafic complex": "Sukinda", "Suru Valley ophiolite (Ladakh)": "Suru Valley",
+             "Tidding-Mayodia ophiolites": "Tidding–Mayodia"}
     ax2.set_yticks(range(len(order)))
-    ax2.set_yticklabels([f"{p} (n={(d.Province == p).sum()}){mark.get(pr.loc[p, 'weakest_tier'], '')}"
-                         for p in order], fontsize=8)
-    fig.text(0.63, 0.012, "✓ values verified against source table;  * citation suspect "
-             "(see data/source_status.csv)", fontsize=7)
+    ax2.set_yticklabels([f"{num[p]}  {short.get(p, p)} ({(d.Province == p).sum()})" for p in order],
+                        fontsize=7)
     ax2.set_xlim(-2, 102); ax2.set_ylim(-0.6, len(order) - 0.4)
     ax2.set_xlabel("Serpentinization (%)")
-    for x, t in [(LOW / 2, "Partial"), ((LOW + HIGH) / 2, "Transitional"),
-                 ((HIGH + 100) / 2, "Advanced")]:
-        ax2.text(x, 1.01, t, ha="center", va="bottom", fontsize=8,
-                 transform=ax2.get_xaxis_transform())
-    ax2.set_title("(b) ● measured  △ LOI-derived  ○ predicted ±1σ  | median",
-                  fontsize=10, pad=18)
-    fig.savefig(f"{OUT}/Fig_India_map.png", dpi=300)
+    ax2.set_title("(b) Sample values", pad=11)
+    fig.savefig(f"{OUT}/Fig_India_map.png")
     plt.close(fig)
 
 

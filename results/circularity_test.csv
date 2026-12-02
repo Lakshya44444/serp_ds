@@ -1,6 +1,6 @@
 training_set,evaluated_on,n,RMSE,MAE,R2
-with derived,all targets,511,9.188,5.427,0.885
-with derived,density-derived only,154,2.058,1.539,0.961
-with derived,measured only,357,10.909,7.105,0.87
-measured only,all targets,357,10.967,7.325,0.869
-measured only,measured only,357,10.967,7.325,0.869
+with derived,all targets,507,9.149,5.309,0.886
+with derived,density-derived only,234,1.781,1.231,0.993
+with derived,measured only,273,12.358,8.805,0.842
+measured only,all targets,273,12.531,9.242,0.838
+measured only,measured only,273,12.531,9.242,0.838
