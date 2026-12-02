@@ -27,6 +27,7 @@ python india_analysis.py   # India source layer, tests, map -> results_india/
 | `tidding_mayodia_singh2022_loi.csv` | LOI, CaO, Fe2O3T of 13 Tidding/Mayodia peridotites — Singh et al. 2022, doi:10.1002/gj.4332 (verified against Table 1) |
 | `nagaland_ao2022_loi.csv` | LOI, CaO, Fe2O3T of 6 Nagaland peridotites — Ao & Satyanarayanan 2022, doi:10.1002/gj.4314 (verified against Tables 1 and 4); replaces the dataset rows |
 | `simlipal_dwivedi2022_loi.csv` | LOI, CaO, Fe2O3T of lherzolite OP-116-05 — Dwivedi et al. 2022, doi:10.1007/s00531-022-02170-9 (verified against Table 8); replaces the dataset row |
+| `sukinda_nayak2023_loi.csv` | LOI of 6 Sukinda dunites (SiO2 ≤ 45 wt%) — Nayak et al. 2023, doi:10.3390/min13111440 (Table 1 verified); orthopyroxenites and high-SiO2 samples excluded |
 | `tidding_dutt2021_loi.csv` | LOI, CaO, Fe2O3T of 11 Tuting–Tidding peridotites — Dutt et al. 2021, doi:10.1002/gj.4043 (verified against Table 2); replaces the dataset rows |
 | `sample_coordinates.csv` | sample coordinates — Manipur (Khuman & Ibotombi 2022 Table 1), Nidar (Kapawar et al. 2026 Table 1) |
 | `andaman_saha2018_loi.csv` | LOI of 14 serpentinized dunites, Badmash Pahar — Saha et al. 2018, doi:10.1016/j.gsf.2017.12.017 (verified against Table 1) |
@@ -43,6 +44,7 @@ appear to contain the values, or DOI wrong) · `source_not_found` (rows excluded
 |---|---|---|
 | Saha et al. 2018 | Geosci. Front. 9:1755–1775 | verified |
 | Khuman et al. 2022 | Khuman & Ibotombi (2022) Geol. J. 57(12) — all 21 values match Table 1 (point counting) | verified |
+| Nayak et al. 2023 (added) | Minerals 13:1440 — LOI of Sukinda dunites (Table 1) | verified |
 | Singh et al. 2022 (added) | Geol. J. 57(2):514–536 — LOI of 13 peridotites | verified |
 | Dutt et al. 2021 | Dutt, Singh, Srivastava & Oinam (2021) Geol. J. — no serp % in paper; dataset values were LOI/12.5 × 100 → now LOI-derived from Table 2 | verified |
 | Kapawar et al. 2026 | Geol. J. — densities match Table 2; **dataset "Mag_Sus" column held the paper's density-derived S %, not susceptibility → removed** | verified |
@@ -101,6 +103,7 @@ largest: Cutts et al., n = 155, 15.2 %).
 | Nagaland | 6 | LOI-derived | verified | 68 % | 0.83 | 0.45 | 0.69 |
 | Tidding–Mayodia (Dutt 2021 + Singh 2022) | 24 | LOI-derived | verified | 49 % | 0.49 | 0.08 | 0.51 |
 | Nidar xenoliths (Das 2015) | 3 | measured | confirmed | 13 % | n < 5 | | |
+| Sukinda (Odisha) | 6 | LOI-derived | verified | 94 % | 1.00 | 0.98 | 1.00 |
 | Simlipal (Mayurbhanj) | 1 | LOI-derived | verified | 10 % | n < 5 | | |
 
 - Nidar: our density-model median (57 %) is close to the median of Kapawar et al.'s own
@@ -119,6 +122,14 @@ largest: Cutts et al., n = 155, 15.2 %).
   be validated against H2 in India.
 
 ## Considered and not used
+- Old-project Indian rows: Singh et al. 2022 (gj.4629, 30 MOC peridotites), Bhat et al. 2019
+  (Suru Valley, 10) and Pal 2011 (Andaman, 8; with H2O+ and CO2) are real papers with per-sample
+  LOI, but their tables could not be checked → not added until verified. Rows with round
+  "~X %" literature estimates (Khan 2005, Talukdar 2020, Singh 2013, Majumdar 2016, Karmalkar
+  2009) are unsupported by the sources checked → not used.
+- Lissenberg et al. 2024 (IODP Exp. 399, Hole U1601C): ~28–33 depth-paired density /
+  thin-section samples would give an independent out-of-study test (trial RMSE ≈ 16 %), but the
+  values from the old scripts are not yet verified against Tables S9/S10 → not used.
 - GEOROC (V13) Indian extract (lat 6–37° N, lon 68–98° E, MgO ≥ 25 wt %): 627 samples, 486 volcanic.
   Filter ROCK_TYPE ∈ {PLU, MET, PER} and ROCK_NAME ∈ {peridotite, dunite, harzburgite, serpentinite,
   wehrlite, ultramafic rock, metaperidotite, metadunite, cumulate, not given} with LOI → 73 samples,

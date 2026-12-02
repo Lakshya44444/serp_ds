@@ -1,9 +1,9 @@
-low,high,Andaman Ophiolite,Manipur Ophiolite (north),Manipur Ophiolite (south),Nagaland Ophiolite Complex,Nidar Ophiolite Complex,Nidar xenoliths (Das 2015),Simlipal (Mayurbhanj),Tidding-Mayodia ophiolites
-40,60,Transitional,Advanced,Advanced,Advanced,Transitional,Partial,Partial,Transitional
-40,70,Transitional,Advanced,Advanced,Transitional,Transitional,Partial,Partial,Transitional
-40,80,Transitional,Advanced,Advanced,Transitional,Transitional,Partial,Partial,Transitional
-50,60,Transitional,Advanced,Advanced,Advanced,Transitional,Partial,Partial,Partial
-50,70,Transitional,Advanced,Advanced,Transitional,Transitional,Partial,Partial,Partial
-50,80,Transitional,Advanced,Advanced,Transitional,Transitional,Partial,Partial,Partial
-60,70,Partial,Advanced,Advanced,Transitional,Partial,Partial,Partial,Partial
-60,80,Partial,Advanced,Advanced,Transitional,Partial,Partial,Partial,Partial
+low,high,Andaman Ophiolite,Manipur Ophiolite (north),Manipur Ophiolite (south),Nagaland Ophiolite Complex,Nidar Ophiolite Complex,Nidar xenoliths (Das 2015),Simlipal (Mayurbhanj),Sukinda ultramafic complex,Tidding-Mayodia ophiolites
+40,60,Transitional,Advanced,Advanced,Advanced,Transitional,Partial,Partial,Advanced,Transitional
+40,70,Transitional,Advanced,Advanced,Transitional,Transitional,Partial,Partial,Advanced,Transitional
+40,80,Transitional,Advanced,Advanced,Transitional,Transitional,Partial,Partial,Advanced,Transitional
+50,60,Transitional,Advanced,Advanced,Advanced,Transitional,Partial,Partial,Advanced,Partial
+50,70,Transitional,Advanced,Advanced,Transitional,Transitional,Partial,Partial,Advanced,Partial
+50,80,Transitional,Advanced,Advanced,Transitional,Transitional,Partial,Partial,Advanced,Partial
+60,70,Partial,Advanced,Advanced,Transitional,Partial,Partial,Partial,Advanced,Partial
+60,80,Partial,Advanced,Advanced,Transitional,Partial,Partial,Partial,Advanced,Partial

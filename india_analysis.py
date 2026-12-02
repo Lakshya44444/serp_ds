@@ -61,6 +61,7 @@ TIDDING_LOI_FILE = "data/tidding_mayodia_singh2022_loi.csv"
 DUTT_LOI_FILE = "data/tidding_dutt2021_loi.csv"
 AO_LOI_FILE = "data/nagaland_ao2022_loi.csv"
 DWIVEDI_LOI_FILE = "data/simlipal_dwivedi2022_loi.csv"
+SUKINDA_LOI_FILE = "data/sukinda_nayak2023_loi.csv"
 EXCLUDED_TIERS = ["source_not_found", "excluded_invalid"]
 REPLACED_BY_LOI = ["Dutt et al. 2021", "Ao et al., 2021", "Dwivedi et al. 2022"]   # dataset rows re-derived from the paper's LOI table
 WRONG_K = ["Kapawar et al. 2026"]        # dataset Mag_Sus column holds S %, not susceptibility
@@ -139,6 +140,9 @@ LOI_SETS = [   # file, Province, District, State, Rock_Type, Reference, citation
     (DWIVEDI_LOI_FILE, "Simlipal (Mayurbhanj)", "Mayurbhanj", "Odisha",
      "Olivine-cumulate lherzolite", "Dwivedi et al. 2022",
      "Dwivedi, Jafri, Srinivasa Sarma, Tripathi, Parthasarathy & Pandey (2022) Int. J. Earth Sci."),
+    (SUKINDA_LOI_FILE, "Sukinda ultramafic complex", "Jajpur", "Odisha",
+     "Dunite (chromite-bearing)", "Nayak et al. 2023",
+     "Nayak, Das & Misra (2023) Minerals 13(11):1440"),
     (DUTT_LOI_FILE, "Tidding-Mayodia ophiolites", "Anjaw / Dibang Valley",
      "Arunachal Pradesh", "Serpentinized harzburgite / dunite", "Dutt et al. 2021",
      "Dutt, Singh, Srivastava & Oinam (2021) Geol. J."),
@@ -310,7 +314,7 @@ def plot_map(d, s):
                 "royalblue" if r["n_LOI"] == r["n"] else "black")
         ax.scatter(r["lon"], r["lat"], s=60 + 12 * r["n"], c=[cmap(norm(r["s_median"]))],
                    marker=marker, edgecolor=edge, lw=1.4, zorder=3)
-        off = (6, -11) if r["Province"] in (NIDAR_DAS,) else (6, 4)
+        off = (6, -11) if r["Province"] in (NIDAR_DAS, "Sukinda ultramafic complex") else (6, 4)
         ax.annotate(r["Locality"].split(" (")[0], (r["lon"], r["lat"]), xytext=off,
                     textcoords="offset points", fontsize=7)
     h2 = pd.read_csv(H2_FILE).dropna(subset=["lat", "lon"])
