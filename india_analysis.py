@@ -35,7 +35,7 @@ Logic (one step = one reason):
   5. Monte Carlo per locality (USGS-style probabilistic reporting):
        - bootstrap over samples  -> natural variability within the locality
        - ONE shared error draw per locality and method -> systematic method error
-         (predicted: model sigma; LOI-derived: 10 %; measured: 5 %; last two assumed)
+         (predicted: model sigma; LOI-derived: U1601C RMSE of the LOI conversion (12.8 %); measured: 5 %, assumed)
      Outputs: P10/P50/P90 of the median, P(median >= 50/70 %), and the expected
      fraction of samples >= 50/70 % (robust for bimodal localities). Not computed for n < 5.
   6. Locality summary, published H2 occurrences overlay, map.
@@ -411,7 +411,7 @@ def plot_map(d, s):
             ax2.scatter(g["s_final"].values[m], y[m], marker=mk[src], s=11, lw=0.5, zorder=3,
                         facecolor=col[src], edgecolor="k")
         ax2.plot(np.median(g["s_final"]), i, "|", c="k", ms=10, mew=1.6, zorder=4)
-    for src, lab in [("measured", "Measured"), ("LOI-derived", "LOI-derived"), ("predicted", "Density, ±1σ")]:
+    for src, lab in [("measured", "Modal"), ("LOI-derived", "LOI-based"), ("predicted", "Density, ±1σ")]:
         ax2.scatter([], [], marker=mk[src], s=14, facecolor=col[src], edgecolor="k",
                     lw=0.5, label=lab)
     ax2.plot([], [], "|", c="k", ms=8, mew=1.6, label="Median")

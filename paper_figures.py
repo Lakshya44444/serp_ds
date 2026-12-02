@@ -94,7 +94,7 @@ def fig_workflow():
     box(5.4, 8.45, 4.4, 0.95, "Indian data set\n151 rows", grey)
     box(5.4, 6.75, 4.4, 1.25, "Source verification\n30 rows excluded (4 sources)\n"
         "23 rows recomputed from primary LOI tables", red)
-    box(5.4, 5.05, 4.4, 1.25, f"71 non-ultramafic rows removed\n{c['n_m'] + c['n_p']} retained: "
+    box(5.4, 5.05, 4.4, 1.25, f"71 rows outside the ultramafic domain removed\n{c['n_m'] + c['n_p']} retained: "
         f"{c['n_m']} modal, {c['n_p']} density only", red)
     box(5.4, 3.35, 4.4, 1.25, "+ LOI from 8 verified primary tables\n(s = 100 · LOI / 12.8)\n"
         f"→ {c['n_india']} samples, {c['n_loc']} localities", green)
