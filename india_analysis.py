@@ -261,7 +261,7 @@ def monte_carlo(d, s):
     sig = np.select([d["s_source"] == "measured", d["s_source"] == "LOI-derived"],
                     [SIGMA_MEASURED, SIGMA_LOI], default=np.nan)
     sig = np.where(np.isnan(sig), d["s_pred_sigma"], sig)
-    rows = []
+    rows, med_all = [], {}
     for prov in s["Province"]:
         m = (d["Province"] == prov).values
         val, sg = d.loc[m, "s_final"].to_numpy(), sig[m]
@@ -273,6 +273,7 @@ def monte_carlo(d, s):
         f50, f70 = (draws >= LOW).mean(axis=1), (draws >= HIGH).mean(axis=1)
         if len(val) < MIN_N_MC:      # too few samples: bootstrap cannot represent spread
             med = np.full(N_MC, np.nan)
+        med_all[prov] = med
         rows.append({"Province": prov, "median_P10": np.percentile(med, 10),
                      "median_P50": np.percentile(med, 50), "median_P90": np.percentile(med, 90),
                      "P_ge_50": np.nan if np.isnan(med).all() else (med >= LOW).mean(),
@@ -280,6 +281,7 @@ def monte_carlo(d, s):
                      "frac_ge_50": np.nan if np.isnan(med).all() else f50.mean(),
                      "frac_ge_70": np.nan if np.isnan(med).all() else f70.mean()})
     mc = pd.DataFrame(rows)
+    np.savez(f"{OUT}/mc_medians.npz", **med_all)
     s = s.merge(mc, on="Province")
     s.round(3).to_csv(f"{OUT}/india_locality_summary.csv", index=False)
     print(mc.round(2).to_string(index=False))
