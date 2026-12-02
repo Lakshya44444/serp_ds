@@ -1,0 +1,95 @@
+depth_mbsf,section,lith,bulk_density_gcc,grain_density_gcc,porosity_pct,sample_type
+23.545,2R-1,Harzburgite,2.47,2.593,7.8,CUBE
+28.35,3R-1,Harzburgite,2.456,2.602,9.3,CUBE
+29.56,3R-2,Harzburgite,2.464,2.586,7.8,CUBE
+34.17,4R-2,Orthopyroxene-bearing dunite,2.519,2.609,5.7,CUBE
+35.225,4R-2,Orthopyroxene-bearing dunite,2.543,2.662,7.3,CUBE
+42.51,6R-1,Harzburgite,2.483,2.629,9.1,CUBE
+43.99,6R-2,Harzburgite,2.398,2.521,8.2,CUBE
+107.065,19R-2,Orthopyroxene-bearing dunite,2.561,2.692,7.9,MBIO
+113.665,20R-3,Orthopyroxene-bearing dunite,2.67,2.965,15.2,MBIO
+202.485,38R-4,Harzburgite,2.528,2.64,7.0,MBIO
+203.99,39R-2,Harzburgite,2.507,2.663,9.5,MBIO
+213.33,41R-1,Orthopyroxene-bearing dunite,2.516,2.739,13.0,MBIO
+219.68,42R-3,Harzburgite,2.446,2.657,12.9,MBIO
+224.24,43R-2,Harzburgite,2.399,2.625,14.1,MBIO
+230.25,44R-3,Harzburgite,2.356,2.699,20.4,MBIO
+233.29,45R-2,Harzburgite,2.446,2.662,13.1,MBIO
+237.77,46R-1,Harzburgite,2.405,2.688,17.0,MBIO
+246.405,47R-4,Harzburgite,2.459,2.672,12.9,MBIO
+258.15,50R-2,Harzburgite,2.544,2.663,7.3,MBIO
+260.245,50R-4,Harzburgite,2.462,2.7,14.2,MBIO
+273.815,53R-4,Harzburgite,2.597,2.694,5.8,MBIO
+278.48,54R-3,Harzburgite,2.343,2.666,19.7,MBIO
+282.85,55R-3,Harzburgite,2.453,2.626,10.8,MBIO
+285.77,56R-1,Harzburgite,2.581,2.655,4.6,MBIO
+294.625,57R-5,Harzburgite,2.552,2.691,8.3,MBIO
+300.275,59R-1,Harzburgite,2.403,2.636,14.5,MBIO
+304.99,60R-1,Harzburgite,2.608,2.707,5.9,MBIO
+328.805,65R-1,Harzburgite,2.543,2.644,6.2,MBIO
+350.08,69R-2,Harzburgite,2.574,2.689,6.9,MBIO
+356.68,70R-3,Harzburgite,2.57,2.671,6.1,MBIO
+373.96,74R-2,Harzburgite,2.568,2.648,4.9,MBIO
+379.325,75R-2,Harzburgite,2.563,2.651,5.4,MBIO
+389.085,77R-2,Harzburgite,2.582,2.688,6.3,MBIO
+393.9,78R-2,Dunite,2.553,2.632,5.0,MBIO
+400.69,79R-3,Dunite,2.522,2.636,7.1,MBIO
+402.905,80R-2,Harzburgite,2.493,2.672,10.9,MBIO
+407.075,81R-1,Harzburgite,2.606,2.68,4.4,MBIO
+413.645,82R-2,Harzburgite,2.611,2.687,4.5,MBIO
+421.53,84R-1,Harzburgite,2.587,2.661,4.5,MBIO
+440.71,88R-1,Harzburgite,2.663,2.705,2.5,MBIO
+453.3,90R-4,Harzburgite,2.601,2.714,6.7,MBIO
+456.435,91R-2,Harzburgite,2.602,2.662,3.7,MBIO
+463.06,92R-3,Harzburgite,2.603,2.663,3.7,MBIO
+475.48,95R-2,Dunite,2.425,2.57,9.4,MBIO
+484.725,97R-1,Harzburgite,2.495,2.629,8.4,MBIO
+514.6,103R-2,Harzburgite,2.579,2.663,5.2,MBIO
+532.635,107R-1,Harzburgite,2.616,2.677,3.7,MBIO
+550.45,110R-4,Harzburgite,2.56,2.667,6.5,MBIO
+559.925,112R-3,Harzburgite,2.539,2.611,4.5,MBIO
+562.46,113R-1,Harzburgite,2.553,2.657,6.3,MBIO
+571.4,114R-4,Harzburgite,2.559,2.651,5.7,MBIO
+574.135,115R-3,Harzburgite,2.507,2.651,8.9,MBIO
+574.135,115R-3,Harzburgite,2.638,2.715,4.6,MBIO
+580.18,116R-4,Harzburgite,2.511,2.639,7.9,MBIO
+589.525,118R-3,Harzburgite,2.565,2.645,4.9,MBIO
+600.95,121R-1,Harzburgite,2.567,2.664,5.9,MBIO
+615.85,124R-1,Harzburgite,2.616,2.659,2.6,MBIO
+631.73,127R-3,Harzburgite,2.567,2.648,5.0,MBIO
+635.53,128R-2,Harzburgite,2.547,2.628,5.1,MBIO
+666.42,134R-3,Harzburgite,2.553,2.666,6.9,MBIO
+671.665,135R-3,Harzburgite,2.51,2.606,6.0,MBIO
+671.81,135R-3,Dunite,2.45,2.573,8.0,CUBE
+681.83,137R-4,Harzburgite,2.513,2.635,7.5,CUBE
+689.66,139R-2,Harzburgite,2.584,2.741,9.1,MBIO
+697.67,141R-1,Harzburgite,2.564,2.64,4.7,CUBE
+712.15,144R-1,Orthopyroxene-bearing dunite,2.57,2.647,4.8,CUBE
+717.14,145R-1,Harzburgite,2.58,2.635,3.4,CUBE
+727.9,147R-2,Dunite,2.57,2.636,4.1,CUBE
+728.02,147R-2,Harzburgite,2.638,2.699,3.7,MBIO
+731.48,148R-1,Harzburgite,2.552,2.637,5.3,MBIO
+734.91,148R-3,Harzburgite,2.723,2.753,1.7,CUBE
+743.31,150R-2,Harzburgite,2.535,2.647,6.9,CUBE
+751.86,152R-1,Dunite,2.563,2.632,4.3,MBIO
+761.665,154R-2,Harzburgite,2.523,2.631,6.7,CUBE
+762.995,154R-3,Harzburgite,2.489,2.634,9.0,MBIO
+774.99,157R-1,Harzburgite,2.495,2.666,10.4,MBIO
+776.53,157R-2,Harzburgite,2.547,2.661,7.0,MBIO
+776.89,157R-2,Harzburgite,2.505,2.637,8.2,CUBE
+790.62,160R-1,Dunite,2.586,2.651,4.0,MBIO
+796.27,161R-2,Dunite,2.552,2.614,3.9,CUBE
+811.59,164R-3,Orthopyroxene-bearing dunite,2.596,2.66,3.9,MBIO
+815.27,165R-2,Orthopyroxene-bearing dunite,2.666,2.696,1.8,MBIO
+829.77,168R-2,Orthopyroxene-bearing dunite,2.556,2.652,5.9,MBIO
+833.66,169R-1,Harzburgite,2.597,2.641,2.8,MBIO
+835.4,169R-3,Harzburgite,2.569,2.642,4.5,CUBE
+835.73,169R-3,Harzburgite,2.552,2.637,5.3,MBIO
+844.445,171R-2,Orthopyroxene-bearing dunite,2.527,2.641,7.1,MBIO
+855.05,173R-3,Orthopyroxene-bearing dunite,2.642,2.676,2.1,MBIO
+865.665,175R-3,Harzburgite,2.674,2.708,2.1,MBIO
+868.11,176R-2,Harzburgite,2.802,2.854,2.8,CUBE
+892.21,181R-1,Harzburgite,2.499,2.641,8.8,MBIO
+912.33,185R-2,Harzburgite,2.588,2.654,4.1,MBIO
+921.11,187R-1,Harzburgite,2.656,2.703,2.8,MBIO
+922.17,187R-2,Harzburgite,2.68,2.724,2.6,CUBE

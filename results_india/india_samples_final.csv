@@ -1,10 +1,10 @@
 Sample_ID,Province,District,State,Rock_Type,rock_class,rho,K_SI,LOI_wt_pct,s_measured,s_loi,s_pred,s_pred_sigma,s_final,s_source,stage,Reference
-ND- 1.4,Nidar Ophiolite Complex,Nyoma,Ladakh UT,Ultramafics,Ultramafic,2.87,,,,,53.4768,10.9794,53.4768,predicted,Transitional,Kapawar et al. 2026
-ND- 2.1,Nidar Ophiolite Complex,Nyoma,Ladakh UT,Ultramafics,Ultramafic,2.61,,,,,87.2406,10.9857,87.2406,predicted,Advanced,Kapawar et al. 2026
-ND- 3.4,Nidar Ophiolite Complex,Nyoma,Ladakh UT,Ultramafics,Ultramafic,2.98,,,,,39.1922,10.9826,39.1922,predicted,Partial,Kapawar et al. 2026
-ND- 4.3,Nidar Ophiolite Complex,Nyoma,Ladakh UT,Ultramafics,Ultramafic,2.96,,,,,41.7894,10.9818,41.7894,predicted,Partial,Kapawar et al. 2026
-ND- 4.5,Nidar Ophiolite Complex,Nyoma,Ladakh UT,Ultramafics,Ultramafic,2.77,,,,,66.4629,10.9795,66.4629,predicted,Transitional,Kapawar et al. 2026
-ND- 6.5,Nidar Ophiolite Complex,Nyoma,Ladakh UT,Ultramafics,Ultramafic,2.81,,,,,61.2685,10.9791,61.2685,predicted,Transitional,Kapawar et al. 2026
+ND- 1.4,Nidar Ophiolite Complex,Nyoma,Ladakh UT,Ultramafics,Ultramafic,2.87,,,,,53.4768,16.458,53.4768,predicted,Transitional,Kapawar et al. 2026
+ND- 2.1,Nidar Ophiolite Complex,Nyoma,Ladakh UT,Ultramafics,Ultramafic,2.61,,,,,87.2406,16.4622,87.2406,predicted,Advanced,Kapawar et al. 2026
+ND- 3.4,Nidar Ophiolite Complex,Nyoma,Ladakh UT,Ultramafics,Ultramafic,2.98,,,,,39.1922,16.4602,39.1922,predicted,Partial,Kapawar et al. 2026
+ND- 4.3,Nidar Ophiolite Complex,Nyoma,Ladakh UT,Ultramafics,Ultramafic,2.96,,,,,41.7894,16.4596,41.7894,predicted,Partial,Kapawar et al. 2026
+ND- 4.5,Nidar Ophiolite Complex,Nyoma,Ladakh UT,Ultramafics,Ultramafic,2.77,,,,,66.4629,16.4581,66.4629,predicted,Transitional,Kapawar et al. 2026
+ND- 6.5,Nidar Ophiolite Complex,Nyoma,Ladakh UT,Ultramafics,Ultramafic,2.81,,,,,61.2685,16.4578,61.2685,predicted,Transitional,Kapawar et al. 2026
 S-1,Manipur Ophiolite (south),Chandel/Ukhrul,Manipur,Peridotites,Ultramafic,,,,90.0,,,,90.0,measured,Advanced,Khuman et al. 2022
 S-2(2),Manipur Ophiolite (south),Chandel/Ukhrul,Manipur,Peridotites,Ultramafic,,,,89.0,,,,89.0,measured,Advanced,Khuman et al. 2022
 S-4(1),Manipur Ophiolite (south),Chandel/Ukhrul,Manipur,Peridotites,Ultramafic,,,,88.0,,,,88.0,measured,Advanced,Khuman et al. 2022

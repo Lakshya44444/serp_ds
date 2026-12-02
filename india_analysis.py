@@ -81,7 +81,21 @@ H2O_SERPENTINE = 12.8   # wt% H2O: mid-range of ideal antigorite (12.3) and liza
 LOW, HIGH = 50, 70      # stage thresholds (literature-anchored; tested +-10 %)
 STAGE_NAMES = ["Partial", "Transitional", "Advanced"]
 SIGMA_MEASURED = 5.0    # assumed 1-sigma of petrographic / modal estimates (%)
-SIGMA_LOI = 10.0        # assumed 1-sigma of LOI -> s conversion (brucite, carbonate, H2O_srp)
+# LOI -> s error: RMSE of the chosen constant against same-piece thin sections in IODP Hole
+# U1601C (validation_u1601c.py); falls back to 10 % if that script has not been run.
+try:
+    _loi = pd.read_csv("results/u1601c_loi_summary.csv")
+    SIGMA_LOI = float(_loi.loc[(_loi["case"] == "fixed") &
+                               (_loi["H2O_constant_wt%"] == H2O_SERPENTINE), "RMSE"].iloc[0])
+except (FileNotFoundError, IndexError):
+    SIGMA_LOI = 10.0
+# density-prediction error: the larger of the training LOSO RMSE and the out-of-study RMSE
+# on U1601C (bulk density, pairs <= 1 m)
+try:
+    _den = pd.read_csv("results/u1601c_density_summary.csv")
+    EXTERNAL_RMSE = float(_den.loc[_den["max_pair_distance_m"] == 1.0, "RMSE_bulk"].iloc[0])
+except (FileNotFoundError, IndexError):
+    EXTERNAL_RMSE = 0.0
 N_MC = 5000
 MIN_N_MC = 5            # no probabilities for localities with fewer samples
 SOURCE_STYLE = {"measured": ("o", "k"), "LOI-derived": ("^", "royalblue"),
@@ -183,7 +197,8 @@ def predict_density(d):
     preds = np.array([m.predict(d.loc[ok, ["rho"]].to_numpy(float)) for m in b["ensemble"]])
     d["s_pred"], d["s_pred_sigma"] = np.nan, np.nan
     d.loc[ok, "s_pred"] = preds.mean(0)
-    d.loc[ok, "s_pred_sigma"] = np.sqrt(preds.std(0) ** 2 + b["loso_rmse"] ** 2)
+    model_err = max(b["loso_rmse"], EXTERNAL_RMSE)
+    d.loc[ok, "s_pred_sigma"] = np.sqrt(preds.std(0) ** 2 + model_err ** 2)
     return d
 
 
@@ -267,7 +282,7 @@ def loi_constant_sensitivity(d):
     Satyanarayanan (2022), attributed there to Parkinson & Pearce (1998)."""
     rows = []
     for prov, g in d[d["s_source"] == "LOI-derived"].groupby("Province"):
-        for const in (12.3, 12.8, 13.0, 18.0):
+        for const in (12.3, 12.8, 13.0, 14.45, 18.0):
             s = np.clip(g["LOI_wt_pct"] / const * 100, 0, 100)
             rows.append({"Province": prov, "H2O_constant_wt%": const, "n": len(g),
                          "median_s": s.median(), "frac_ge_50": (s >= LOW).mean(),

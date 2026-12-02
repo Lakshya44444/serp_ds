@@ -15,6 +15,7 @@ prospectivity map.
 pip install -r requirements.txt
 bash get_global_data.sh    # downloads the Mathur & Mukerji (2025) compilation into data/
 python train.py            # global benchmark, circularity test -> results/
+python validation_u1601c.py  # independent checks on IODP Hole U1601C -> results/
 python india_analysis.py   # India source layer, tests, map -> results_india/
 ```
 
@@ -23,6 +24,7 @@ python india_analysis.py   # India source layer, tests, map -> results_india/
 |---|---|
 | `Final_Table_RP_Props_Github.xlsx` | global training data, Mathur & Mukerji (2025) TLE 44(6) 479–487 (downloaded, not tracked) |
 | `India_Extended_Dataset_final.xlsx` | Indian compilation as built (unchanged; corrections are applied in code) |
+| `u1601c/` | IODP Exp. 399 Hole U1601C — Lissenberg et al. 2024 Tables S3 (LOI), S9 (density), S10 (thin-section serpentinization); independent test set |
 | `source_status.csv` | per source: corrected citation, corrected DOI, verification tier, notes |
 | `tidding_mayodia_singh2022_loi.csv` | LOI, CaO, Fe2O3T of 13 Tidding/Mayodia peridotites — Singh et al. 2022, doi:10.1002/gj.4332 (verified against Table 1) |
 | `nagaland_ao2022_loi.csv` | LOI, CaO, Fe2O3T of 6 Nagaland peridotites — Ao & Satyanarayanan 2022, doi:10.1002/gj.4314 (verified against Tables 1 and 4); replaces the dataset rows |
@@ -60,7 +62,10 @@ appear to contain the values, or DOI wrong) · `source_not_found` (rows excluded
    density (Miller & Christensen 1997) are removed as targets; s > 100 % removed → 400 samples.
 2. **Benchmark** (`train.py`): Linear, Poly2, Random Forest, Gradient Boosting, Gaussian Process;
    LOSO vs random 5-fold; paper's Table 3 equation as baseline; circularity test; per-study errors.
-3. **India** (`india_analysis.py`):
+3. **Independent checks** (`validation_u1601c.py`) on IODP Hole U1601C (Atlantis Massif;
+   Lissenberg et al. 2024; not in the training data): (a) LOI vs thin-section serpentinization on
+   the same pieces → empirical LOI constant; (b) density model vs thin sections paired within a core.
+4. **India** (`india_analysis.py`):
    - source control (above); keep ultramafic rocks (all kimberlite rows were excluded by source
      control; kimberlites are in any case outside the model domain); drop crustal
      receiver-function Vp/Vs, eclogite xenoliths,
@@ -74,7 +79,8 @@ appear to contain the values, or DOI wrong) · `source_not_found` (rows excluded
      Vp/Vs–AI split; 70 % = Maffione et al. (2014) magnetite onset at 60–70 %. Stages describe
      relative residual potential, not H2 quantity; thresholds tested ±10 %;
    - Monte Carlo (5000 draws): bootstrap over samples + one shared error draw per locality and
-     method (predicted = model σ, LOI-derived = 10 %, measured = 5 % — last two assumed) →
+     method (predicted = max(LOSO RMSE, U1601C RMSE) = 16.4 %; LOI-derived = U1601C RMSE of the
+     chosen constant = 12.8 %; measured = 5 %, assumed) →
      P10/P50/P90 of the median, P(median ≥ 50/70 %), fraction of samples ≥ 50/70 %; n ≥ 5 only.
 
 ## Results
@@ -88,6 +94,15 @@ appear to contain the values, or DOI wrong) · `source_not_found` (rows excluded
 ML models do not beat a linear density model; magnetic susceptibility and a porosity /
 grain-density correction add no LOSO skill.
 
+**Independent checks on IODP Hole U1601C** (`results/u1601c_*.csv`, `fig_u1601c_validation.png`)
+- *LOI constant, measured:* 23 same-piece LOI / thin-section pairs (r = 0.78). Best-fit H2O
+  constant 14.45 wt% (leave-one-out RMSE 9.5 %, bias +0.4). Fixed 12.8 wt%: RMSE 12.8 %, bias
+  +8.6 (overestimates; LOI includes brucite water); 18 wt%: RMSE 19.5 %, bias −16.9.
+- *Density model, out of study:* RMSE 16.4 % (bias +6.3) on 26 thin sections paired within 1 m —
+  no better than a constant-mean baseline (13.9 %) in this narrow, 85–100 %-serpentinized,
+  porous (2–15 %) hole; porosity lowers bulk density and inflates predictions. The training LOSO
+  error (11 %) therefore understates out-of-study error; the Monte Carlo uses 16.4 %.
+
 **Circularity test** (`results/circularity_test.csv`): trained with the density-derived targets,
 the linear model scores RMSE 9.2 % / R² 0.885 overall — but 2.1 % on the derived targets vs
 10.9 % on measured ones. Per-study LOSO RMSE 1.7–15.5 % (`results/loso_per_study.csv`;
@@ -97,13 +112,13 @@ largest: Cutts et al., n = 155, 15.2 %).
 | locality | n | source | tier | median | P(≥50 %) | P(≥70 %) | frac ≥ 50 % |
 |---|---|---|---|---|---|---|---|
 | Manipur south (24.3° N) | 14 | measured | verified | 89 % | 1.00 | 1.00 | 1.00 |
-| Manipur north (25.1° N) | 7 | measured | verified | 85 % | 1.00 | 0.83 | 0.99 |
-| Andaman (Badmash Pahar) | 14 | LOI-derived | verified | 55 % | 0.70 | 0.08 | 0.64 |
-| Nidar | 6 | predicted | verified (density) | 57 % | 0.68 | 0.17 | 0.63 |
-| Nagaland | 6 | LOI-derived | verified | 68 % | 0.83 | 0.45 | 0.69 |
-| Tidding–Mayodia (Dutt 2021 + Singh 2022) | 24 | LOI-derived | verified | 49 % | 0.49 | 0.08 | 0.51 |
+| Manipur north (25.1° N) | 7 | measured | verified | 85 % | 1.00 | 0.82 | 0.99 |
+| Andaman (Badmash Pahar) | 14 | LOI-derived | verified | 55 % | 0.66 | 0.13 | 0.63 |
+| Nidar | 6 | predicted | verified (density) | 57 % | 0.65 | 0.25 | 0.63 |
+| Nagaland | 6 | LOI-derived | verified | 68 % | 0.80 | 0.45 | 0.69 |
+| Tidding–Mayodia (Dutt 2021 + Singh 2022) | 24 | LOI-derived | verified | 49 % | 0.49 | 0.11 | 0.52 |
 | Nidar xenoliths (Das 2015) | 3 | measured | confirmed | 13 % | n < 5 | | |
-| Sukinda (Odisha) | 6 | LOI-derived | verified | 94 % | 1.00 | 0.98 | 1.00 |
+| Sukinda (Odisha) | 6 | LOI-derived | verified | 94 % | 1.00 | 0.95 | 1.00 |
 | Simlipal (Mayurbhanj) | 1 | LOI-derived | verified | 10 % | n < 5 | | |
 
 - Nidar: our density-model median (57 %) is close to the median of Kapawar et al.'s own
@@ -127,9 +142,6 @@ largest: Cutts et al., n = 155, 15.2 %).
   LOI, but their tables could not be checked → not added until verified. Rows with round
   "~X %" literature estimates (Khan 2005, Talukdar 2020, Singh 2013, Majumdar 2016, Karmalkar
   2009) are unsupported by the sources checked → not used.
-- Lissenberg et al. 2024 (IODP Exp. 399, Hole U1601C): ~28–33 depth-paired density /
-  thin-section samples would give an independent out-of-study test (trial RMSE ≈ 16 %), but the
-  values from the old scripts are not yet verified against Tables S9/S10 → not used.
 - GEOROC (V13) Indian extract (lat 6–37° N, lon 68–98° E, MgO ≥ 25 wt %): 627 samples, 486 volcanic.
   Filter ROCK_TYPE ∈ {PLU, MET, PER} and ROCK_NAME ∈ {peridotite, dunite, harzburgite, serpentinite,
   wehrlite, ultramafic rock, metaperidotite, metadunite, cumulate, not given} with LOI → 73 samples,
@@ -142,6 +154,7 @@ largest: Cutts et al., n = 155, 15.2 %).
    the only remaining unverified source.
 2. Replace approximate locality coordinates (Andaman, Nagaland, Tidding–Mayodia, Simlipal) with
    sample coordinates where the sources give them.
-3. Decide the LOI H2O constant (12.8 vs 18 wt%) with a cited justification; report both.
+3. Decide the LOI H2O constant: stoichiometric 12.8 wt% (upper-bound s) vs the U1601C-calibrated
+   14.45 wt% (unbiased in a brucite-bearing oceanic peridotite); report both.
 4. Cite Mahata & Ghosh (2026, Research Square, doi 10.21203/rs.3.rs-11435088/v1) as complementary
    work on pathways and traps.
