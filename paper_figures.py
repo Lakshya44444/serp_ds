@@ -247,11 +247,49 @@ def fig_sensitivity():
     fig.tight_layout(w_pad=1.5); fig.savefig(f"{OUT}/Fig7_sensitivity.png"); plt.close(fig)
 
 
+def fig_probability_map():
+    """Fig 8: locality-level probability that the median serpentinization reaches 50 % and 70 %."""
+    from india_analysis import plot_boundary
+    s = pd.read_csv(f"{RI}/india_locality_summary.csv")
+    cmap, norm = plt.get_cmap("magma_r"), plt.Normalize(0, 1)
+    fig, axs = plt.subplots(1, 2, figsize=(ps.WIDE, 3.9))
+    for ax, col, title in [(axs[0], "P_ge_50", "(a) P(median ≥ 50 %)"), (axs[1], "P_ge_70", "(b) P(median ≥ 70 %)")]:
+        plot_boundary(ax)
+        ok = s[col].notna()
+        ax.scatter(s.loc[ok, "lon"], s.loc[ok, "lat"], c=s.loc[ok, col], cmap=cmap, norm=norm,
+                   s=30 + 2.5 * s.loc[ok, "n"], edgecolor="k", lw=0.6, zorder=3)
+        ax.scatter(s.loc[~ok, "lon"], s.loc[~ok, "lat"], facecolor="white", edgecolor="grey",
+                   s=30, lw=0.8, zorder=3, label="n < 5, not computed")
+        nid = s["Province"] == "Nidar Ophiolite Complex"
+        ax.scatter(s.loc[nid, "lon"], s.loc[nid, "lat"], marker="x", c="red", s=40, lw=1.2, zorder=4,
+                   label="Nidar: density vs petrography conflict")
+        for _, r in s[ok].iterrows():
+            if r["Province"] in ("Manipur Ophiolite (north)", "Manipur Ophiolite (south)",
+                                 "Manipur Ophiolite (LOI)", "Nagaland Ophiolite Complex"):
+                continue
+            ax.annotate(f"{r[col]:.2f}", (r["lon"], r["lat"]), xytext=(6, -3), textcoords="offset points",
+                        fontsize=6.5)
+        ne = s[s["Province"].str.startswith(("Manipur", "Nagaland"))]
+        txt = "\n".join(f"{SHORT[p]}: {v:.2f}" for p, v in zip(ne["Province"], ne[col]))
+        ax.text(0.02, 0.02, "NE India\n" + txt, transform=ax.transAxes, ha="left", va="bottom",
+                fontsize=6.3, bbox=dict(fc="white", ec="grey", lw=0.5))
+        ax.set_xlim(67, 99.5); ax.set_ylim(6, 37.5); ax.set_aspect("equal")
+        ax.set_xlabel("Longitude (°E)"); ax.set_title(title)
+    axs[0].set_ylabel("Latitude (°N)")
+    h, l = axs[0].get_legend_handles_labels()
+    fig.legend(h, l, loc="lower left", bbox_to_anchor=(0.0, 0.0), fontsize=6.5, frameon=False)
+    cax = fig.add_axes([0.52, 0.05, 0.44, 0.025])
+    fig.colorbar(plt.cm.ScalarMappable(norm=norm, cmap=cmap), cax=cax, orientation="horizontal").set_label(
+        "Monte Carlo probability (5000 iterations)", fontsize=7)
+    fig.subplots_adjust(bottom=0.2, wspace=0.12)
+    fig.savefig(f"{OUT}/Fig8_probability_map.png"); plt.close(fig)
+
+
 if __name__ == "__main__":
     os.makedirs(OUT, exist_ok=True)
     ps.apply()
     fig_workflow(); fig_circularity_and_studies(); fig_pred_vs_true(); fig_u1601c()
     shutil.copy(f"{RI}/Fig_India_map.png", f"{OUT}/Fig5_india_map.png")
-    fig_monte_carlo(); fig_sensitivity()
+    fig_monte_carlo(); fig_sensitivity(); fig_probability_map()
     for f in sorted(os.listdir(OUT)):
         print(f)
