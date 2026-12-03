@@ -26,6 +26,17 @@ Su-35(A),Manipur Ophiolite (north),Chandel/Ukhrul,Manipur,Peridotites,Ultramafic
 S-11(kw),Manipur Ophiolite (south),Chandel/Ukhrul,Manipur,Peridotites,Ultramafic,,,,92.0,,,,92.0,measured,Advanced,Khuman et al. 2022
 Su-79,Manipur Ophiolite (north),Chandel/Ukhrul,Manipur,Peridotites,Ultramafic,,,,60.0,,,,60.0,measured,Transitional,Khuman et al. 2022
 Su-75,Manipur Ophiolite (north),Chandel/Ukhrul,Manipur,Peridotites,Ultramafic,,,,60.0,,,,60.0,measured,Transitional,Khuman et al. 2022
+IND_NOC_DAS_001,Nidar peridotites (Das 2015),Leh,Ladakh UT,"Lherzolite (xenolith in dunite channel, serpentinized)",Ultramafic,,,,19.0,,,,19.0,measured,Partial,Das et al. 2015
+IND_NOC_DAS_002,Nidar peridotites (Das 2015),Leh,Ladakh UT,"Lherzolite (xenolith in dunite channel, weakly serpentinized)",Ultramafic,,,,5.0,,,,5.0,measured,Partial,Das et al. 2015
+IND_NOC_DAS_003,Nidar peridotites (Das 2015),Leh,Ladakh UT,"Dunite (channelized, moderately serpentinized, mesh texture)",Ultramafic,,,,12.5,,,,12.5,measured,Partial,Das et al. 2015
+UM4,Andaman Ophiolite,South Andaman,Andaman and Nicobar Islands,Serpentinized lherzolite / harzburgite / dunite,Ultramafic,,,14.49,,100.0,,,100.0,LOI-derived,Advanced,Pal 2011
+UM6,Andaman Ophiolite,South Andaman,Andaman and Nicobar Islands,Serpentinized lherzolite / harzburgite / dunite,Ultramafic,,,15.09,,100.0,,,100.0,LOI-derived,Advanced,Pal 2011
+GTS9,Andaman Ophiolite,South Andaman,Andaman and Nicobar Islands,Serpentinized lherzolite / harzburgite / dunite,Ultramafic,,,9.91,,77.4219,,,77.4219,LOI-derived,Advanced,Pal 2011
+282,Andaman Ophiolite,South Andaman,Andaman and Nicobar Islands,Serpentinized lherzolite / harzburgite / dunite,Ultramafic,,,10.94,,85.4688,,,85.4688,LOI-derived,Advanced,Pal 2011
+282b,Andaman Ophiolite,South Andaman,Andaman and Nicobar Islands,Serpentinized lherzolite / harzburgite / dunite,Ultramafic,,,13.81,,100.0,,,100.0,LOI-derived,Advanced,Pal 2011
+TB3,Andaman Ophiolite,South Andaman,Andaman and Nicobar Islands,Serpentinized lherzolite / harzburgite / dunite,Ultramafic,,,13.02,,100.0,,,100.0,LOI-derived,Advanced,Pal 2011
+388A,Andaman Ophiolite,South Andaman,Andaman and Nicobar Islands,Serpentinized lherzolite / harzburgite / dunite,Ultramafic,,,14.31,,100.0,,,100.0,LOI-derived,Advanced,Pal 2011
+UCB2,Andaman Ophiolite,South Andaman,Andaman and Nicobar Islands,Serpentinized lherzolite / harzburgite / dunite,Ultramafic,,,10.66,,83.2812,,,83.2812,LOI-derived,Advanced,Pal 2011
 AN-68,Andaman Ophiolite,South Andaman,Andaman and Nicobar Islands,Serpentinized dunite (Badmash Pahar),Ultramafic,,,6.87,,53.6719,,,53.6719,LOI-derived,Transitional,Saha et al. 2018
 AN-67,Andaman Ophiolite,South Andaman,Andaman and Nicobar Islands,Serpentinized dunite (Badmash Pahar),Ultramafic,,,5.31,,41.4844,,,41.4844,LOI-derived,Partial,Saha et al. 2018
 AN-64,Andaman Ophiolite,South Andaman,Andaman and Nicobar Islands,Serpentinized dunite (Badmash Pahar),Ultramafic,,,8.61,,67.2656,,,67.2656,LOI-derived,Transitional,Saha et al. 2018

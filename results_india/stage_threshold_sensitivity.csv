@@ -1,9 +1,9 @@
-low,high,Andaman Ophiolite,Manipur Ophiolite (LOI),Manipur Ophiolite (north),Manipur Ophiolite (south),Nagaland Ophiolite Complex,Nidar Ophiolite Complex,Simlipal (Mayurbhanj),Sukinda ultramafic complex,Suru Valley ophiolite (Ladakh),Tidding-Mayodia ophiolites
-40,60,Transitional,Advanced,Advanced,Advanced,Advanced,Transitional,Partial,Advanced,Transitional,Transitional
-40,70,Transitional,Transitional,Advanced,Advanced,Transitional,Transitional,Partial,Advanced,Transitional,Transitional
-40,80,Transitional,Transitional,Advanced,Advanced,Transitional,Transitional,Partial,Advanced,Transitional,Transitional
-50,60,Transitional,Advanced,Advanced,Advanced,Advanced,Transitional,Partial,Advanced,Transitional,Transitional
-50,70,Transitional,Transitional,Advanced,Advanced,Transitional,Transitional,Partial,Advanced,Transitional,Transitional
-50,80,Transitional,Transitional,Advanced,Advanced,Transitional,Transitional,Partial,Advanced,Transitional,Transitional
-60,70,Partial,Transitional,Advanced,Advanced,Transitional,Partial,Partial,Advanced,Partial,Partial
-60,80,Partial,Transitional,Advanced,Advanced,Transitional,Partial,Partial,Advanced,Partial,Partial
+low,high,Andaman Ophiolite,Manipur Ophiolite (LOI),Manipur Ophiolite (north),Manipur Ophiolite (south),Nagaland Ophiolite Complex,Nidar Ophiolite Complex,Nidar peridotites (Das 2015),Simlipal (Mayurbhanj),Sukinda ultramafic complex,Suru Valley ophiolite (Ladakh),Tidding-Mayodia ophiolites
+40,60,Advanced,Advanced,Advanced,Advanced,Advanced,Transitional,Partial,Partial,Advanced,Transitional,Transitional
+40,70,Transitional,Transitional,Advanced,Advanced,Transitional,Transitional,Partial,Partial,Advanced,Transitional,Transitional
+40,80,Transitional,Transitional,Advanced,Advanced,Transitional,Transitional,Partial,Partial,Advanced,Transitional,Transitional
+50,60,Advanced,Advanced,Advanced,Advanced,Advanced,Transitional,Partial,Partial,Advanced,Transitional,Transitional
+50,70,Transitional,Transitional,Advanced,Advanced,Transitional,Transitional,Partial,Partial,Advanced,Transitional,Transitional
+50,80,Transitional,Transitional,Advanced,Advanced,Transitional,Transitional,Partial,Partial,Advanced,Transitional,Transitional
+60,70,Transitional,Transitional,Advanced,Advanced,Transitional,Partial,Partial,Partial,Advanced,Partial,Partial
+60,80,Transitional,Transitional,Advanced,Advanced,Transitional,Partial,Partial,Partial,Advanced,Partial,Partial

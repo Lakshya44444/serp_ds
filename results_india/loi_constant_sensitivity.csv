@@ -1,9 +1,9 @@
 Province,H2O_constant_wt%,n,median_s,frac_ge_50,frac_ge_70
-Andaman Ophiolite,12.3,14,57.68,0.71,0.29
-Andaman Ophiolite,12.8,14,55.43,0.71,0.21
-Andaman Ophiolite,13.0,14,54.58,0.71,0.14
-Andaman Ophiolite,14.45,14,49.1,0.43,0.0
-Andaman Ophiolite,18.0,14,39.42,0.21,0.0
+Andaman Ophiolite,12.3,22,71.87,0.82,0.55
+Andaman Ophiolite,12.8,22,69.06,0.82,0.5
+Andaman Ophiolite,13.0,22,68.0,0.82,0.45
+Andaman Ophiolite,14.45,22,61.18,0.64,0.32
+Andaman Ophiolite,18.0,22,49.11,0.5,0.23
 Manipur Ophiolite (LOI),12.3,20,69.39,0.95,0.45
 Manipur Ophiolite (LOI),12.8,20,66.68,0.95,0.45
 Manipur Ophiolite (LOI),13.0,20,65.65,0.9,0.35

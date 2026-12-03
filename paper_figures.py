@@ -25,8 +25,8 @@ R, RI, OUT = "results", "results_india", "paper_figs"
 LOW, HIGH = 50, 70
 SHORT = {"Andaman Ophiolite": "Andaman", "Manipur Ophiolite (LOI)": "Manipur (LOI)",
          "Manipur Ophiolite (north)": "Manipur (north)", "Manipur Ophiolite (south)": "Manipur (south)",
-         "Nagaland Ophiolite Complex": "Nagaland", "Nidar Ophiolite Complex": "Nidar",
-         "Simlipal (Mayurbhanj)": "Simlipal", "Sukinda ultramafic complex": "Sukinda",
+         "Nagaland Ophiolite Complex": "Nagaland", "Nidar Ophiolite Complex": "Nidar (density)",
+         "Simlipal (Mayurbhanj)": "Simlipal", "Sukinda ultramafic complex": "Sukinda", "Nidar peridotites (Das 2015)": "Nidar (petrography)",
          "Suru Valley ophiolite (Ladakh)": "Suru Valley", "Tidding-Mayodia ophiolites": "Tidding–Mayodia"}
 STUDY_NAME = {"Bonnemains et al., 16": "Bonnemains et al. 2016", "Cutts et al., 21": "Cutts et al. 2021",
               "Li et al., 20": "Li et al. 2020", "Kern & Tubia 93": "Kern & Tubía 1993",
@@ -92,11 +92,11 @@ def fig_workflow():
     box(0.2, 3.35, 4.4, 1.25, "Independent test: IODP Hole U1601C\n"
         f"LOI vs thin section: {c['n_loi_u']} pairs\ndensity vs thin section: {c['n_den_u']} pairs", blue)
     box(5.4, 8.45, 4.4, 0.95, "Indian data set\n151 rows", grey)
-    box(5.4, 6.75, 4.4, 1.25, "Source verification\n30 rows excluded (4 sources)\n"
+    box(5.4, 6.75, 4.4, 1.25, "Source verification\n27 rows excluded (3 sources)\n"
         "23 rows replaced (18 recomputed from primary LOI)", red)
     box(5.4, 5.05, 4.4, 1.25, f"71 rows outside the ultramafic domain removed\n{c['n_m'] + c['n_p']} retained: "
-        f"{c['n_m']} modal, {c['n_p']} density only", red)
-    box(5.4, 3.35, 4.4, 1.25, "+ LOI from 8 verified primary tables\n(s = 100 · LOI / 12.8)\n"
+        f"{c['n_m']} modal or petrographic, {c['n_p']} density only", red)
+    box(5.4, 3.35, 4.4, 1.25, "+ LOI from 9 verified primary tables\n(s = 100 · LOI / 12.8)\n"
         f"→ {c['n_india']} samples, {c['n_loc']} localities", green)
     for x in (2.4, 7.6):
         arrow(x, 8.45, x, 8.0); arrow(x, 6.75, x, 6.3); arrow(x, 5.05, x, 4.6)

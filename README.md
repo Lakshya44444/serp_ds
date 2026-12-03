@@ -35,6 +35,7 @@ python paper_figures.py    # manuscript figures (one style, plot_style.py) -> pa
 | `sukinda_nayak2023_loi.csv` | LOI of 6 Sukinda dunites (SiO2 ≤ 45 wt%) — Nayak et al. 2023, doi:10.3390/min13111440 (Table 1 verified); orthopyroxenites and high-SiO2 samples excluded |
 | `tidding_dutt2021_loi.csv` | LOI, CaO, Fe2O3T of 11 Tuting–Tidding peridotites — Dutt et al. 2021, doi:10.1002/gj.4043 (verified against Table 2); replaces the dataset rows |
 | `sample_coordinates.csv` | sample coordinates — Manipur (Khuman & Ibotombi 2022 Table 1), Nidar (Kapawar et al. 2026 Table 1) |
+| `andaman_pal2011_loi.csv` | LOI, H2O+, H2O−, CO2 of 8 Andaman peridotites — Pal 2011, doi:10.1144/0016-76492009-152 (Table 1) |
 | `andaman_saha2018_loi.csv` | LOI of 14 serpentinized dunites, Badmash Pahar — Saha et al. 2018, doi:10.1016/j.gsf.2017.12.017 (verified against Table 1) |
 | `india_h2_occurrences.csv` | published H2 reports in India (measured / detected), with coordinate quality |
 | `india_localities.csv` | locality coordinates (sample means where published: Manipur, Nidar, Nagaland; Dutt et al. 2021 GPS for Tidding–Mayodia; site coordinate for Andaman; approximate for Suru, Sukinda, Simlipal) |
@@ -56,7 +57,8 @@ appear to contain the values, or DOI wrong) · `source_not_found` (rows excluded
 | Dutt et al. 2021 | Dutt, Singh, Srivastava & Oinam (2021) Geol. J. — no serp % in paper; dataset values were LOI/12.5 × 100 → now LOI-derived from Table 2 | verified |
 | Kapawar et al. 2026 | Geol. J. — densities match Table 2; **dataset "Mag_Sus" column held the paper's density-derived S %, not susceptibility → removed** | verified |
 | Ao et al., 2021 | Ao & Satyanarayanan (2022) Geol. J. 57(2) — paper's serp % = (100/18) × LOI; now LOI-derived from Table 4 | verified |
-| Das et al. 2015 | GSL Spec. Publ. 412:271–286 — the chapter gives no serpentinization values (dataset values trace to the author's thesis; one matches no sample) | excluded_invalid → **3 rows excluded** |
+| Das et al. 2015 | GSL Spec. Publ. 412:271–286 — petrography p. 5: lherzolite 1M1 18–20 %, lherzolite 1NU27 c. 5 %, channel dunite 1NU18 10–15 % → dataset values 19 / 5 / 12.5 are the midpoints | verified |
+| Pal 2011 (added) | J. Geol. Soc. London 168:1031–1045 — LOI of 8 Andaman peridotites; H2O+, H2O−, CO2 for 5; petrography 50–80 vol% serpentinized | verified |
 | Mukherjee et al. 2025 | JESS 134:14 — Sc density-derived (Oufi et al. 2002) and not reproducible from the stated formula; SK-2 is Raichur, not Anantapur | excluded_invalid → **6 rows excluded** |
 | Dwivedi et al. 2022 | Int. J. Earth Sci. 111:1149–1184 — sample OP-116-05 (olivine-cumulate lherzolite); dataset value was LOI/12.5 × 100 → now LOI-derived from Table 8 | verified |
 | Chalapathi Rao et al. 2011 | CMP 161:721–742 — Behradih orangeite (Mainpur field, not Kanker); dataset values were LOI/12.5 × 100, but CaO 4.5–6.6 wt% with carbonate alteration and no CO2 → LOI ≠ serpentine water | excluded_invalid → **9 rows excluded** |
@@ -75,10 +77,10 @@ appear to contain the values, or DOI wrong) · `source_not_found` (rows excluded
    Lissenberg et al. 2024; not in the training data): (a) LOI vs thin-section serpentinization on
    the same pieces; (b) density model vs thin sections paired within a core section.
 4. **India** (`india_analysis.py`):
-   - source control (above); 151 rows → 30 excluded (4 sources) → 23 LOI-derived rows replaced
+   - source control (above); 151 rows → 27 excluded (3 sources) → 23 LOI-derived rows replaced
      by the primary LOI tables (18 peridotites kept) → 71 rows outside the ultramafic domain
-     removed → 27 kept (21 modal, 6 density) + 106 LOI samples from 8 verified tables = 133
-     samples, 10 localities;
+     removed → 30 kept (21 modal, 3 petrographic, 6 density) + 114 LOI samples from 9 verified
+     tables = 144 samples, 11 localities;
    - serpentinization per sample: measured → LOI-derived (s = 100 × LOI / 12.8, capped at 100;
      12.8 wt% lies between ideal antigorite 12.3 and lizardite/chrysotile 13.0) → predicted from
      density (±1σ = bootstrap ⊕ 16.5 % model error);
@@ -117,23 +119,25 @@ measured ones; trained on measured targets only, 12.5 %. Per-study LOSO RMSE 4.6
 **India source layer** (`results_india/india_locality_summary.csv`)
 | locality | n | basis | median | P10–P90 | P(≥50 %) | P(≥70 %) | frac ≥ 50 % | stage |
 |---|---|---|---|---|---|---|---|---|
-| Sukinda | 6 | LOI | 94.0 % | 74.8–100 | 1.00 | 0.95 | 1.00 | advanced |
-| Manipur (south) | 14 | modal | 88.5 % | 80.8–94.4 | 1.00 | 1.00 | 1.00 | advanced |
-| Manipur (north) | 7 | modal | 85.0 % | 64.9–93.1 | 1.00 | 0.83 | 0.99 | advanced |
-| Manipur (LOI) | 20 | LOI | 66.7 % | 49.7–83.3 | 0.90 | 0.39 | 0.82 | transitional |
-| Nagaland | 16 | LOI | 60.1 % | 44.1–80.8 | 0.80 | 0.30 | 0.71 | transitional |
-| Suru Valley | 10 | LOI | 58.6 % | 42.7–78.4 | 0.77 | 0.25 | 0.71 | transitional |
-| Nidar | 6 | density | 56.8 % | 32.3–80.1 | 0.60 | 0.22 | 0.60 | transitional (indicative) |
-| Tidding–Mayodia | 39 | LOI | 55.5 % | 36.8–73.2 | 0.64 | 0.15 | 0.57 | transitional |
-| Andaman | 14 | LOI | 55.4 % | 38.6–72.2 | 0.66 | 0.13 | 0.63 | transitional |
+| Sukinda | 6 | LOI | 94.0 % | 75.1–100 | 1.00 | 0.95 | 1.00 | advanced |
+| Manipur (south) | 14 | modal/petrographic | 88.5 % | 80.9–94.4 | 1.00 | 1.00 | 1.00 | advanced |
+| Manipur (north) | 7 | modal/petrographic | 85.0 % | 64.4–92.9 | 1.00 | 0.83 | 0.99 | advanced |
+| Andaman | 22 | LOI | 69.1 % | 48.9–86.8 | 0.89 | 0.45 | 0.77 | transitional |
+| Manipur (LOI) | 20 | LOI | 66.7 % | 50.0–83.7 | 0.90 | 0.41 | 0.83 | transitional |
+| Nagaland | 16 | LOI | 60.1 % | 43.9–81.0 | 0.80 | 0.29 | 0.71 | transitional |
+| Suru Valley | 10 | LOI | 58.6 % | 42.7–78.9 | 0.78 | 0.26 | 0.72 | transitional |
+| Nidar (density) | 6 | density | 56.8 % | 31.7–80.3 | 0.62 | 0.22 | 0.60 | unresolved (petrography 5–20 %) |
+| Tidding–Mayodia | 39 | LOI | 55.5 % | 36.2–73.0 | 0.63 | 0.14 | 0.57 | transitional |
+| Nidar (petrography) | 3 | modal/petrographic | 12.5 % | — | — | — | — | partial |
 | Simlipal | 1 | LOI | 9.6 % | — | — | — | — | partial |
 
 - LOI constant (`loi_constant_sensitivity.csv`): 12.3–13.0 wt% moves medians by ≤ 3.8 percentage
-  points; 14.45 wt% puts Andaman and Tidding–Mayodia below 50 %; 18 wt% puts every LOI-based
+  points; 14.45 wt% puts Tidding–Mayodia below 50 %; 18 wt% puts every LOI-based
   ophiolite except Sukinda below 50 %.
 - Caveats: LOI and petrography disagree at Sukinda (dunites described as fresh) and for some
-  Nagaland samples; Kapawar et al. (2026) describe Nidar harzburgites as 5–20 % serpentinized,
-  whereas density gives 38–88 %.
+  Nagaland samples; at Nidar, Das et al. (2015) and Kapawar et al. (2026) give 5–20 %, whereas
+  density gives 38–88 %. Pal (2011): adsorbed water (H2O−) adds up to 3.8 wt% to LOI (≈30
+  percentage points); structural water alone gives 77–100 % against 50–80 % by petrography.
 - Published H2 in India: measured only in thermal springs at the Chota Nagpur granite–Gondwana
   contact (0.21–0.70 vol%; Agnikunda 52 ppm; Bholeghata nil; Chaudhuri et al. 2015); detected
   without a value in serpentinized pillow basalt, South Andaman district (GSI 2025, in DGH
@@ -141,8 +145,7 @@ measured ones; trained on measured targets only, 12.5 %. Per-study LOSO RMSE 4.6
 
 ## Considered and not used
 - Old-project Indian rows with round "~X %" literature estimates (Khan 2005, Talukdar 2020, Singh
-  2013, Majumdar 2016, Karmalkar 2009) are not supported by the sources checked. Pal 2011
-  (Andaman) is a real paper, but its table could not be checked.
+  2013, Majumdar 2016, Karmalkar 2009) are not supported by the sources checked.
 - GEOROC (V13) Indian ultramafic extract: 73 plutonic samples with LOI, almost all Archaean
   greenstone-belt rocks, none with CO2 → not merged.
 - Tattapani H2 report: the only source found (a 2015 conference abstract) could not be verified.

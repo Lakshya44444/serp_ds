@@ -7,7 +7,7 @@ accumulations: no Indian H2 measurement exists on an ultramafic host.
 Logic (one step = one reason):
   0. Source control (data/source_status.csv): citations corrected, every row tagged with a
      verification tier; rows whose source cannot be found are excluded (Dras).
-     Das et al. 2015 samples are Nidar lherzolite xenoliths (IDs IND_NOC_*), relabelled.
+     Das et al. 2015 samples are Nidar peridotites (petrographic estimates, p. 5), relabelled.
   1. Keep only rocks that can serpentinize and have data:
        ultramafic (peridotite, dunite, harzburgite, lherzolite, serpentinite)
        kimberlite (reported separately, outside the model domain, not ranked)
@@ -71,7 +71,7 @@ COORD_FILE = "data/sample_coordinates.csv"
 H2_FILE = "data/india_h2_occurrences.csv"
 SOURCE_FILE = "data/source_status.csv"
 LOC_FILE = "data/india_localities.csv"
-NIDAR_DAS = "Nidar xenoliths (Das 2015)"
+NIDAR_DAS = "Nidar peridotites (Das 2015)"
 BOUNDARY = "data/india-soi.geojson"
 MODEL = "results/model_density_only.joblib"
 OUT = "results_india"
@@ -147,6 +147,9 @@ def load_india():
 
 
 LOI_SETS = [   # file, Province, District, State, Rock_Type, Reference, citation
+    ("data/andaman_pal2011_loi.csv", "Andaman Ophiolite", "South Andaman", "Andaman and Nicobar Islands",
+     "Serpentinized lherzolite / harzburgite / dunite", "Pal 2011",
+     "Pal (2011) J. Geol. Soc. London 168:1031-1045"),
     (ANDAMAN_FILE, "Andaman Ophiolite", "South Andaman", "Andaman and Nicobar Islands",
      "Serpentinized dunite (Badmash Pahar)", "Saha et al. 2018",
      "Saha et al. (2018) Geosci. Front. 9:1755-1775"),
@@ -419,8 +422,8 @@ def plot_map(d, s):
                handletextpad=0.2)
     short = {"Andaman Ophiolite": "Andaman", "Manipur Ophiolite (LOI)": "Manipur (LOI)",
              "Manipur Ophiolite (north)": "Manipur (north)", "Manipur Ophiolite (south)": "Manipur (south)",
-             "Nagaland Ophiolite Complex": "Nagaland", "Nidar Ophiolite Complex": "Nidar",
-             NIDAR_DAS: "Nidar xenoliths", "Simlipal (Mayurbhanj)": "Simlipal",
+             "Nagaland Ophiolite Complex": "Nagaland", "Nidar Ophiolite Complex": "Nidar (density)",
+             NIDAR_DAS: "Nidar (petrography)", "Simlipal (Mayurbhanj)": "Simlipal",
              "Sukinda ultramafic complex": "Sukinda", "Suru Valley ophiolite (Ladakh)": "Suru Valley",
              "Tidding-Mayodia ophiolites": "Tidding–Mayodia"}
     ax2.set_yticks(range(len(order)))
